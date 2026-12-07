@@ -1,26 +1,23 @@
 #!/usr/bin/env node
 /**
- * ComicFlow Smart Comic Slicer v2.0
+ * ComicFlow Smart Comic Slicer v3.0 (Connected-Component + Bubble-Aware Engine)
  *
- * Нарізає оригінальні сторінки коміксу на послідовні кадри для комфортного
- * вертикального читання (Webtoon / Smart Panel Flow) без втрати якості та
- * без потреби постійно наближати (зумити) вузькі панорамні кадри.
+ * Використовує 4-зв'язні компоненти (Connected-Component Labeling) на масці арту
+ * для точного виділення КОЖНОЇ панелі коміксу — навіть за наявності:
+ *  - full-bleed виступів (як на page_07),
+ *  - вкладених inset-панелей з білою рамкою (як на page_06),
+ *  - текстових баблів, що нависають поверх гаттера (як "ЧЕГО-ЧЕГО?" на page_07),
+ *  - складних розворотів 2000x1537 зі змішаними сітками (як на page_16).
  *
- * Ключові покращення v2.0:
- * 1. Робота напряму з оригінальних сканів (нуль повторної перекомпресії).
- * 2. Якість: 4:4:4 chroma subsampling + mozjpeg (quality 92), Lanczos3
- *    розумний апскейл малих панелей до 1280px + делікатне підвищення різкості
- *    для чіткої туші та тексту в баблах.
- * 3. Читабельність без зуму: ультраширокі кадри (AR > 2.40, наприклад 4:1
- *    або 8.4:1 на розворотах) автоматично діляться на комфортні кінематографічні
- *    біти (AR ~1.6–2.2) з урахуванням масок текстових баблів (speech-bubble
- *    protection) та мінімальної візуальної енергії шва, щоб ніколи не різати
- *    текст або обличчя навпіл.
- * 4. Збереження сплеш-сторінок та розворотів титрів (credits spread) цілими.
- * 5. Чисте 4-стороннє обрізання білих полів та тонких артефактів рамки.
+ * Гарантії якості та читабельності:
+ *  - Нарізка напряму з оригінальних сканів (нуль повторного стиснення).
+ *  - MozJPEG quality 92 + 4:4:4 chroma subsampling + Lanczos3 апскейл до 1280px
+ *    + делікатний comic sharpen для чіткої туші та літер.
+ *  - Автоматичний розумний поділ ультрашироких панорам (AR > 2.40) та широких
+ *    діалогових full-width кадрів (width >= 1150 && AR >= 1.90 з баблами) на
+ *    комфортні біти без розрізання текстових баблів.
  *
  * Використання:
- *   node scripts/smart_slice_comic.cjs --input=images/ultron --output=images/ultron/webtoon
  *   node scripts/smart_slice_comic.cjs --input=images/ultron --output=images/ultron/webtoon --update-js=comicflow.js --comic=ultron --chapter=1
  */
 
@@ -30,20 +27,18 @@ const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
 
-// ===== CONFIGURATION DEFAULTS =====
 const DEFAULTS = {
-    maxAr: 2.45,            // Максимальне співвідношення сторін (W/H) перед розумним поділом
-    targetBeatAr: 2.35,     // Цільове співвідношення сторін для розбитих панорамних бітів (4.4:1 -> 2 біти, 8.4:1 -> 4 біти)
-    minTargetWidth: 1280,   // Мінімальна ширина фінального зображення (для чіткості на Retina/Desktop)
-    maxUpscaleFactor: 2.25, // Максимальний коефіцієнт апскейлу (щоб не розмивати дрібні фрагменти)
-    jpegQuality: 92,        // Якість MozJPEG (з 4:4:4 chroma subsampling)
-    minPanelW: 140,         // Мінімальна ширина валідної панелі в оригінальних пікселях
-    minPanelH: 110,         // Мінімальна висота валідної панелі в оригінальних пікселях
-    gutterWhiteLum: 235,    // Поріг яскравості білого гаттера (0..255)
-    gutterMaxSat: 30,       // Максимальна насиченість кольору (max-min RGB) для білого гаттера
-    gutterCoverage: 0.96,   // Частка білих пікселів у рядку/стовпці для визначення гаттера
-    minGutterPx: 5,         // Мінімальна товщина гаттера в пікселях
-    maxDepth: 6             // Максимальна глибина рекурсивного XY-cut
+    maxAr: 2.40,            // Максимальний AR перед обов'язковим розумним поділом
+    wideDialogueAr: 1.92,   // AR широких full-width кадрів (>=1150px) з баблами для поділу на 2 біти
+    wideDialogueMinW: 1150, // Мінімальна ширина оригіналу для поділу широкого діалогового кадру
+    targetBeatAr: 2.25,     // Цільовий AR для панорамних бітів
+    minTargetWidth: 1280,   // Цільова ширина фінального кадру (Retina / Desktop)
+    maxUpscaleFactor: 2.25, // Максимальний коефіцієнт Lanczos3 апскейлу
+    jpegQuality: 92,        // Якість MozJPEG (4:4:4 chroma)
+    minPanelW: 150,         // Мінімальна ширина валідної панелі (ориг. px)
+    minPanelH: 130,         // Мінімальна висота валідної панелі (ориг. px)
+    whiteLum: 234,          // Поріг яскравості білого гаттера
+    whiteSat: 32            // Максимальна насиченість білого гаттера
 };
 
 function parseArgs(argv) {
@@ -66,313 +61,497 @@ function naturalSort(a, b) {
     return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
 }
 
-// ===== PIXEL HELPERS =====
-function getPixelRGB(rgb, width, x, y) {
-    const idx = (y * width + x) * 3;
-    return [rgb[idx], rgb[idx + 1], rgb[idx + 2]];
-}
-
-function isNearWhite(r, g, b, lumThresh = DEFAULTS.gutterWhiteLum, satThresh = DEFAULTS.gutterMaxSat) {
+function isNearWhite(r, g, b, lumT = DEFAULTS.whiteLum, satT = DEFAULTS.whiteSat) {
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    if (lum < lumThresh) return false;
+    if (lum < lumT) return false;
     const maxC = Math.max(r, g, b);
     const minC = Math.min(r, g, b);
-    return (maxC - minC) <= satThresh;
+    return (maxC - minC) <= satT;
 }
 
-function rowWhiteRatio(rgb, imgW, x0, x1, y, lumThresh, satThresh) {
+function rowWhiteRatio(rgb, imgW, x0, x1, y, lumT = 232, satT = 34) {
     const w = x1 - x0;
     if (w <= 0) return 0;
     let white = 0;
-    const rowOff = y * imgW * 3;
+    const off = y * imgW * 3;
     for (let x = x0; x < x1; x++) {
-        const idx = rowOff + x * 3;
-        if (isNearWhite(rgb[idx], rgb[idx + 1], rgb[idx + 2], lumThresh, satThresh)) white++;
+        const i = off + x * 3;
+        if (isNearWhite(rgb[i], rgb[i + 1], rgb[i + 2], lumT, satT)) white++;
     }
     return white / w;
 }
 
-function colWhiteRatio(rgb, imgW, x, y0, y1, lumThresh, satThresh) {
+function colWhiteRatio(rgb, imgW, x, y0, y1, lumT = 232, satT = 34) {
     const h = y1 - y0;
     if (h <= 0) return 0;
     let white = 0;
     for (let y = y0; y < y1; y++) {
-        const idx = (y * imgW + x) * 3;
-        if (isNearWhite(rgb[idx], rgb[idx + 1], rgb[idx + 2], lumThresh, satThresh)) white++;
+        const i = (y * imgW + x) * 3;
+        if (isNearWhite(rgb[i], rgb[i + 1], rgb[i + 2], lumT, satT)) white++;
     }
     return white / h;
 }
 
 /**
- * Обрізає зовнішні білі поля (4-way trim) з регіону.
+ * Перевіряє, чи є сторінка титровим розворотом (credits spread), наприклад page_03.
  */
-function trimWhiteMargins(rgb, imgW, box, opts) {
-    let { x0, y0, x1, y1 } = box;
-    const lumT = opts.gutterWhiteLum - 3;
-    const satT = opts.gutterMaxSat + 4;
-    const ratioT = 0.94;
-
-    while (y0 < y1 - 2 && rowWhiteRatio(rgb, imgW, x0, x1, y0, lumT, satT) >= ratioT) y0++;
-    while (y1 > y0 + 2 && rowWhiteRatio(rgb, imgW, x0, x1, y1 - 1, lumT, satT) >= ratioT) y1--;
-    while (x0 < x1 - 2 && colWhiteRatio(rgb, imgW, x0, y0, y1, lumT, satT) >= ratioT) x0++;
-    while (x1 > x0 + 2 && colWhiteRatio(rgb, imgW, x1 - 1, y0, y1, lumT, satT) >= ratioT) x1--;
-
-    return { x0, y0, x1, y1 };
-}
-
-/**
- * Видаляє тонкі залишкові 1-4px білі/світло-сірі смужки на краях кадру.
- */
-function microTrimBorderArtifacts(rgb, imgW, box) {
-    let { x0, y0, x1, y1 } = box;
-    const maxTrim = 5;
-    for (let i = 0; i < maxTrim && y1 - y0 > 80; i++) {
-        if (rowWhiteRatio(rgb, imgW, x0, x1, y0, 215, 40) > 0.72) y0++;
-        else break;
+function isCreditsSpread(rgb, imgW, imgH, opts) {
+    // Шукаємо найбільший суцільний темний/кольоровий блок по вертикалі (основний арт)
+    const isContentRow = new Uint8Array(imgH);
+    for (let y = 0; y < imgH; y++) {
+        if (rowWhiteRatio(rgb, imgW, 0, imgW, y, opts.whiteLum, opts.whiteSat) < 0.94) {
+            isContentRow[y] = 1;
+        }
     }
-    for (let i = 0; i < maxTrim && y1 - y0 > 80; i++) {
-        if (rowWhiteRatio(rgb, imgW, x0, x1, y1 - 1, 215, 40) > 0.72) y1--;
-        else break;
-    }
-    for (let i = 0; i < maxTrim && x1 - x0 > 80; i++) {
-        if (colWhiteRatio(rgb, imgW, x0, y0, y1, 215, 40) > 0.72) x0++;
-        else break;
-    }
-    for (let i = 0; i < maxTrim && x1 - x0 > 80; i++) {
-        if (colWhiteRatio(rgb, imgW, x1 - 1, y0, y1, 215, 40) > 0.72) x1--;
-        else break;
-    }
-    return { x0, y0, x1, y1 };
-}
 
-/**
- * Знаходить суцільні гаттери (горизонтальні або вертикальні).
- */
-function findHorizontalGutters(rgb, imgW, box, opts) {
-    const { x0, y0, x1, y1 } = box;
-    const w = x1 - x0;
-    // Ігноруємо крайні 4.5% зліва/справа (для full-bleed елементів, що заходять на поля, як на page_05)
-    const edgeInset = w > 700 ? Math.min(60, Math.floor(w * 0.045)) : 0;
-    const scanX0 = x0 + edgeInset;
-    const scanX1 = x1 - edgeInset;
-    const gutters = [];
-    let runStart = -1;
-
-    for (let y = y0; y < y1; y++) {
-        const r = rowWhiteRatio(rgb, imgW, scanX0, scanX1, y, opts.gutterWhiteLum, opts.gutterMaxSat);
-        if (r >= opts.gutterCoverage) {
-            if (runStart === -1) runStart = y;
-        } else {
-            if (runStart !== -1) {
-                const len = y - runStart;
-                if (len >= opts.minGutterPx && runStart > y0 + 20 && y < y1 - 20) {
-                    gutters.push({ start: runStart, end: y });
-                }
-                runStart = -1;
+    let bestStart = 0, bestEnd = 0, curStart = -1;
+    for (let y = 0; y <= imgH; y++) {
+        if (y < imgH && isContentRow[y]) {
+            if (curStart === -1) curStart = y;
+        } else if (curStart !== -1) {
+            if ((y - curStart) > (bestEnd - bestStart)) {
+                bestStart = curStart;
+                bestEnd = y;
             }
+            curStart = -1;
         }
     }
-    return gutters;
-}
 
-function findVerticalGutters(rgb, imgW, box, opts) {
-    const { x0, y0, x1, y1 } = box;
-    const gutters = [];
-    let runStart = -1;
+    const artH = bestEnd - bestStart;
+    if (artH / imgH < 0.55 || artH / imgH > 0.90) return false;
 
-    for (let x = x0; x < x1; x++) {
-        const r = colWhiteRatio(rgb, imgW, x, y0, y1, opts.gutterWhiteLum, opts.gutterMaxSat);
-        if (r >= opts.gutterCoverage) {
-            if (runStart === -1) runStart = x;
-        } else {
-            if (runStart !== -1) {
-                const len = x - runStart;
-                if (len >= opts.minGutterPx && runStart > x0 + 20 && x < x1 - 20) {
-                    gutters.push({ start: runStart, end: x });
-                }
-                runStart = -1;
-            }
-        }
-    }
-    return gutters;
-}
-
-/**
- * Перевіряє, чи є сторінка титровим розворотом (credits spread),
- * як-от великий арт по центру + білі смуги з текстом авторів зверху/знизу.
- */
-function isCreditsSpread(rgb, imgW, imgH, box, opts) {
-    const hGutters = findHorizontalGutters(rgb, imgW, box, opts);
-    if (hGutters.length === 0) return false;
-
-    const slices = [];
-    let curY = box.y0;
-    for (const g of hGutters) {
-        slices.push({ x0: box.x0, y0: curY, x1: box.x1, y1: g.start });
-        curY = g.end;
-    }
-    slices.push({ x0: box.x0, y0: curY, x1: box.x1, y1: box.y1 });
-
-    // Знаходимо найбільший арт-блок (>= 55% висоти сторінки)
-    let dominant = null;
-    for (const s of slices) {
-        if (!dominant || (s.y1 - s.y0) > (dominant.y1 - dominant.y0)) {
-            dominant = s;
-        }
-    }
-    if (!dominant || (dominant.y1 - dominant.y0) / imgH < 0.55) return false;
-
-    // Перевіряємо, що все, що вище та нижче основного арту — це світлі/білі поля з текстом титрів
     const bands = [];
-    if (dominant.y0 - box.y0 > 20) bands.push({ x0: box.x0, y0: box.y0, x1: box.x1, y1: dominant.y0 });
-    if (box.y1 - dominant.y1 > 20) bands.push({ x0: box.x0, y0: dominant.y1, x1: box.x1, y1: box.y1 });
+    if (bestStart > 40) bands.push([0, bestStart]);
+    if (imgH - bestEnd > 40) bands.push([bestEnd, imgH]);
     if (bands.length === 0) return false;
 
-    for (const s of bands) {
-        let whitePx = 0;
-        let totalPx = 0;
-        for (let y = s.y0; y < s.y1; y += 2) {
-            for (let x = s.x0; x < s.x1; x += 2) {
-                const idx = (y * imgW + x) * 3;
-                if (isNearWhite(rgb[idx], rgb[idx + 1], rgb[idx + 2], 220, 40)) whitePx++;
-                totalPx++;
+    for (const [y0, y1] of bands) {
+        let white = 0, total = 0;
+        for (let y = y0; y < y1; y += 2) {
+            for (let x = 0; x < imgW; x += 2) {
+                const i = (y * imgW + x) * 3;
+                if (isNearWhite(rgb[i], rgb[i + 1], rgb[i + 2], 220, 40)) white++;
+                total++;
             }
         }
-        if (totalPx === 0 || whitePx / totalPx < 0.65) {
-            return false;
-        }
+        if (total === 0 || white / total < 0.65) return false;
     }
     return true;
 }
 
 /**
- * Перевіряє, чи містить бокс реальний візуальний контент (не порожній білий/чорний прямокутник).
+ * Виділяє панелі методом Connected-Component Labeling (CCL) на зменшеній 2x масці.
+ * Кожна панель, оточена білим гаттером, утворює окремий зв'язний компонент —
+ * включаючи панелі з баблами, що виступають у гаттер, та вкладені inset-панелі!
  */
-function hasMeaningfulContent(rgb, imgW, box) {
-    const w = box.x1 - box.x0;
-    const h = box.y1 - box.y0;
-    if (w < 40 || h < 40) return false;
+function detectPanelsViaCCL(rgb, imgW, imgH, opts) {
+    // Працюємо на сітці 2x (швидко, точно до 2px, стійко до дрібного шуму JPEG)
+    const scale = 2;
+    const sw = Math.ceil(imgW / scale);
+    const sh = Math.ceil(imgH / scale);
 
-    let whitePx = 0;
-    let total = 0;
-    let sum = 0;
-    let sumSq = 0;
-    const stepX = Math.max(1, Math.floor(w / 60));
-    const stepY = Math.max(1, Math.floor(h / 60));
-
-    for (let y = box.y0; y < box.y1; y += stepY) {
-        for (let x = box.x0; x < box.x1; x += stepX) {
-            const idx = (y * imgW + x) * 3;
-            const r = rgb[idx], g = rgb[idx + 1], b = rgb[idx + 2];
-            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-            if (isNearWhite(r, g, b, 235, 25)) whitePx++;
-            sum += lum;
-            sumSq += lum * lum;
-            total++;
-        }
-    }
-    if (total === 0) return false;
-    if (whitePx / total > 0.96) return false;
-    const mean = sum / total;
-    const variance = (sumSq / total) - (mean * mean);
-    return variance > 60;
-}
-
-/**
- * Рекурсивне XY-cut розбиття сторінки на окремі панелі у природному порядку читання.
- */
-function recursiveXYCut(rgb, imgW, rawBox, opts, depth = 0) {
-    const box = trimWhiteMargins(rgb, imgW, rawBox, opts);
-    const w = box.x1 - box.x0;
-    const h = box.y1 - box.y0;
-
-    if (w < opts.minPanelW || h < opts.minPanelH) return [];
-    if (depth >= opts.maxDepth) return [box];
-
-    // 1. Спочатку пробуємо горизонтальне розбиття (поверхи / tiers зверху вниз)
-    const hGutters = findHorizontalGutters(rgb, imgW, box, opts);
-    if (hGutters.length > 0) {
-        const subBoxes = [];
-        let curY = box.y0;
-        for (const g of hGutters) {
-            subBoxes.push({ x0: box.x0, y0: curY, x1: box.x1, y1: g.start });
-            curY = g.end;
-        }
-        subBoxes.push({ x0: box.x0, y0: curY, x1: box.x1, y1: box.y1 });
-
-        const validSubs = subBoxes.filter(b => (b.y1 - b.y0) >= opts.minPanelH);
-        if (validSubs.length > 1) {
-            const results = [];
-            for (const sub of validSubs) {
-                results.push(...recursiveXYCut(rgb, imgW, sub, opts, depth + 1));
-            }
-            return results;
-        }
-    }
-
-    // 2. Потім пробуємо вертикальне розбиття (кадри зліва направо всередині поверху)
-    const vGutters = findVerticalGutters(rgb, imgW, box, opts);
-    if (vGutters.length > 0) {
-        const subBoxes = [];
-        let curX = box.x0;
-        for (const g of vGutters) {
-            subBoxes.push({ x0: curX, y0: box.y0, x1: g.start, y1: box.y1 });
-            curX = g.end;
-        }
-        subBoxes.push({ x0: curX, y0: box.y0, x1: box.x1, y1: box.y1 });
-
-        const validSubs = subBoxes.filter(b => (b.x1 - b.x0) >= opts.minPanelW);
-        if (validSubs.length > 1) {
-            // Якщо колонок > 2 (наприклад, висока ліва панель + сітка 3x2 праворуч на page_16),
-            // групуємо сусідні колонки, які мають спільний горизонтальний розріз, щоб зберегти
-            // правильний порядок читання зліва направо по рядках (а не по колонках)!
-            const grouped = [];
-            let i = 0;
-            while (i < validSubs.length) {
-                const curHasH = findHorizontalGutters(rgb, imgW, trimWhiteMargins(rgb, imgW, validSubs[i], opts), opts).length > 0;
-                if (curHasH) {
-                    let j = i + 1;
-                    while (j < validSubs.length) {
-                        const nextHasH = findHorizontalGutters(rgb, imgW, trimWhiteMargins(rgb, imgW, validSubs[j], opts), opts).length > 0;
-                        if (!nextHasH) break;
-                        const merged = { x0: validSubs[i].x0, y0: box.y0, x1: validSubs[j].x1, y1: box.y1 };
-                        if (findHorizontalGutters(rgb, imgW, merged, opts).length > 0) {
-                            j++;
-                        } else {
-                            break;
-                        }
-                    }
-                    if (j > i + 1) {
-                        grouped.push({ x0: validSubs[i].x0, y0: box.y0, x1: validSubs[j - 1].x1, y1: box.y1 });
-                        i = j;
-                        continue;
+    // 1. Будуємо структурну маску білого гаттера (gutter = 1, art = 0):
+    //    Білі пікселі вважаються гаттером ТІЛЬКИ якщо вони утворюють довгу
+    //    горизонтальну (>= 18% ширини) або вертикальну (>= 14% висоти) білу смугу,
+    //    або торкаються зовнішнього краю сторінки.
+    //    Це захищає білі вибухи/лазерні промені (як на page_17) від розриву панелі на шматки!
+    const isWhite = new Uint8Array(sw * sh);
+    for (let sy = 0; sy < sh; sy++) {
+        const y0 = sy * scale;
+        const y1 = Math.min(imgH, y0 + scale);
+        for (let sx = 0; sx < sw; sx++) {
+            const x0 = sx * scale;
+            const x1 = Math.min(imgW, x0 + scale);
+            let allWhite = true;
+            for (let y = y0; y < y1 && allWhite; y++) {
+                const rowOff = y * imgW * 3;
+                for (let x = x0; x < x1; x++) {
+                    const i = rowOff + x * 3;
+                    if (!isNearWhite(rgb[i], rgb[i + 1], rgb[i + 2], opts.whiteLum, opts.whiteSat)) {
+                        allWhite = false;
+                        break;
                     }
                 }
-                grouped.push(validSubs[i]);
-                i++;
             }
-
-            const results = [];
-            for (const sub of grouped) {
-                results.push(...recursiveXYCut(rgb, imgW, sub, opts, depth + 1));
-            }
-            return results;
+            if (allWhite) isWhite[sy * sw + sx] = 1;
         }
     }
 
-    return [box];
+    const gutter = new Uint8Array(sw * sh);
+    const minHRun = Math.floor(sw * 0.18);
+    const minVRun = Math.floor(sh * 0.14);
+
+    // Довгі горизонтальні білі смуги -> гаттер
+    for (let sy = 0; sy < sh; sy++) {
+        const rowOff = sy * sw;
+        let sx = 0;
+        while (sx < sw) {
+            if (!isWhite[rowOff + sx]) { sx++; continue; }
+            const start = sx;
+            while (sx < sw && isWhite[rowOff + sx]) sx++;
+            if (sx - start >= minHRun) {
+                for (let k = start; k < sx; k++) gutter[rowOff + k] = 1;
+            }
+        }
+    }
+
+    // Довгі вертикальні білі смуги -> гаттер
+    for (let sx = 0; sx < sw; sx++) {
+        let sy = 0;
+        while (sy < sh) {
+            if (!isWhite[sy * sw + sx]) { sy++; continue; }
+            const start = sy;
+            while (sy < sh && isWhite[sy * sw + sx]) sy++;
+            if (sy - start >= minVRun) {
+                for (let k = start; k < sy; k++) gutter[k * sw + sx] = 1;
+            }
+        }
+    }
+
+    // Маска арту: все, що НЕ є структурним гаттером
+    const art = new Uint8Array(sw * sh);
+    for (let i = 0; i < sw * sh; i++) {
+        if (!gutter[i]) art[i] = 1;
+    }
+
+    // 2. Легка ерозія гаттера (dilation арту на 1px = 2px в оригіналі),
+    //    щоб не рвати тонкі контури баблів, не зачіпаючи гаттери >= 10px
+    const dilated = new Uint8Array(sw * sh);
+    for (let sy = 0; sy < sh; sy++) {
+        const rowOff = sy * sw;
+        for (let sx = 0; sx < sw; sx++) {
+            if (art[rowOff + sx]) {
+                dilated[rowOff + sx] = 1;
+                if (sx > 0) dilated[rowOff + sx - 1] = 1;
+                if (sx + 1 < sw) dilated[rowOff + sx + 1] = 1;
+                if (sy > 0) dilated[rowOff - sw + sx] = 1;
+                if (sy + 1 < sh) dilated[rowOff + sw + sx] = 1;
+            }
+        }
+    }
+
+    // 3. 4-зв'язні компоненти (BFS) на dilated-масці
+    const labels = new Int32Array(sw * sh);
+    const comps = [];
+    const queue = new Int32Array(sw * sh);
+    let nextLabel = 1;
+
+    for (let idx = 0; idx < sw * sh; idx++) {
+        if (!dilated[idx] || labels[idx] !== 0) continue;
+
+        const label = nextLabel++;
+        let head = 0, tail = 0;
+        queue[tail++] = idx;
+        labels[idx] = label;
+
+        let minX = sw, minY = sh, maxX = 0, maxY = 0, pxCount = 0;
+
+        while (head < tail) {
+            const cur = queue[head++];
+            const cx = cur % sw;
+            const cy = (cur - cx) / sw;
+            pxCount++;
+            if (cx < minX) minX = cx;
+            if (cx > maxX) maxX = cx;
+            if (cy < minY) minY = cy;
+            if (cy > maxY) maxY = cy;
+
+            if (cx > 0) {
+                const n = cur - 1;
+                if (dilated[n] && labels[n] === 0) { labels[n] = label; queue[tail++] = n; }
+            }
+            if (cx + 1 < sw) {
+                const n = cur + 1;
+                if (dilated[n] && labels[n] === 0) { labels[n] = label; queue[tail++] = n; }
+            }
+            if (cy > 0) {
+                const n = cur - sw;
+                if (dilated[n] && labels[n] === 0) { labels[n] = label; queue[tail++] = n; }
+            }
+            if (cy + 1 < sh) {
+                const n = cur + sw;
+                if (dilated[n] && labels[n] === 0) { labels[n] = label; queue[tail++] = n; }
+            }
+        }
+
+        // Обрізаємо тонкі bleed-виступи ("хвости"), де компонент займає < 14% ширини/висоти бокса
+        // (наприклад, 40px куточок top-left панелі на page_07, що виступає вниз на 110px)
+        const rawW = maxX - minX + 1;
+        const rawH = maxY - minY + 1;
+
+        let tMinY = minY, tMaxY = maxY, tMinX = minX, tMaxX = maxX;
+        if (rawW > 80 && rawH > 80) {
+            const minRowFill = Math.max(8, Math.floor(rawW * 0.14));
+            const minColFill = Math.max(8, Math.floor(rawH * 0.14));
+
+            // Рахуємо заповнення рядків тільки для нашого label
+            while (tMaxY - tMinY > 50) {
+                let cnt = 0;
+                const off = tMaxY * sw;
+                for (let x = minX; x <= maxX; x++) if (labels[off + x] === label) cnt++;
+                if (cnt < minRowFill) tMaxY--;
+                else break;
+            }
+            while (tMaxY - tMinY > 50) {
+                let cnt = 0;
+                const off = tMinY * sw;
+                for (let x = minX; x <= maxX; x++) if (labels[off + x] === label) cnt++;
+                if (cnt < minRowFill) tMinY++;
+                else break;
+            }
+            while (tMaxX - tMinX > 50) {
+                let cnt = 0;
+                for (let y = tMinY; y <= tMaxY; y++) if (labels[y * sw + tMaxX] === label) cnt++;
+                if (cnt < minColFill) tMaxX--;
+                else break;
+            }
+            while (tMaxX - tMinX > 50) {
+                let cnt = 0;
+                for (let y = tMinY; y <= tMaxY; y++) if (labels[y * sw + tMinX] === label) cnt++;
+                if (cnt < minColFill) tMinX++;
+                else break;
+            }
+        }
+
+        const x0 = Math.max(0, tMinX * scale);
+        const y0 = Math.max(0, tMinY * scale);
+        const x1 = Math.min(imgW, (tMaxX + 1) * scale);
+        const y1 = Math.min(imgH, (tMaxY + 1) * scale);
+
+        comps.push({
+            label,
+            x0, y0, x1, y1,
+            w: x1 - x0,
+            h: y1 - y0,
+            area: (x1 - x0) * (y1 - y0),
+            pxCount
+        });
+    }
+
+    // 4. Розділяємо на основні панелі та дрібні фрагменти (наприклад, відірвані бабли/SFX)
+    const major = [];
+    const minor = [];
+    for (const c of comps) {
+        if (c.w >= opts.minPanelW && c.h >= opts.minPanelH && c.pxCount >= 800) {
+            major.push(c);
+        } else if (c.w >= 18 && c.h >= 18 && c.pxCount >= 30) {
+            minor.push(c);
+        }
+    }
+
+    // 5. Перевіряємо: якщо один великий компонент насправді містить усередині себе
+    //    інші major-панелі (inset-панель з білою рамкою, як на page_06) — все гаразд,
+    //    вони вже розділені як два окремих компоненти!
+    //    Але дрібні фрагменти (відірваний текст/бабл) приєднуємо до найближчої major-панелі,
+    //    якщо вони поруч (відстань <= 24px).
+    for (const m of minor) {
+        let bestPanel = null;
+        let bestDist = 28;
+        for (const p of major) {
+            const dx = Math.max(0, p.x0 - m.x1, m.x0 - p.x1);
+            const dy = Math.max(0, p.y0 - m.y1, m.y0 - p.y1);
+            const dist = Math.hypot(dx, dy);
+            if (dist < bestDist) {
+                bestDist = dist;
+                bestPanel = p;
+            }
+        }
+        if (bestPanel) {
+            bestPanel.x0 = Math.min(bestPanel.x0, m.x0);
+            bestPanel.y0 = Math.min(bestPanel.y0, m.y0);
+            bestPanel.x1 = Math.max(bestPanel.x1, m.x1);
+            bestPanel.y1 = Math.max(bestPanel.y1, m.y1);
+            bestPanel.w = bestPanel.x1 - bestPanel.x0;
+            bestPanel.h = bestPanel.y1 - bestPanel.y0;
+        }
+    }
+
+    // 6. Виявлення та розділення L-подібних або з'єднаних баблом компонентів
+    //    (наприклад, на page_07, де бабл "ЧЕГО-ЧЕГО?" перекидає місток через горизонтальний гаттер).
+    const resolvedMajor = [];
+    for (const p of major) {
+        const sx0 = Math.floor(p.x0 / scale);
+        const sy0 = Math.floor(p.y0 / scale);
+        const sx1 = Math.min(sw, Math.ceil(p.x1 / scale));
+        const sy1 = Math.min(sh, Math.ceil(p.y1 / scale));
+        const boxW = sx1 - sx0;
+        const boxH = sy1 - sy0;
+
+        // Перевіряємо, чи має компонент слабку заповненість (< 0.84) або внутрішній
+        // майже суцільний горизонтальний гаттер (перерваний лише вузьким баблом <= 20% ширини)
+        const fillRatio = p.pxCount / Math.max(1, boxW * boxH);
+        let splitDone = false;
+
+        if (boxH > 200 && (fillRatio < 0.86 || p.h > 550)) {
+            let bestGutterY = -1;
+            let bestGutterStart = -1;
+            let bestGutterEnd = -1;
+            let bestGutterScore = 0;
+
+            let runStart = -1;
+            for (let sy = sy0 + 50; sy < sy1 - 50; sy++) {
+                let gCount = 0;
+                const rowOff = sy * sw;
+                for (let sx = sx0; sx < sx1; sx++) {
+                    if (gutter[rowOff + sx] || labels[rowOff + sx] !== p.label) gCount++;
+                }
+                if (gCount / boxW >= 0.78) {
+                    if (runStart === -1) runStart = sy;
+                } else {
+                    if (runStart !== -1) {
+                        const len = sy - runStart;
+                        if (len >= 5 && len > bestGutterScore) {
+                            bestGutterScore = len;
+                            bestGutterStart = runStart;
+                            bestGutterEnd = sy;
+                            bestGutterY = Math.floor((runStart + sy) / 2);
+                        }
+                        runStart = -1;
+                    }
+                }
+            }
+
+            if (bestGutterY !== -1) {
+                // Знаходимо власні X-межі верхньої та нижньої половинок (по пікселях p.label)
+                const getBounds = (yStart, yEnd) => {
+                    let bx0 = sw, bx1 = 0, by0 = sh, by1 = 0, cnt = 0;
+                    for (let sy = yStart; sy < yEnd; sy++) {
+                        const off = sy * sw;
+                        for (let sx = sx0; sx < sx1; sx++) {
+                            if (labels[off + sx] === p.label) {
+                                cnt++;
+                                if (sx < bx0) bx0 = sx;
+                                if (sx > bx1) bx1 = sx;
+                                if (sy < by0) by0 = sy;
+                                if (sy > by1) by1 = sy;
+                            }
+                        }
+                    }
+                    if (cnt < 800) return null;
+                    return {
+                        x0: Math.max(0, bx0 * scale),
+                        y0: Math.max(0, by0 * scale),
+                        x1: Math.min(imgW, (bx1 + 1) * scale),
+                        y1: Math.min(imgH, (by1 + 1) * scale)
+                    };
+                };
+
+                const topPart = getBounds(sy0, bestGutterStart);
+                const botPart = getBounds(bestGutterEnd, sy1);
+
+                if (topPart && botPart &&
+                    (topPart.x1 - topPart.x0) >= opts.minPanelW && (topPart.y1 - topPart.y0) >= opts.minPanelH &&
+                    (botPart.x1 - botPart.x0) >= opts.minPanelW && (botPart.y1 - botPart.y0) >= opts.minPanelH) {
+                    // Якщо між topPart і botPart є бабл-місток (наприклад "ЧЕГО-ЧЕГО?"),
+                    // розширюємо botPart вгору, щоб захопити весь бабл цілим без обрізання!
+                    const bubbleExpandPx = Math.min(48, Math.max(20, (bestGutterEnd - bestGutterStart) * scale + 28));
+                    botPart.y0 = Math.max(0, botPart.y0 - bubbleExpandPx);
+
+                    resolvedMajor.push(
+                        { ...topPart, w: topPart.x1 - topPart.x0, h: topPart.y1 - topPart.y0 },
+                        { ...botPart, w: botPart.x1 - botPart.x0, h: botPart.y1 - botPart.y0 }
+                    );
+                    splitDone = true;
+                }
+            }
+        }
+
+        if (!splitDone) {
+            resolvedMajor.push(p);
+        }
+    }
+
+    return resolvedMajor;
 }
 
 /**
- * Будує маску захисту текстових баблів (speech bubbles & captions) по колонках X,
- * щоб розумний спліттер панорам НІКОЛИ не розрізав діалог навпіл.
+ * Видаляє тонкі залишкові білі лінії (1-5px) по краях кадру.
+ */
+function microTrimBorderArtifacts(rgb, imgW, box) {
+    let { x0, y0, x1, y1 } = box;
+    const maxTrim = 6;
+    for (let i = 0; i < maxTrim && y1 - y0 > 80; i++) {
+        if (rowWhiteRatio(rgb, imgW, x0, x1, y0, 218, 38) > 0.78) y0++;
+        else break;
+    }
+    for (let i = 0; i < maxTrim && y1 - y0 > 80; i++) {
+        if (rowWhiteRatio(rgb, imgW, x0, x1, y1 - 1, 218, 38) > 0.78) y1--;
+        else break;
+    }
+    for (let i = 0; i < maxTrim && x1 - x0 > 80; i++) {
+        if (colWhiteRatio(rgb, imgW, x0, y0, y1, 218, 38) > 0.78) x0++;
+        else break;
+    }
+    for (let i = 0; i < maxTrim && x1 - x0 > 80; i++) {
+        if (colWhiteRatio(rgb, imgW, x1 - 1, y0, y1, 218, 38) > 0.78) x1--;
+        else break;
+    }
+    return { ...box, x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+}
+
+/**
+ * Природне сортування прямокутників панелей у комікс-порядку читання
+ * (рекурсивне розбиття простору: спочатку горизонтальний розріз, потім вертикальний).
+ * Ідеально обробляє page_07 (висока ліва + 2 праві) і page_16 (висока ліва + 3x2 сітка).
+ */
+function sortPanelsReadingOrder(panels) {
+    if (panels.length <= 1) return panels;
+
+    // 1. Шукаємо горизонтальний розріз y, який чисто ділить панелі на верхню і нижню групи
+    //    (допускаємо невеликий перехлест <= 22px, наприклад хвостик бабла "ЧЕГО-ЧЕГО?")
+    const tolerance = 22;
+    const yCandidates = [...new Set(panels.map(p => p.y1))].sort((a, b) => a - b);
+    for (const cutY of yCandidates) {
+        const top = [];
+        const bottom = [];
+        let crossed = false;
+        for (const p of panels) {
+            if (p.y1 <= cutY + tolerance) top.push(p);
+            else if (p.y0 >= cutY - tolerance) bottom.push(p);
+            else { crossed = true; break; }
+        }
+        if (!crossed && top.length > 0 && bottom.length > 0) {
+            return [...sortPanelsReadingOrder(top), ...sortPanelsReadingOrder(bottom)];
+        }
+    }
+
+    // 2. Шукаємо вертикальний розріз x, який чисто ділить панелі на ліву і праву групи
+    const xCandidates = [...new Set(panels.map(p => p.x1))].sort((a, b) => a - b);
+    for (const cutX of xCandidates) {
+        const left = [];
+        const right = [];
+        let crossed = false;
+        for (const p of panels) {
+            if (p.x1 <= cutX + tolerance) left.push(p);
+            else if (p.x0 >= cutX - tolerance) right.push(p);
+            else { crossed = true; break; }
+        }
+        if (!crossed && left.length > 0 && right.length > 0) {
+            return [...sortPanelsReadingOrder(left), ...sortPanelsReadingOrder(right)];
+        }
+    }
+
+    // 3. Якщо панелі вкладені одна в одну (наприклад, inset-панель на page_06):
+    //    більшу зовнішню панель показуємо першою (загальний план), а потім вкладений крупний план!
+    return [...panels].sort((a, b) => {
+        const aContainsB = a.x0 <= b.x0 + 15 && a.y0 <= b.y0 + 15 && a.x1 >= b.x1 - 15 && a.y1 >= b.y1 - 15;
+        const bContainsA = b.x0 <= a.x0 + 15 && b.y0 <= a.y0 + 15 && b.x1 >= a.x1 - 15 && b.y1 >= a.y1 - 15;
+        if (aContainsB && !bContainsA) return -1;
+        if (bContainsA && !aContainsB) return 1;
+        if (Math.abs(a.y0 - b.y0) > 40) return a.y0 - b.y0;
+        return a.x0 - b.x0;
+    });
+}
+
+/**
+ * Будує профіль захисту текстових баблів і великих SFX по колонках X.
  */
 function buildBubbleProtectionProfile(rgb, imgW, box) {
     const w = box.x1 - box.x0;
     const h = box.y1 - box.y0;
     const profile = new Float32Array(w);
+    let bubbleRowsDetected = 0;
 
-    // Крок 1: позначити білі/кремові пікселі (потенційні бабли або caption-блоки)
     const brightMask = new Uint8Array(w * h);
     const darkMask = new Uint8Array(w * h);
 
@@ -385,8 +564,7 @@ function buildBubbleProtectionProfile(rgb, imgW, box) {
             const lum = 0.299 * r + 0.587 * g + 0.114 * b;
             const sat = Math.max(r, g, b) - Math.min(r, g, b);
 
-            // Білий бабл або світло-жовтий/кремовий наративний бокс
-            if ((lum >= 228 && sat <= 35) || (r >= 225 && g >= 215 && b >= 140 && lum >= 205)) {
+            if ((lum >= 226 && sat <= 36) || (r >= 225 && g >= 210 && b >= 130 && lum >= 200)) {
                 brightMask[mOff + dx] = 1;
             }
             if (lum <= 95) {
@@ -395,18 +573,12 @@ function buildBubbleProtectionProfile(rgb, imgW, box) {
         }
     }
 
-    // Крок 2: для кожного рядка знаходимо горизонтальні сегменти "світлий фон з темним текстом всередині"
-    // або компактні світлі овали баблів (шириною 28..420px, які містять літери всередині).
-    const padX = 12;
+    const padX = 16;
     for (let dy = 6; dy < h - 6; dy += 2) {
         const mOff = dy * w;
         let dx = 0;
         while (dx < w) {
-            if (!brightMask[mOff + dx]) {
-                dx++;
-                continue;
-            }
-            // Розширюємо сегмент, дозволяючи прогалини до 7px (товщина літер усередині бабла)
+            if (!brightMask[mOff + dx]) { dx++; continue; }
             const segStart = dx;
             let darkTransitions = 0;
             let darkCount = 0;
@@ -422,10 +594,7 @@ function buildBubbleProtectionProfile(rgb, imgW, box) {
                 } else if (darkMask[mOff + dx] && gap < 8) {
                     gap++;
                     darkCount++;
-                    if (!prevDark) {
-                        darkTransitions++;
-                        prevDark = true;
-                    }
+                    if (!prevDark) { darkTransitions++; prevDark = true; }
                 } else {
                     break;
                 }
@@ -433,8 +602,8 @@ function buildBubbleProtectionProfile(rgb, imgW, box) {
             }
 
             const segLen = lastBright - segStart + 1;
-            // Ознака рядка тексту всередині бабла: довжина 24..480px і є мінімум 2 темні переходи (літери)
             if (segLen >= 24 && segLen <= Math.min(480, w * 0.45) && darkTransitions >= 2 && darkCount >= 4) {
+                bubbleRowsDetected++;
                 const pStart = Math.max(0, segStart - padX);
                 const pEnd = Math.min(w - 1, lastBright + padX);
                 for (let px = pStart; px <= pEnd; px++) {
@@ -444,12 +613,11 @@ function buildBubbleProtectionProfile(rgb, imgW, box) {
         }
     }
 
-    return profile;
+    return { profile, hasBubbles: bubbleRowsDetected >= 6 };
 }
 
 /**
- * Будує профіль візуальної енергії (щільності контурів/деталей) для кожної колонки X.
- * Менша енергія = чистіший, спокійніший фон, ідеальне місце для шва.
+ * Профіль візуальної енергії (градієнта) по колонках X.
  */
 function buildColumnEnergyProfile(rgb, imgW, box) {
     const w = box.x1 - box.x0;
@@ -469,7 +637,6 @@ function buildColumnEnergyProfile(rgb, imgW, box) {
             const iR = iC + 3;
             const iU = ((y - 1) * imgW + x) * 3;
             const iD = ((y + 1) * imgW + x) * 3;
-
             const gx = Math.abs(rgb[iR] - rgb[iL]) + Math.abs(rgb[iR + 1] - rgb[iL + 1]) + Math.abs(rgb[iR + 2] - rgb[iL + 2]);
             const gy = Math.abs(rgb[iD] - rgb[iU]) + Math.abs(rgb[iD + 1] - rgb[iU + 1]) + Math.abs(rgb[iD + 2] - rgb[iU + 2]);
             gradSum += (gx + gy) / 6;
@@ -477,46 +644,47 @@ function buildColumnEnergyProfile(rgb, imgW, box) {
         energy[dx] = gradSum / (validH / 2);
     }
 
-    // Легке згладжування (вікно 9px), щоб уникнути випадкових одиничних колонок
     const smoothed = new Float32Array(w);
     const radius = 4;
     for (let dx = 0; dx < w; dx++) {
         let acc = 0, cnt = 0;
         for (let k = -radius; k <= radius; k++) {
             const p = dx + k;
-            if (p >= 0 && p < w) {
-                acc += energy[p];
-                cnt++;
-            }
+            if (p >= 0 && p < w) { acc += energy[p]; cnt++; }
         }
         smoothed[dx] = cnt > 0 ? acc / cnt : 0;
     }
 
-    // Нормалізація в [0..1]
     let maxE = 1e-6;
     for (let dx = 0; dx < w; dx++) if (smoothed[dx] > maxE) maxE = smoothed[dx];
     for (let dx = 0; dx < w; dx++) smoothed[dx] /= maxE;
-
     return smoothed;
 }
 
 /**
- * Розумний поділ ультрашироких панорамних кадрів (AR > maxAr) на 2..4
- * послідовні читабельні кадри-біти без розрізання текстових баблів.
+ * Розумний поділ ультрашироких панорам (AR > maxAr) та широких діалогових
+ * full-width панелей (w >= 1150 && AR >= 1.92 з баблами) на комфортні біти.
  */
-function splitUltraWidePanel(rgb, imgW, box, opts) {
+function splitWidePanelIfNeeded(rgb, imgW, box, opts) {
     const w = box.x1 - box.x0;
     const h = box.y1 - box.y0;
     const ar = w / h;
 
-    if (ar <= opts.maxAr) {
+    const { profile: bubbleProfile, hasBubbles } = buildBubbleProtectionProfile(rgb, imgW, box);
+
+    let numBeats = 1;
+    if (ar > opts.maxAr) {
+        numBeats = Math.min(4, Math.max(2, Math.ceil(ar / opts.targetBeatAr)));
+    } else if (w >= opts.wideDialogueMinW && ar >= opts.wideDialogueAr && hasBubbles) {
+        // Широкий full-width кадр із дрібними діалогами (наприклад 1440x702 з баблами) -> 2 великі читабельні біти!
+        numBeats = 2;
+    }
+
+    if (numBeats <= 1) {
         return [{ ...box, wasSplit: false }];
     }
 
-    const numBeats = Math.min(4, Math.max(2, Math.ceil(ar / opts.targetBeatAr)));
-    const bubbleProfile = buildBubbleProtectionProfile(rgb, imgW, box);
     const energyProfile = buildColumnEnergyProfile(rgb, imgW, box);
-
     const idealBeatW = w / numBeats;
     const splitPoints = [0];
 
@@ -542,16 +710,13 @@ function splitUltraWidePanel(rgb, imgW, box, opts) {
                     bestBubble = bScore;
                 }
             }
-            return { bestX, bestBubble, bestCost };
+            return { bestX, bestBubble };
         };
 
         let res = searchBest(innerRadius);
-        // Якщо у внутрішньому вікні шов зачіпає бабл, розширюємо пошук, щоб обійти його
         if (res.bestBubble > 0) {
             const wider = searchBest(outerRadius);
-            if (wider.bestBubble < res.bestBubble) {
-                res = wider;
-            }
+            if (wider.bestBubble < res.bestBubble) res = wider;
         }
         splitPoints.push(res.bestX);
     }
@@ -562,13 +727,11 @@ function splitUltraWidePanel(rgb, imgW, box, opts) {
         let bx0 = box.x0 + splitPoints[i];
         let bx1 = box.x0 + splitPoints[i + 1];
 
-        // Якщо на самому шві все ж був величезний бабл, додаємо невеликий перехлест (overlap 6%),
-        // щоб жодна літера не зникла при переході між кадрами
         if (i > 0 && bubbleProfile[splitPoints[i]] > 0) {
-            bx0 = Math.max(box.x0, bx0 - Math.round(idealBeatW * 0.06));
+            bx0 = Math.max(box.x0, bx0 - Math.round(idealBeatW * 0.08));
         }
         if (i < numBeats - 1 && bubbleProfile[splitPoints[i + 1]] > 0) {
-            bx1 = Math.min(box.x1, bx1 + Math.round(idealBeatW * 0.06));
+            bx1 = Math.min(box.x1, bx1 + Math.round(idealBeatW * 0.08));
         }
 
         beats.push({
@@ -586,7 +749,7 @@ function splitUltraWidePanel(rgb, imgW, box, opts) {
 }
 
 /**
- * Обробляє одну оригінальну сторінку та повертає масив фінальних координат кадрів.
+ * Повна детекція кадрів на одній оригінальній сторінці.
  */
 async function detectPanelsOnPage(pagePath, opts) {
     const { data: rgb, info } = await sharp(pagePath)
@@ -596,10 +759,9 @@ async function detectPanelsOnPage(pagePath, opts) {
 
     const { width, height } = info;
     const fullBox = { x0: 0, y0: 0, x1: width, y1: height };
-    const trimmedFull = trimWhiteMargins(rgb, width, fullBox, opts);
 
-    // Перевірка на credits spread (зберігаємо цілим, як є)
-    if (isCreditsSpread(rgb, width, height, trimmedFull, opts)) {
+    // 1. Зберегти credits spread цілим
+    if (isCreditsSpread(rgb, width, height, opts)) {
         return {
             width,
             height,
@@ -608,43 +770,40 @@ async function detectPanelsOnPage(pagePath, opts) {
         };
     }
 
-    // Рекурсивний XY-cut по реальних білих гаттерах
-    const rawPanels = recursiveXYCut(rgb, width, fullBox, opts, 0);
+    // 2. Виділення панелей через Connected-Component Labeling
+    const rawPanels = detectPanelsViaCCL(rgb, width, height, opts);
 
-    // Якщо сторінка не розділилась (сплеш-сторінка або full-bleed розворот) — лишаємо цілою
+    // Якщо на сторінці лише 1 компонент (сплеш-сторінка або full-bleed розворот)
     if (rawPanels.length <= 1) {
-        const trimmed = rawPanels.length === 1 ? rawPanels[0] : fullBox;
-        // Якщо обрізання з'їло майже всю площу або це чистий full-bleed сплеш
-        const keepBox = (trimmed.x1 - trimmed.x0) > width * 0.85 && (trimmed.y1 - trimmed.y0) > height * 0.85
-            ? fullBox
-            : trimmed;
         return {
             width,
             height,
             mode: 'splash',
-            panels: [{ ...keepBox, wasSplit: false }]
+            panels: [{ ...fullBox, wasSplit: false }]
         };
     }
 
-    // Мікро-обрізка тонких білих артефактів на краях + фільтр порожніх блоків + спліт ультрашироких панорам
+    // 3. Сортування у природному порядку читання
+    const ordered = sortPanelsReadingOrder(rawPanels);
+
+    // 4. Мікро-обрізка білих артефактів + розумний поділ широких/панорамних кадрів
     const finalPanels = [];
-    for (const p of rawPanels) {
+    for (const p of ordered) {
         const cleaned = microTrimBorderArtifacts(rgb, width, p);
-        if (!hasMeaningfulContent(rgb, width, cleaned)) continue;
-        const beats = splitUltraWidePanel(rgb, width, cleaned, opts);
+        const beats = splitWidePanelIfNeeded(rgb, width, cleaned, opts);
         finalPanels.push(...beats);
     }
 
     return {
         width,
         height,
-        mode: 'panels',
+        mode: 'ccl-panels',
         panels: finalPanels
     };
 }
 
 /**
- * Експортує один кадр з оригінальної сторінки у високій якості (4:4:4, MozJPEG, Lanczos3).
+ * Експорт одного кадру напряму з оригіналу (MozJPEG 92, 4:4:4 chroma, Lanczos3).
  */
 async function exportPanel(pagePath, panelBox, outPath, opts) {
     const extractW = panelBox.x1 - panelBox.x0;
@@ -661,7 +820,6 @@ async function exportPanel(pagePath, panelBox, outPath, opts) {
     let outH = extractH;
     let upscaled = false;
 
-    // Якщо кадр вужчий за minTargetWidth, виконуємо якісний Lanczos3 апскейл + легкий comic sharpen
     if (extractW < opts.minTargetWidth) {
         const targetW = Math.min(opts.minTargetWidth, Math.round(extractW * opts.maxUpscaleFactor));
         if (targetW > extractW) {
@@ -670,23 +828,13 @@ async function exportPanel(pagePath, panelBox, outPath, opts) {
                 kernel: sharp.kernel.lanczos3,
                 withoutEnlargement: false
             });
-            // Делікатний unsharp mask для чіткої туші та тексту баблів без ореолів
-            pipeline = pipeline.sharpen({
-                sigma: 0.85,
-                m1: 0.75,
-                m2: 1.6
-            });
+            pipeline = pipeline.sharpen({ sigma: 0.85, m1: 0.75, m2: 1.6 });
             outW = targetW;
             outH = Math.round(extractH * (targetW / extractW));
             upscaled = true;
         }
     } else {
-        // Для кадрів у нативній високій роздільності — надлегке відновлення мікроконтрасту
-        pipeline = pipeline.sharpen({
-            sigma: 0.45,
-            m1: 0.4,
-            m2: 0.8
-        });
+        pipeline = pipeline.sharpen({ sigma: 0.45, m1: 0.4, m2: 0.8 });
     }
 
     await pipeline
@@ -701,33 +849,22 @@ async function exportPanel(pagePath, panelBox, outPath, opts) {
     return { extractW, extractH, outW, outH, upscaled, sizeKB: Math.round(stat.size / 1024) };
 }
 
-/**
- * Оновлює масив pages у comicflow.js для вказаного коміксу та випуску.
- */
 function updateComicflowJs(jsPath, comicId, chapterNum, relativeImagePaths) {
     let content = fs.readFileSync(jsPath, 'utf8');
 
     const comicMarker = `id: '${comicId}'`;
     const comicIdx = content.indexOf(comicMarker);
-    if (comicIdx === -1) {
-        throw new Error(`Не знайдено комікс "${comicId}" у ${jsPath}`);
-    }
+    if (comicIdx === -1) throw new Error(`Не знайдено комікс "${comicId}" у ${jsPath}`);
 
     const chapterMarker = `num: ${chapterNum},`;
     const chapterIdx = content.indexOf(chapterMarker, comicIdx);
-    if (chapterIdx === -1) {
-        throw new Error(`Не знайдено випуск #${chapterNum} для "${comicId}" у ${jsPath}`);
-    }
+    if (chapterIdx === -1) throw new Error(`Не знайдено випуск #${chapterNum} для "${comicId}" у ${jsPath}`);
 
     const pagesKeyIdx = content.indexOf('pages: [', chapterIdx);
-    if (pagesKeyIdx === -1) {
-        throw new Error(`Не знайдено масив pages для "${comicId}" #${chapterNum}`);
-    }
+    if (pagesKeyIdx === -1) throw new Error(`Не знайдено масив pages для "${comicId}" #${chapterNum}`);
 
     const arrayEndIdx = content.indexOf(']', pagesKeyIdx);
-    if (arrayEndIdx === -1) {
-        throw new Error(`Не знайдено закриваючу дужку ']' масиву pages`);
-    }
+    if (arrayEndIdx === -1) throw new Error(`Не знайдено закриваючу дужку ']' масиву pages`);
 
     const indent = '                        ';
     const closingIndent = '                    ';
@@ -743,14 +880,9 @@ function updateComicflowJs(jsPath, comicId, chapterNum, relativeImagePaths) {
 async function main() {
     const opts = parseArgs(process.argv.slice(2));
     if (!opts.input || !opts.output) {
-        console.log('ComicFlow Smart Comic Slicer v2.0');
+        console.log('ComicFlow Smart Comic Slicer v3.0 (Connected-Component Engine)');
         console.log('Використання:');
         console.log('  node scripts/smart_slice_comic.cjs --input=images/ultron --output=images/ultron/webtoon [--update-js=comicflow.js --comic=ultron --chapter=1]');
-        console.log('\nОпції:');
-        console.log(`  --max-ar=${DEFAULTS.maxAr}        Максимальне співвідношення сторін перед розумним поділом`);
-        console.log(`  --min-width=${DEFAULTS.minTargetWidth}    Мінімальна цільова ширина кадру (Lanczos3 апскейл)`);
-        console.log(`  --quality=${DEFAULTS.jpegQuality}        Якість MozJPEG (4:4:4 chroma)`);
-        console.log('  --dry-run            Лише проаналізувати без запису файлів');
         process.exit(0);
     }
 
@@ -768,19 +900,13 @@ async function main() {
         .filter(f => !f.toLowerCase().includes('cover'))
         .sort(naturalSort);
 
-    if (pageFiles.length === 0) {
-        console.error(`[Помилка] У папці ${inputDir} не знайдено оригінальних сторінок!`);
-        process.exit(1);
-    }
-
-    console.log('=== ComicFlow Smart Comic Slicer v2.0 ===');
+    console.log('=== ComicFlow Smart Comic Slicer v3.0 (CCL + Bubble-Aware) ===');
     console.log(`Вхідні оригінали: ${inputDir} (${pageFiles.length} стор.)`);
     console.log(`Вихідна папка:    ${outputDir}`);
-    console.log(`Параметри:        maxAR=${opts.maxAr}, minWidth=${opts.minTargetWidth}px, quality=${opts.jpegQuality} (4:4:4 MozJPEG)\n`);
+    console.log(`Параметри:        maxAR=${opts.maxAr}, wideDialogueAR=${opts.wideDialogueAr}, minWidth=${opts.minTargetWidth}px, quality=${opts.jpegQuality} (4:4:4 MozJPEG)\n`);
 
     if (!opts.dryRun) {
         fs.mkdirSync(outputDir, { recursive: true });
-        // Очищаємо старі нарізані панелі, щоб не лишилось зайвих хвостів
         for (const old of fs.readdirSync(outputDir)) {
             if (/^panel_\d+\.(jpg|jpeg|png|webp)$/i.test(old)) {
                 fs.unlinkSync(path.join(outputDir, old));
@@ -795,14 +921,13 @@ async function main() {
     let minOutWidth = Infinity;
     let totalBytesKB = 0;
     const relativePaths = [];
-
     const relOutputPrefix = path.relative(process.cwd(), outputDir).split(path.sep).join('/');
 
     for (const file of pageFiles) {
         const pagePath = path.join(inputDir, file);
         const result = await detectPanelsOnPage(pagePath, opts);
         const splitCount = result.panels.filter(p => p.wasSplit).length;
-        console.log(`[${file}] ${result.width}x${result.height} -> mode=${result.mode}, кадрів=${result.panels.length}${splitCount > 0 ? ` (в т.ч. ${splitCount} панорамних бітів)` : ''}`);
+        console.log(`[${file}] ${result.width}x${result.height} -> mode=${result.mode}, кадрів=${result.panels.length}${splitCount > 0 ? ` (в т.ч. ${splitCount} бітів)` : ''}`);
 
         for (const panel of result.panels) {
             panelCounter++;
@@ -822,7 +947,7 @@ async function main() {
                 if (stats.outW < minOutWidth) minOutWidth = stats.outW;
                 totalBytesKB += stats.sizeKB;
                 const tag = panel.wasSplit ? ` [beat ${panel.beatIndex}/${panel.beatTotal}]` : '';
-                const upTag = stats.upscaled ? ` -> ${stats.outW}x${stats.outH} (Lanczos3)` : '';
+                const upTag = stats.upscaled ? ` -> ${stats.outW}x${stats.outH}` : '';
                 console.log(`    -> ${outName}: src=${stats.extractW}x${stats.extractH} (AR=${ar.toFixed(2)})${upTag} ${stats.sizeKB}KB${tag}`);
             } else {
                 console.log(`    -> ${outName}: src=${srcW}x${srcH} (AR=${ar.toFixed(2)})${panel.wasSplit ? ` [beat ${panel.beatIndex}/${panel.beatTotal}]` : ''}`);
@@ -832,17 +957,16 @@ async function main() {
 
     console.log('\n=== ПІДСУМОК НАРІЗКИ ===');
     console.log(`Всього згенеровано кадрів: ${panelCounter}`);
-    console.log(`Панорамних бітів (без зуму): ${totalSplitBeats}`);
-    console.log(`Максимальний AR кадру:       ${maxOutAr.toFixed(2)} (раніше було до 8.40!)`);
+    console.log(`Розбитих широких бітів:    ${totalSplitBeats}`);
+    console.log(`Максимальний AR кадру:     ${maxOutAr.toFixed(2)}`);
     if (!opts.dryRun) {
-        console.log(`Мінімальна ширина кадру:     ${minOutWidth}px (раніше було 440px!)`);
-        console.log(`Апскейлено Lanczos3:         ${totalUpscaled} кадрів`);
-        console.log(`Загальний розмір випуску:    ${(totalBytesKB / 1024).toFixed(2)} MB`);
+        console.log(`Мінімальна ширина кадру:   ${minOutWidth}px`);
+        console.log(`Апскейлено Lanczos3:       ${totalUpscaled} кадрів`);
+        console.log(`Загальний розмір випуску:  ${(totalBytesKB / 1024).toFixed(2)} MB`);
     }
 
     if (!opts.dryRun && opts.updateJs) {
-        const jsPath = path.resolve(opts.updateJs);
-        updateComicflowJs(jsPath, opts.comicId || 'ultron', opts.chapterNum || 1, relativePaths);
+        updateComicflowJs(path.resolve(opts.updateJs), opts.comicId || 'ultron', opts.chapterNum || 1, relativePaths);
     }
 }
 
