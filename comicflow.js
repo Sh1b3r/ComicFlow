@@ -119,6 +119,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     } catch (_) { }
 
+    // ===== CLOUD MEDIA & CDN RESOLVER =====
+    const MEDIA_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Sh1b3r/ComicFlow@master/';
+
+    function resolveMediaUrl(src) {
+        if (!src) return '';
+        if (/^(https?:|\/\/|data:|blob:)/i.test(src)) {
+            return src;
+        }
+        return src;
+    }
+
+    function getMediaFallbackUrl(src) {
+        if (!src || /^(https?:|\/\/|data:|blob:)/i.test(src)) return src;
+        const cleanPath = src.replace(/^(\.\/|\/)/, '');
+        return `${MEDIA_CDN_BASE}${cleanPath}`;
+    }
+
+    window.handleMediaError = function(imgEl, originalSrc) {
+        if (!imgEl || imgEl.dataset.fallbackTried) return;
+        imgEl.dataset.fallbackTried = '1';
+        const fallbackUrl = getMediaFallbackUrl(originalSrc);
+        if (fallbackUrl && fallbackUrl !== imgEl.src) {
+            imgEl.src = fallbackUrl;
+        }
+    };
+
     function getChronoBoltTransformString(r = chronoRotate, s = chronoSkewX, sc = chronoScale) {
         if (Math.abs(sc - 1.0) < 0.01) {
             if (r === 0) {
@@ -1296,7 +1322,51 @@ document.addEventListener('DOMContentLoaded', () => {
                         { img: 'images/ultron/webtoon/panel_113.jpg' },
                         { img: 'images/ultron/webtoon/panel_114.jpg' },
                         { img: 'images/ultron/webtoon/panel_115.jpg' },
-                        { img: 'images/ultron/webtoon/panel_116.jpg' }
+                        { img: 'images/ultron/webtoon/panel_116.jpg' },
+                        { img: 'images/ultron/webtoon/panel_117.jpg' },
+                        { img: 'images/ultron/webtoon/panel_118.jpg' },
+                        { img: 'images/ultron/webtoon/panel_119.jpg' },
+                        { img: 'images/ultron/webtoon/panel_120.jpg' },
+                        { img: 'images/ultron/webtoon/panel_121.jpg' },
+                        { img: 'images/ultron/webtoon/panel_122.jpg' },
+                        { img: 'images/ultron/webtoon/panel_123.jpg' },
+                        { img: 'images/ultron/webtoon/panel_124.jpg' },
+                        { img: 'images/ultron/webtoon/panel_125.jpg' },
+                        { img: 'images/ultron/webtoon/panel_126.jpg' },
+                        { img: 'images/ultron/webtoon/panel_127.jpg' },
+                        { img: 'images/ultron/webtoon/panel_128.jpg' },
+                        { img: 'images/ultron/webtoon/panel_129.jpg' },
+                        { img: 'images/ultron/webtoon/panel_130.jpg' },
+                        { img: 'images/ultron/webtoon/panel_131.jpg' },
+                        { img: 'images/ultron/webtoon/panel_132.jpg' },
+                        { img: 'images/ultron/webtoon/panel_133.jpg' },
+                        { img: 'images/ultron/webtoon/panel_134.jpg' },
+                        { img: 'images/ultron/webtoon/panel_135.jpg' },
+                        { img: 'images/ultron/webtoon/panel_136.jpg' },
+                        { img: 'images/ultron/webtoon/panel_137.jpg' },
+                        { img: 'images/ultron/webtoon/panel_138.jpg' },
+                        { img: 'images/ultron/webtoon/panel_139.jpg' },
+                        { img: 'images/ultron/webtoon/panel_140.jpg' },
+                        { img: 'images/ultron/webtoon/panel_141.jpg' },
+                        { img: 'images/ultron/webtoon/panel_142.jpg' },
+                        { img: 'images/ultron/webtoon/panel_143.jpg' },
+                        { img: 'images/ultron/webtoon/panel_144.jpg' },
+                        { img: 'images/ultron/webtoon/panel_145.jpg' },
+                        { img: 'images/ultron/webtoon/panel_146.jpg' },
+                        { img: 'images/ultron/webtoon/panel_147.jpg' },
+                        { img: 'images/ultron/webtoon/panel_148.jpg' },
+                        { img: 'images/ultron/webtoon/panel_149.jpg' },
+                        { img: 'images/ultron/webtoon/panel_150.jpg' },
+                        { img: 'images/ultron/webtoon/panel_151.jpg' },
+                        { img: 'images/ultron/webtoon/panel_152.jpg' },
+                        { img: 'images/ultron/webtoon/panel_153.jpg' },
+                        { img: 'images/ultron/webtoon/panel_154.jpg' },
+                        { img: 'images/ultron/webtoon/panel_155.jpg' },
+                        { img: 'images/ultron/webtoon/panel_156.jpg' },
+                        { img: 'images/ultron/webtoon/panel_157.jpg' },
+                        { img: 'images/ultron/webtoon/panel_158.jpg' },
+                        { img: 'images/ultron/webtoon/panel_159.jpg' },
+                        { img: 'images/ultron/webtoon/panel_160.jpg' }
                     ]
                 },
                 {
@@ -1600,7 +1670,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.innerHTML = `
             <div class="card-cover-wrap">
                 <span class="card-lang-pill">${scanBadgeText}</span>
-                ${comic.cover && comic.cover.img ? `<img src="${comic.cover.img}" alt="${titleText}" class="cover-image-pic">` : `
+                ${comic.cover && comic.cover.img ? `<img src="${resolveMediaUrl(comic.cover.img)}" onerror="handleMediaError(this, '${comic.cover.img}')" alt="${titleText}" class="cover-image-pic">` : `
                 <div class="card-cover-art" style="background: ${comic.cover.bg};">
                     <div class="cover-top-strip">
                         <span class="cover-publisher">${comic.cover.publisher || 'MARVEL'}</span>
@@ -1708,7 +1778,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     card.className = 'continue-card';
                     card.dataset.comicId = comic.id;
                     card.innerHTML = `
-                        <div class="continue-cover">${comic.cover && comic.cover.img ? `<img src="${comic.cover.img}" alt="${comic.title}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">` : `${comic.cover.logo || comic.title} #${data.chapter}`}</div>
+                        <div class="continue-cover">${comic.cover && comic.cover.img ? `<img src="${resolveMediaUrl(comic.cover.img)}" onerror="handleMediaError(this, '${comic.cover.img}')" alt="${comic.title}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">` : `${comic.cover.logo || comic.title} #${data.chapter}`}</div>
                         <div class="continue-info">
                             <div class="continue-title">${(COMIC_I18N[comic.id]?.fullTitle && COMIC_I18N[comic.id].fullTitle[currentAppLanguage]) || comic.fullTitle} • #${String(data.chapter).padStart(3, '0')}</div>
                             <div class="continue-progress-wrap">
@@ -2631,7 +2701,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const heroPosterImg = document.getElementById('hero-poster-img');
         if (heroPosterImg) {
-            heroPosterImg.src = 'images/ultron/cover.jpg';
+            heroPosterImg.onerror = () => handleMediaError(heroPosterImg, 'images/ultron/cover.jpg');
+            heroPosterImg.src = resolveMediaUrl('images/ultron/cover.jpg');
         }
 
         const posterLogo = document.querySelector('.hero-poster .poster-logo');
@@ -3361,7 +3432,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 titleCoverFrame.appendChild(titleCoverImg);
             }
             if (titleCoverImg) {
-                titleCoverImg.src = comic.cover.img;
+                titleCoverImg.onerror = () => handleMediaError(titleCoverImg, comic.cover.img);
+                titleCoverImg.src = resolveMediaUrl(comic.cover.img);
                 titleCoverImg.alt = comic.title;
                 titleCoverImg.style.display = 'block';
             }
@@ -3538,7 +3610,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     pageEl.classList.add('comic-strip-image-page');
                     pageEl.innerHTML = `
                         <div class="strip-image-wrapper">
-                            <img src="${pageData.img}" alt="${comic.title} - ${I18N[currentAppLanguage].page} ${pIdx + 1}" class="reader-strip-image" loading="${pIdx < 5 ? 'eager' : 'lazy'}" decoding="${pIdx < 5 ? 'sync' : 'async'}">
+                            <img src="${resolveMediaUrl(pageData.img)}" onerror="handleMediaError(this, '${pageData.img}')" alt="${comic.title} - ${I18N[currentAppLanguage].page} ${pIdx + 1}" class="reader-strip-image" loading="${pIdx < 5 ? 'eager' : 'lazy'}" decoding="${pIdx < 5 ? 'sync' : 'async'}">
                         </div>
                     `;
                 } else {
@@ -3706,7 +3778,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         setTimeout(() => {
-            const restImgs = chapter.pages.slice(5).map(p => p.img).filter(Boolean);
+            const restImgs = chapter.pages.slice(5).map(p => resolveMediaUrl(p.img)).filter(Boolean);
             let pumpIdx = 0;
             const pump = () => {
                 if (pumpIdx >= restImgs.length) return;
@@ -3714,6 +3786,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 pumpIdx += 4;
                 chunk.forEach(s => {
                     const pre = new Image();
+                    pre.onerror = () => {
+                        const fb = getMediaFallbackUrl(s);
+                        if (fb && fb !== pre.src) pre.src = fb;
+                    };
                     pre.src = s;
                 });
                 setTimeout(pump, 200);
