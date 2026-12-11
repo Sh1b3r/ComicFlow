@@ -2837,6 +2837,146 @@ body.reader-mode-page .reader-page-nav-bar {
     line-height: 0;
 }
 
+/* ===== CINEMA PANORAMA (Intact wide panels with comfortable readable height) ===== */
+.strip-image-wrapper.is-panorama {
+    overflow: hidden;
+    background-color: #08090d;
+}
+
+.panorama-scroll-track {
+    width: 100%;
+    overflow-x: visible;
+    overflow-y: hidden;
+    line-height: 0;
+}
+
+.panorama-scroll-track::-webkit-scrollbar {
+    display: none;
+}
+
+.panorama-swipe-hint {
+    display: none;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 4;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(8, 9, 13, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.strip-image-wrapper.is-panorama.panorama-panned .panorama-swipe-hint {
+    opacity: 0;
+    transform: translateX(6px);
+}
+
+.panorama-progress-track {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.panorama-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent, #E62429);
+    transition: width 0.08s linear;
+}
+
+/* On mobile/tablet: ALL panorama panels render at generous readable height with smooth horizontal glide */
+@media (max-width: 899px) {
+    .strip-image-wrapper.is-panorama .panorama-scroll-track {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        touch-action: pan-x pan-y;
+    }
+
+    .strip-image-wrapper.is-panorama .reader-strip-image {
+        width: auto;
+        max-width: none;
+        height: clamp(275px, 38dvh, 360px);
+        object-fit: cover;
+    }
+
+    .strip-image-wrapper.is-ultra-panorama .reader-strip-image {
+        height: clamp(255px, 34dvh, 320px);
+    }
+
+    .strip-image-wrapper.is-panorama .panorama-swipe-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .strip-image-wrapper.is-panorama .panorama-progress-track {
+        display: block;
+    }
+
+    .strip-image-wrapper.is-panorama::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 28px;
+        background: linear-gradient(to left, rgba(8, 9, 13, 0.72), transparent);
+        pointer-events: none;
+        z-index: 3;
+        transition: opacity 0.25s ease;
+    }
+
+    .strip-image-wrapper.is-panorama.panorama-end::after {
+        opacity: 0;
+    }
+}
+
+/* On desktop: only extreme ultra-wide spreads (AR >= 4.8, e.g. 8.4:1) pan horizontally */
+@media (min-width: 900px) {
+    .strip-image-wrapper.is-ultra-panorama .panorama-scroll-track {
+        overflow-x: auto;
+        scrollbar-width: thin;
+        cursor: grab;
+    }
+
+    .strip-image-wrapper.is-ultra-panorama .panorama-scroll-track.is-dragging {
+        cursor: grabbing;
+    }
+
+    .strip-image-wrapper.is-ultra-panorama .reader-strip-image {
+        width: auto;
+        max-width: none;
+        height: clamp(300px, 42vh, 420px);
+    }
+
+    .strip-image-wrapper.is-ultra-panorama .panorama-swipe-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .strip-image-wrapper.is-ultra-panorama .panorama-progress-track {
+        display: block;
+    }
+}
+
 .reader-strip-image {
     display: block;
     width: 100%;

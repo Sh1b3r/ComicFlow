@@ -1219,55 +1219,55 @@ document.addEventListener('DOMContentLoaded', () => {
                         { img: 'images/ultron/webtoon/panel_010.jpg' },
                         { img: 'images/ultron/webtoon/panel_011.jpg' },
                         { img: 'images/ultron/webtoon/panel_012.jpg' },
-                        { img: 'images/ultron/webtoon/panel_013.jpg' },
+                        { img: 'images/ultron/webtoon/panel_013.jpg', panorama: true, ar: 4.05 },
                         { img: 'images/ultron/webtoon/panel_014.jpg' },
                         { img: 'images/ultron/webtoon/panel_015.jpg' },
                         { img: 'images/ultron/webtoon/panel_016.jpg' },
                         { img: 'images/ultron/webtoon/panel_017.jpg' },
                         { img: 'images/ultron/webtoon/panel_018.jpg' },
-                        { img: 'images/ultron/webtoon/panel_019.jpg' },
+                        { img: 'images/ultron/webtoon/panel_019.jpg', panorama: true, ar: 3.43 },
                         { img: 'images/ultron/webtoon/panel_020.jpg' },
                         { img: 'images/ultron/webtoon/panel_021.jpg' },
-                        { img: 'images/ultron/webtoon/panel_022.jpg' },
-                        { img: 'images/ultron/webtoon/panel_023.jpg' },
-                        { img: 'images/ultron/webtoon/panel_024.jpg' },
-                        { img: 'images/ultron/webtoon/panel_025.jpg' },
+                        { img: 'images/ultron/webtoon/panel_022.jpg', panorama: true, ar: 4.13 },
+                        { img: 'images/ultron/webtoon/panel_023.jpg', panorama: true, ar: 2.08 },
+                        { img: 'images/ultron/webtoon/panel_024.jpg', panorama: true, ar: 4.38 },
+                        { img: 'images/ultron/webtoon/panel_025.jpg', panorama: true, ar: 4.36 },
                         { img: 'images/ultron/webtoon/panel_026.jpg' },
                         { img: 'images/ultron/webtoon/panel_027.jpg' },
-                        { img: 'images/ultron/webtoon/panel_028.jpg' },
-                        { img: 'images/ultron/webtoon/panel_029.jpg' },
+                        { img: 'images/ultron/webtoon/panel_028.jpg', panorama: true, ar: 4.32 },
+                        { img: 'images/ultron/webtoon/panel_029.jpg', panorama: true, ar: 4.46 },
                         { img: 'images/ultron/webtoon/panel_030.jpg' },
                         { img: 'images/ultron/webtoon/panel_031.jpg' },
                         { img: 'images/ultron/webtoon/panel_032.jpg' },
                         { img: 'images/ultron/webtoon/panel_033.jpg' },
-                        { img: 'images/ultron/webtoon/panel_034.jpg' },
-                        { img: 'images/ultron/webtoon/panel_035.jpg' },
+                        { img: 'images/ultron/webtoon/panel_034.jpg', panorama: true, ar: 4.14 },
+                        { img: 'images/ultron/webtoon/panel_035.jpg', panorama: true, ar: 6.35 },
                         { img: 'images/ultron/webtoon/panel_036.jpg' },
-                        { img: 'images/ultron/webtoon/panel_037.jpg' },
+                        { img: 'images/ultron/webtoon/panel_037.jpg', panorama: true, ar: 2.75 },
                         { img: 'images/ultron/webtoon/panel_038.jpg' },
-                        { img: 'images/ultron/webtoon/panel_039.jpg' },
+                        { img: 'images/ultron/webtoon/panel_039.jpg', panorama: true, ar: 4.19 },
                         { img: 'images/ultron/webtoon/panel_040.jpg' },
                         { img: 'images/ultron/webtoon/panel_041.jpg' },
                         { img: 'images/ultron/webtoon/panel_042.jpg' },
                         { img: 'images/ultron/webtoon/panel_043.jpg' },
-                        { img: 'images/ultron/webtoon/panel_044.jpg' },
-                        { img: 'images/ultron/webtoon/panel_045.jpg' },
-                        { img: 'images/ultron/webtoon/panel_046.jpg' },
-                        { img: 'images/ultron/webtoon/panel_047.jpg' },
-                        { img: 'images/ultron/webtoon/panel_048.jpg' },
+                        { img: 'images/ultron/webtoon/panel_044.jpg', panorama: true, ar: 4.49 },
+                        { img: 'images/ultron/webtoon/panel_045.jpg', panorama: true, ar: 2.05 },
+                        { img: 'images/ultron/webtoon/panel_046.jpg', panorama: true, ar: 4.16 },
+                        { img: 'images/ultron/webtoon/panel_047.jpg', panorama: true, ar: 4.13 },
+                        { img: 'images/ultron/webtoon/panel_048.jpg', panorama: true, ar: 4.21 },
                         { img: 'images/ultron/webtoon/panel_049.jpg' },
                         { img: 'images/ultron/webtoon/panel_050.jpg' },
                         { img: 'images/ultron/webtoon/panel_051.jpg' },
-                        { img: 'images/ultron/webtoon/panel_052.jpg' },
+                        { img: 'images/ultron/webtoon/panel_052.jpg', panorama: true, ar: 4.19 },
                         { img: 'images/ultron/webtoon/panel_053.jpg' },
-                        { img: 'images/ultron/webtoon/panel_054.jpg' },
-                        { img: 'images/ultron/webtoon/panel_055.jpg' },
-                        { img: 'images/ultron/webtoon/panel_056.jpg' },
+                        { img: 'images/ultron/webtoon/panel_054.jpg', panorama: true, ar: 4.13 },
+                        { img: 'images/ultron/webtoon/panel_055.jpg', panorama: true, ar: 4.56 },
+                        { img: 'images/ultron/webtoon/panel_056.jpg', panorama: true, ar: 4.18 },
                         { img: 'images/ultron/webtoon/panel_057.jpg' },
                         { img: 'images/ultron/webtoon/panel_058.jpg' },
-                        { img: 'images/ultron/webtoon/panel_059.jpg' },
-                        { img: 'images/ultron/webtoon/panel_060.jpg' },
-                        { img: 'images/ultron/webtoon/panel_061.jpg' },
+                        { img: 'images/ultron/webtoon/panel_059.jpg', panorama: true, ar: 4.17 },
+                        { img: 'images/ultron/webtoon/panel_060.jpg', panorama: true, ar: 4.54 },
+                        { img: 'images/ultron/webtoon/panel_061.jpg', panorama: true, ar: 4.16 },
                         { img: 'images/ultron/webtoon/panel_062.jpg' },
                         { img: 'images/ultron/webtoon/panel_063.jpg' },
                         { img: 'images/ultron/webtoon/panel_064.jpg' },
@@ -1276,26 +1276,26 @@ document.addEventListener('DOMContentLoaded', () => {
                         { img: 'images/ultron/webtoon/panel_067.jpg' },
                         { img: 'images/ultron/webtoon/panel_068.jpg' },
                         { img: 'images/ultron/webtoon/panel_069.jpg' },
-                        { img: 'images/ultron/webtoon/panel_070.jpg' },
-                        { img: 'images/ultron/webtoon/panel_071.jpg' },
-                        { img: 'images/ultron/webtoon/panel_072.jpg' },
-                        { img: 'images/ultron/webtoon/panel_073.jpg' },
-                        { img: 'images/ultron/webtoon/panel_074.jpg' },
-                        { img: 'images/ultron/webtoon/panel_075.jpg' },
+                        { img: 'images/ultron/webtoon/panel_070.jpg', panorama: true, ar: 8.4 },
+                        { img: 'images/ultron/webtoon/panel_071.jpg', panorama: true, ar: 4.38 },
+                        { img: 'images/ultron/webtoon/panel_072.jpg', panorama: true, ar: 4.04 },
+                        { img: 'images/ultron/webtoon/panel_073.jpg', panorama: true, ar: 4.54 },
+                        { img: 'images/ultron/webtoon/panel_074.jpg', panorama: true, ar: 4.16 },
+                        { img: 'images/ultron/webtoon/panel_075.jpg', panorama: true, ar: 8.3 },
                         { img: 'images/ultron/webtoon/panel_076.jpg' },
-                        { img: 'images/ultron/webtoon/panel_077.jpg' },
-                        { img: 'images/ultron/webtoon/panel_078.jpg' },
-                        { img: 'images/ultron/webtoon/panel_079.jpg' },
+                        { img: 'images/ultron/webtoon/panel_077.jpg', panorama: true, ar: 4.11 },
+                        { img: 'images/ultron/webtoon/panel_078.jpg', panorama: true, ar: 4.04 },
+                        { img: 'images/ultron/webtoon/panel_079.jpg', panorama: true, ar: 2.01 },
                         { img: 'images/ultron/webtoon/panel_080.jpg' },
-                        { img: 'images/ultron/webtoon/panel_081.jpg' },
-                        { img: 'images/ultron/webtoon/panel_082.jpg' },
-                        { img: 'images/ultron/webtoon/panel_083.jpg' },
-                        { img: 'images/ultron/webtoon/panel_084.jpg' },
-                        { img: 'images/ultron/webtoon/panel_085.jpg' },
-                        { img: 'images/ultron/webtoon/panel_086.jpg' },
-                        { img: 'images/ultron/webtoon/panel_087.jpg' },
-                        { img: 'images/ultron/webtoon/panel_088.jpg' },
-                        { img: 'images/ultron/webtoon/panel_089.jpg' },
+                        { img: 'images/ultron/webtoon/panel_081.jpg', panorama: true, ar: 4.2 },
+                        { img: 'images/ultron/webtoon/panel_082.jpg', panorama: true, ar: 4.28 },
+                        { img: 'images/ultron/webtoon/panel_083.jpg', panorama: true, ar: 4.4 },
+                        { img: 'images/ultron/webtoon/panel_084.jpg', panorama: true, ar: 3.92 },
+                        { img: 'images/ultron/webtoon/panel_085.jpg', panorama: true, ar: 4.46 },
+                        { img: 'images/ultron/webtoon/panel_086.jpg', panorama: true, ar: 4.18 },
+                        { img: 'images/ultron/webtoon/panel_087.jpg', panorama: true, ar: 4.02 },
+                        { img: 'images/ultron/webtoon/panel_088.jpg', panorama: true, ar: 4.29 },
+                        { img: 'images/ultron/webtoon/panel_089.jpg', panorama: true, ar: 4.07 },
                         { img: 'images/ultron/webtoon/panel_090.jpg' },
                         { img: 'images/ultron/webtoon/panel_091.jpg' },
                         { img: 'images/ultron/webtoon/panel_092.jpg' },
@@ -1303,130 +1303,22 @@ document.addEventListener('DOMContentLoaded', () => {
                         { img: 'images/ultron/webtoon/panel_094.jpg' },
                         { img: 'images/ultron/webtoon/panel_095.jpg' },
                         { img: 'images/ultron/webtoon/panel_096.jpg' },
-                        { img: 'images/ultron/webtoon/panel_097.jpg' },
+                        { img: 'images/ultron/webtoon/panel_097.jpg', panorama: true, ar: 2.05 },
                         { img: 'images/ultron/webtoon/panel_098.jpg' },
                         { img: 'images/ultron/webtoon/panel_099.jpg' },
                         { img: 'images/ultron/webtoon/panel_100.jpg' },
-                        { img: 'images/ultron/webtoon/panel_101.jpg' },
-                        { img: 'images/ultron/webtoon/panel_102.jpg' },
-                        { img: 'images/ultron/webtoon/panel_103.jpg' },
+                        { img: 'images/ultron/webtoon/panel_101.jpg', panorama: true, ar: 4.08 },
+                        { img: 'images/ultron/webtoon/panel_102.jpg', panorama: true, ar: 3.8 },
+                        { img: 'images/ultron/webtoon/panel_103.jpg', panorama: true, ar: 2.07 },
                         { img: 'images/ultron/webtoon/panel_104.jpg' },
                         { img: 'images/ultron/webtoon/panel_105.jpg' },
                         { img: 'images/ultron/webtoon/panel_106.jpg' },
-                        { img: 'images/ultron/webtoon/panel_107.jpg' },
-                        { img: 'images/ultron/webtoon/panel_108.jpg' },
-                        { img: 'images/ultron/webtoon/panel_109.jpg' },
-                        { img: 'images/ultron/webtoon/panel_110.jpg' },
-                        { img: 'images/ultron/webtoon/panel_111.jpg' },
-                        { img: 'images/ultron/webtoon/panel_112.jpg' },
-                        { img: 'images/ultron/webtoon/panel_113.jpg' },
-                        { img: 'images/ultron/webtoon/panel_114.jpg' },
-                        { img: 'images/ultron/webtoon/panel_115.jpg' },
-                        { img: 'images/ultron/webtoon/panel_116.jpg' },
-                        { img: 'images/ultron/webtoon/panel_117.jpg' },
-                        { img: 'images/ultron/webtoon/panel_118.jpg' },
-                        { img: 'images/ultron/webtoon/panel_119.jpg' },
-                        { img: 'images/ultron/webtoon/panel_120.jpg' },
-                        { img: 'images/ultron/webtoon/panel_121.jpg' },
-                        { img: 'images/ultron/webtoon/panel_122.jpg' },
-                        { img: 'images/ultron/webtoon/panel_123.jpg' },
-                        { img: 'images/ultron/webtoon/panel_124.jpg' },
-                        { img: 'images/ultron/webtoon/panel_125.jpg' },
-                        { img: 'images/ultron/webtoon/panel_126.jpg' },
-                        { img: 'images/ultron/webtoon/panel_127.jpg' },
-                        { img: 'images/ultron/webtoon/panel_128.jpg' },
-                        { img: 'images/ultron/webtoon/panel_129.jpg' },
-                        { img: 'images/ultron/webtoon/panel_130.jpg' },
-                        { img: 'images/ultron/webtoon/panel_131.jpg' },
-                        { img: 'images/ultron/webtoon/panel_132.jpg' },
-                        { img: 'images/ultron/webtoon/panel_133.jpg' },
-                        { img: 'images/ultron/webtoon/panel_134.jpg' },
-                        { img: 'images/ultron/webtoon/panel_135.jpg' },
-                        { img: 'images/ultron/webtoon/panel_136.jpg' },
-                        { img: 'images/ultron/webtoon/panel_137.jpg' },
-                        { img: 'images/ultron/webtoon/panel_138.jpg' },
-                        { img: 'images/ultron/webtoon/panel_139.jpg' },
-                        { img: 'images/ultron/webtoon/panel_140.jpg' },
-                        { img: 'images/ultron/webtoon/panel_141.jpg' },
-                        { img: 'images/ultron/webtoon/panel_142.jpg' },
-                        { img: 'images/ultron/webtoon/panel_143.jpg' },
-                        { img: 'images/ultron/webtoon/panel_144.jpg' },
-                        { img: 'images/ultron/webtoon/panel_145.jpg' },
-                        { img: 'images/ultron/webtoon/panel_146.jpg' },
-                        { img: 'images/ultron/webtoon/panel_147.jpg' },
-                        { img: 'images/ultron/webtoon/panel_148.jpg' },
-                        { img: 'images/ultron/webtoon/panel_149.jpg' },
-                        { img: 'images/ultron/webtoon/panel_150.jpg' },
-                        { img: 'images/ultron/webtoon/panel_151.jpg' },
-                        { img: 'images/ultron/webtoon/panel_152.jpg' },
-                        { img: 'images/ultron/webtoon/panel_153.jpg' },
-                        { img: 'images/ultron/webtoon/panel_154.jpg' },
-                        { img: 'images/ultron/webtoon/panel_155.jpg' },
-                        { img: 'images/ultron/webtoon/panel_156.jpg' },
-                        { img: 'images/ultron/webtoon/panel_157.jpg' },
-                        { img: 'images/ultron/webtoon/panel_158.jpg' },
-                        { img: 'images/ultron/webtoon/panel_159.jpg' },
-                        { img: 'images/ultron/webtoon/panel_160.jpg' },
-                        { img: 'images/ultron/webtoon/panel_161.jpg' },
-                        { img: 'images/ultron/webtoon/panel_162.jpg' },
-                        { img: 'images/ultron/webtoon/panel_163.jpg' },
-                        { img: 'images/ultron/webtoon/panel_164.jpg' },
-                        { img: 'images/ultron/webtoon/panel_165.jpg' },
-                        { img: 'images/ultron/webtoon/panel_166.jpg' },
-                        { img: 'images/ultron/webtoon/panel_167.jpg' },
-                        { img: 'images/ultron/webtoon/panel_168.jpg' },
-                        { img: 'images/ultron/webtoon/panel_169.jpg' },
-                        { img: 'images/ultron/webtoon/panel_170.jpg' },
-                        { img: 'images/ultron/webtoon/panel_171.jpg' },
-                        { img: 'images/ultron/webtoon/panel_172.jpg' },
-                        { img: 'images/ultron/webtoon/panel_173.jpg' },
-                        { img: 'images/ultron/webtoon/panel_174.jpg' },
-                        { img: 'images/ultron/webtoon/panel_175.jpg' },
-                        { img: 'images/ultron/webtoon/panel_176.jpg' },
-                        { img: 'images/ultron/webtoon/panel_177.jpg' },
-                        { img: 'images/ultron/webtoon/panel_178.jpg' },
-                        { img: 'images/ultron/webtoon/panel_179.jpg' },
-                        { img: 'images/ultron/webtoon/panel_180.jpg' },
-                        { img: 'images/ultron/webtoon/panel_181.jpg' },
-                        { img: 'images/ultron/webtoon/panel_182.jpg' },
-                        { img: 'images/ultron/webtoon/panel_183.jpg' },
-                        { img: 'images/ultron/webtoon/panel_184.jpg' },
-                        { img: 'images/ultron/webtoon/panel_185.jpg' },
-                        { img: 'images/ultron/webtoon/panel_186.jpg' },
-                        { img: 'images/ultron/webtoon/panel_187.jpg' },
-                        { img: 'images/ultron/webtoon/panel_188.jpg' },
-                        { img: 'images/ultron/webtoon/panel_189.jpg' },
-                        { img: 'images/ultron/webtoon/panel_190.jpg' },
-                        { img: 'images/ultron/webtoon/panel_191.jpg' },
-                        { img: 'images/ultron/webtoon/panel_192.jpg' },
-                        { img: 'images/ultron/webtoon/panel_193.jpg' },
-                        { img: 'images/ultron/webtoon/panel_194.jpg' },
-                        { img: 'images/ultron/webtoon/panel_195.jpg' },
-                        { img: 'images/ultron/webtoon/panel_196.jpg' },
-                        { img: 'images/ultron/webtoon/panel_197.jpg' },
-                        { img: 'images/ultron/webtoon/panel_198.jpg' },
-                        { img: 'images/ultron/webtoon/panel_199.jpg' },
-                        { img: 'images/ultron/webtoon/panel_200.jpg' },
-                        { img: 'images/ultron/webtoon/panel_201.jpg' },
-                        { img: 'images/ultron/webtoon/panel_202.jpg' },
-                        { img: 'images/ultron/webtoon/panel_203.jpg' },
-                        { img: 'images/ultron/webtoon/panel_204.jpg' },
-                        { img: 'images/ultron/webtoon/panel_205.jpg' },
-                        { img: 'images/ultron/webtoon/panel_206.jpg' },
-                        { img: 'images/ultron/webtoon/panel_207.jpg' },
-                        { img: 'images/ultron/webtoon/panel_208.jpg' },
-                        { img: 'images/ultron/webtoon/panel_209.jpg' },
-                        { img: 'images/ultron/webtoon/panel_210.jpg' },
-                        { img: 'images/ultron/webtoon/panel_211.jpg' },
-                        { img: 'images/ultron/webtoon/panel_212.jpg' },
-                        { img: 'images/ultron/webtoon/panel_213.jpg' },
-                        { img: 'images/ultron/webtoon/panel_214.jpg' },
-                        { img: 'images/ultron/webtoon/panel_215.jpg' },
-                        { img: 'images/ultron/webtoon/panel_216.jpg' },
-                        { img: 'images/ultron/webtoon/panel_217.jpg' },
-                        { img: 'images/ultron/webtoon/panel_218.jpg' },
-                        { img: 'images/ultron/webtoon/panel_219.jpg' },
-                        { img: 'images/ultron/webtoon/panel_220.jpg' }
+                        { img: 'images/ultron/webtoon/panel_107.jpg', panorama: true, ar: 4.36 },
+                        { img: 'images/ultron/webtoon/panel_108.jpg', panorama: true, ar: 4.3 },
+                        { img: 'images/ultron/webtoon/panel_109.jpg', panorama: true, ar: 2.14 },
+                        { img: 'images/ultron/webtoon/panel_110.jpg', panorama: true, ar: 4.02 },
+                        { img: 'images/ultron/webtoon/panel_111.jpg', panorama: true, ar: 4 },
+                        { img: 'images/ultron/webtoon/panel_112.jpg' }
                     ]
                 },
                 {
@@ -3668,11 +3560,63 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (pageData.img) {
                     pageEl.classList.add('comic-strip-image-page');
-                    pageEl.innerHTML = `
-                        <div class="strip-image-wrapper">
-                            <img src="${resolveMediaUrl(pageData.img)}" onerror="handleMediaError(this, '${pageData.img}')" alt="${comic.title} - ${I18N[currentAppLanguage].page} ${pIdx + 1}" class="reader-strip-image" loading="${pIdx < 5 ? 'eager' : 'lazy'}" decoding="${pIdx < 5 ? 'sync' : 'async'}">
-                        </div>
-                    `;
+                    const isPanorama = Boolean(pageData.panorama);
+                    const isUltraPanorama = Boolean(pageData.panorama && pageData.ar && pageData.ar >= 4.8);
+                    const panHintText = currentAppLanguage === 'en' ? '⟷ Swipe' : '⟷ Панорама';
+                    if (isPanorama) {
+                        pageEl.innerHTML = `
+                            <div class="strip-image-wrapper is-panorama${isUltraPanorama ? ' is-ultra-panorama' : ''}">
+                                <div class="panorama-scroll-track">
+                                    <img src="${resolveMediaUrl(pageData.img)}" onerror="handleMediaError(this, '${pageData.img}')" alt="${comic.title} - ${I18N[currentAppLanguage].page} ${pIdx + 1}" class="reader-strip-image" loading="${pIdx < 5 ? 'eager' : 'lazy'}" decoding="${pIdx < 5 ? 'sync' : 'async'}">
+                                </div>
+                                <span class="panorama-swipe-hint" aria-hidden="true">${panHintText}</span>
+                                <div class="panorama-progress-track" aria-hidden="true"><div class="panorama-progress-fill"></div></div>
+                            </div>
+                        `;
+                        const wrapper = pageEl.querySelector('.strip-image-wrapper');
+                        const track = pageEl.querySelector('.panorama-scroll-track');
+                        const fill = pageEl.querySelector('.panorama-progress-fill');
+                        if (wrapper && track) {
+                            track.addEventListener('scroll', () => {
+                                const maxScroll = track.scrollWidth - track.clientWidth;
+                                if (maxScroll > 8) {
+                                    if (track.scrollLeft > 12) wrapper.classList.add('panorama-panned');
+                                    const pct = Math.min(100, Math.max(0, (track.scrollLeft / maxScroll) * 100));
+                                    if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+                                    wrapper.classList.toggle('panorama-end', track.scrollLeft >= maxScroll - 8);
+                                }
+                            }, { passive: true });
+
+                            if (isUltraPanorama) {
+                                let isMousePanning = false;
+                                let mouseStartX = 0;
+                                let startScrollLeft = 0;
+                                track.addEventListener('mousedown', (ev) => {
+                                    if (ev.button !== 0 || track.scrollWidth <= track.clientWidth + 4) return;
+                                    isMousePanning = true;
+                                    mouseStartX = ev.clientX;
+                                    startScrollLeft = track.scrollLeft;
+                                    track.classList.add('is-dragging');
+                                    ev.preventDefault();
+                                });
+                                window.addEventListener('mousemove', (ev) => {
+                                    if (!isMousePanning) return;
+                                    track.scrollLeft = startScrollLeft - (ev.clientX - mouseStartX);
+                                });
+                                window.addEventListener('mouseup', () => {
+                                    if (!isMousePanning) return;
+                                    isMousePanning = false;
+                                    track.classList.remove('is-dragging');
+                                });
+                            }
+                        }
+                    } else {
+                        pageEl.innerHTML = `
+                            <div class="strip-image-wrapper">
+                                <img src="${resolveMediaUrl(pageData.img)}" onerror="handleMediaError(this, '${pageData.img}')" alt="${comic.title} - ${I18N[currentAppLanguage].page} ${pIdx + 1}" class="reader-strip-image" loading="${pIdx < 5 ? 'eager' : 'lazy'}" decoding="${pIdx < 5 ? 'sync' : 'async'}">
+                            </div>
+                        `;
+                    }
                 } else {
                     pageEl.innerHTML = `
                     <header class="strip-page-header">
@@ -4118,6 +4062,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const duration = Date.now() - stripTouchStartTime;
 
             if (currentReaderMode === 'page') {
+                const panTrack = e.target.closest('.panorama-scroll-track');
+                if (panTrack && panTrack.scrollWidth > panTrack.clientWidth + 8) {
+                    return;
+                }
                 const diffX = touch.clientX - touchStartX;
                 const diffY = touch.clientY - touchStartY;
                 if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
