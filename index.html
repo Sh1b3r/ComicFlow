@@ -167,7 +167,7 @@
 
                         <div class="hero-art">
                             <div class="hero-poster js-open-title" data-comic-id="ultron" role="button" tabindex="0" aria-label="Age of Ultron">
-                                <img src="images/ultron/cover.jpg" alt="Age of Ultron Original Cover" class="hero-poster-img" id="hero-poster-img">
+                                <img src="images/ultron/cover.jpg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/Sh1b3r/ComicFlow@master/images/ultron/cover.jpg';}" alt="Age of Ultron Original Cover" class="hero-poster-img" id="hero-poster-img">
                                 <div class="poster-shine"></div>
                             </div>
                         </div>
@@ -501,6 +501,14 @@
                                 <select class="reader-chapter-select" id="reader-chapter-select"
                                     aria-label="Вибір розділу">
                                 </select>
+                                <button type="button" class="reader-landscape-btn" id="reader-landscape-btn"
+                                    aria-label="Альбомний режим" title="Альбомний режим">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="2" y="6" width="20" height="12" rx="2.5"></rect>
+                                        <path d="M18 10v4"></path>
+                                    </svg>
+                                </button>
                                 <span class="reader-progress-indicator" id="reader-progress-indicator">Сторінка 1 з
                                     5</span>
                             </div>
@@ -521,6 +529,7 @@
                                 <span class="reader-page-btn-icon">→</span>
                             </button>
                         </nav>
+                        <div class="reader-rotate-toast" id="reader-rotate-toast" role="status" aria-live="polite"></div>
                     </div>
                 </section>
             </div>

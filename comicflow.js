@@ -1808,6 +1808,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.add('reader-active');
         } else {
             document.body.classList.remove('reader-active');
+            if (typeof exitReaderLandscape === 'function') exitReaderLandscape();
         }
 
         if (viewName === 'search') {
@@ -4105,6 +4106,109 @@ document.addEventListener('DOMContentLoaded', () => {
             openReaderLightbox(img.src, img.alt);
         });
     }
+
+    // ===== LANDSCAPE CINEMA MODE (Альбомний режим читалки) =====
+    const readerLandscapeBtn = document.getElementById('reader-landscape-btn');
+    const readerRotateToast = document.getElementById('reader-rotate-toast');
+    let isReaderLandscapeLocked = false;
+    let rotateToastTimer = null;
+
+    function showRotateToast(msg) {
+        if (!readerRotateToast) return;
+        readerRotateToast.textContent = msg;
+        readerRotateToast.classList.add('visible');
+        clearTimeout(rotateToastTimer);
+        rotateToastTimer = setTimeout(() => {
+            readerRotateToast.classList.remove('visible');
+        }, 3400);
+    }
+
+    function updateLandscapeBtnState() {
+        if (!readerLandscapeBtn) return;
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const isMobileLandscape = window.innerWidth > window.innerHeight && window.innerHeight <= 540;
+        const active = isReaderLandscapeLocked || (isFs && window.innerWidth > window.innerHeight) || isMobileLandscape;
+        readerLandscapeBtn.classList.toggle('active', active);
+        const label = currentAppLanguage === 'en'
+            ? (active ? 'Exit landscape mode' : 'Landscape mode')
+            : (currentAppLanguage === 'ru'
+                ? (active ? 'Выйти из альбомного режима' : 'Альбомный режим')
+                : (active ? 'Вийти з альбомного режиму' : 'Альбомний режим'));
+        readerLandscapeBtn.title = label;
+        readerLandscapeBtn.setAttribute('aria-label', label);
+    }
+
+    function exitReaderLandscape() {
+        isReaderLandscapeLocked = false;
+        document.body.classList.remove('reader-landscape-active');
+        try {
+            if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+                screen.orientation.unlock();
+            }
+        } catch (_) { }
+        try {
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => { });
+            } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        } catch (_) { }
+        updateLandscapeBtnState();
+    }
+
+    async function toggleReaderLandscape() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        if (isReaderLandscapeLocked || isFs) {
+            exitReaderLandscape();
+            return;
+        }
+
+        let locked = false;
+        try {
+            const rootEl = document.documentElement;
+            if (rootEl.requestFullscreen) {
+                await rootEl.requestFullscreen();
+            } else if (rootEl.webkitRequestFullscreen) {
+                rootEl.webkitRequestFullscreen();
+            }
+            if (screen.orientation && typeof screen.orientation.lock === 'function') {
+                await screen.orientation.lock('landscape');
+                locked = true;
+            }
+        } catch (_) { }
+
+        if (locked) {
+            isReaderLandscapeLocked = true;
+            document.body.classList.add('reader-landscape-active');
+            if (readerNavbar) readerNavbar.classList.add('nav-hidden');
+        } else if (window.innerWidth <= window.innerHeight) {
+            const msg = currentAppLanguage === 'en'
+                ? 'Rotate your phone horizontally for landscape mode'
+                : (currentAppLanguage === 'ru'
+                    ? 'Поверните телефон горизонтально для альбомного режима'
+                    : 'Поверніть телефон горизонтально для альбомного режиму');
+            showRotateToast(msg);
+        }
+        updateLandscapeBtnState();
+    }
+
+    if (readerLandscapeBtn) {
+        readerLandscapeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleReaderLandscape();
+        });
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+            isReaderLandscapeLocked = false;
+            document.body.classList.remove('reader-landscape-active');
+            try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) { }
+        }
+        updateLandscapeBtnState();
+    });
+    window.addEventListener('orientationchange', updateLandscapeBtnState);
+    window.addEventListener('resize', updateLandscapeBtnState);
 
     let isScrollTicking = false;
     let lastReportedPageIndex = -1;

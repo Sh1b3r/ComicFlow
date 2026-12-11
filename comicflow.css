@@ -2977,6 +2977,143 @@ body.reader-mode-page .reader-page-nav-bar {
     }
 }
 
+/* ===== LANDSCAPE CINEMA MODE (Альбомний режим читалки) ===== */
+.reader-landscape-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary, #f3f4f6);
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    padding: 0;
+}
+
+.reader-landscape-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.reader-landscape-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.reader-landscape-btn:active {
+    transform: scale(0.94);
+}
+
+.reader-landscape-btn.active {
+    background: rgba(var(--accent-rgb, 230, 36, 41), 0.2);
+    border-color: var(--accent, #E62429);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(var(--accent-rgb, 230, 36, 41), 0.35);
+}
+
+.reader-rotate-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 9999;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(12, 14, 20, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    max-width: min(90vw, 420px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.reader-rotate-toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile landscape optimization: 100% screen width for comic, floating auto-hide navbar, full-width 2:1 & 4:1 panels */
+@media (orientation: landscape) and (max-height: 540px) {
+    body.reader-active .sidebar {
+        display: none !important;
+    }
+
+    body.reader-active .main-content {
+        margin-left: 0 !important;
+        padding-bottom: 0 !important;
+        width: 100% !important;
+    }
+
+    #view-reader .reader-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 42px;
+        padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+        background: rgba(8, 9, 13, 0.88);
+    }
+
+    #view-reader .reader-strip-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 env(safe-area-inset-right) 24px env(safe-area-inset-left);
+        gap: 4px;
+    }
+
+    /* In landscape (800-930px wide), 2:1 and 4:1 panels are ALREADY huge and crisp at 100% width! */
+    #view-reader .strip-image-wrapper.is-panorama:not(.is-ultra-panorama) .panorama-scroll-track {
+        overflow-x: visible;
+    }
+
+    #view-reader .strip-image-wrapper.is-panorama:not(.is-ultra-panorama) .reader-strip-image {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    #view-reader .strip-image-wrapper.is-panorama:not(.is-ultra-panorama) .panorama-swipe-hint,
+    #view-reader .strip-image-wrapper.is-panorama:not(.is-ultra-panorama) .panorama-progress-track,
+    #view-reader .strip-image-wrapper.is-panorama:not(.is-ultra-panorama)::after {
+        display: none !important;
+    }
+
+    /* Extreme 8.4:1 double-page spreads pan smoothly at full IMAX landscape height! */
+    #view-reader .strip-image-wrapper.is-ultra-panorama .panorama-scroll-track {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        touch-action: pan-x pan-y;
+    }
+
+    #view-reader .strip-image-wrapper.is-ultra-panorama .reader-strip-image {
+        width: auto;
+        max-width: none;
+        height: clamp(230px, 74dvh, 360px);
+    }
+
+    #view-reader .strip-image-wrapper.is-ultra-panorama .panorama-swipe-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    #view-reader .strip-image-wrapper.is-ultra-panorama .panorama-progress-track {
+        display: block;
+    }
+}
+
 .reader-strip-image {
     display: block;
     width: 100%;
