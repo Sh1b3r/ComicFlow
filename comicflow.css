@@ -2977,7 +2977,8 @@ body.reader-mode-page .reader-page-nav-bar {
     }
 }
 
-/* ===== LANDSCAPE CINEMA MODE (Альбомний режим читалки) ===== */
+/* ===== LANDSCAPE CINEMA MODE & EYE COMFORT (Альбомний режим, лупа та комфорт для очей) ===== */
+.reader-comfort-btn,
 .reader-landscape-btn {
     display: inline-flex;
     align-items: center;
@@ -2994,25 +2995,74 @@ body.reader-mode-page .reader-page-nav-bar {
     padding: 0;
 }
 
+.reader-comfort-btn svg,
 .reader-landscape-btn svg {
     width: 18px;
     height: 18px;
 }
 
+.reader-comfort-btn:hover,
 .reader-landscape-btn:hover {
     background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.24);
 }
 
+.reader-comfort-btn:active,
 .reader-landscape-btn:active {
     transform: scale(0.94);
 }
 
+.reader-comfort-btn.active,
 .reader-landscape-btn.active {
     background: rgba(var(--accent-rgb, 230, 36, 41), 0.2);
     border-color: var(--accent, #E62429);
     color: #fff;
     box-shadow: 0 0 12px rgba(var(--accent-rgb, 230, 36, 41), 0.35);
+}
+
+.reader-comfort-btn.mode-night {
+    background: rgba(245, 180, 90, 0.18);
+    border-color: rgba(245, 180, 90, 0.72);
+    color: #fde68a;
+    box-shadow: 0 0 12px rgba(245, 180, 90, 0.28);
+}
+
+/* Eye Comfort Presets */
+body.reader-comfort-crisp .reader-strip-image,
+body.reader-comfort-crisp .reader-loupe {
+    filter: contrast(1.13) brightness(1.04) saturate(1.04);
+}
+
+body.reader-comfort-night .reader-strip-image,
+body.reader-comfort-night .reader-loupe {
+    filter: brightness(0.86) contrast(1.06) sepia(14%);
+}
+
+/* Hold-to-Magnify Optical Loupe */
+.reader-loupe {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 184px;
+    height: 184px;
+    border-radius: 50%;
+    z-index: 99990;
+    pointer-events: none;
+    background-color: #08090d;
+    background-repeat: no-repeat;
+    border: 2.5px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 14px 38px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(var(--accent-rgb, 230, 36, 41), 0.65),
+        inset 0 0 18px rgba(0, 0, 0, 0.32);
+    opacity: 0;
+    transform: translate3d(-9999px, -9999px, 0) scale(0.82);
+    transition: opacity 0.14s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, background-position;
+}
+
+.reader-loupe.active {
+    opacity: 1;
 }
 
 .reader-rotate-toast {
@@ -3164,9 +3214,11 @@ html:-webkit-full-screen body.reader-active #view-reader.active .reader-page {
     vertical-align: bottom;
     box-shadow: none;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
     -webkit-user-drag: none;
     background-color: #08090d;
-    transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+    transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), filter 0.25s ease;
     transform-origin: center center;
     cursor: zoom-in;
     touch-action: manipulation;

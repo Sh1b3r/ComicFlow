@@ -27,9 +27,9 @@ const path = require('path');
 const sharp = require('sharp');
 
 const DEFAULTS = {
-    minTargetWidth: 1280,     // Мінімальна ширина фінального кадру (Retina / Desktop)
-    maxUpscaleFactor: 2.5,    // Максимальний коефіцієнт Lanczos3 апскейлу
-    jpegQuality: 92,          // Якість MozJPEG (4:4:4 chroma)
+    minTargetWidth: 1600,     // Максимальна чіткість фінального кадру (QHD / Retina + лупа)
+    maxUpscaleFactor: 2.6,    // Максимальний коефіцієнт Lanczos3 апскейлу
+    jpegQuality: 96,          // Практично без втрат (MozJPEG 96 + 4:4:4 chroma)
     minPanelW: 150,           // Мінімальна ширина валідної панелі (ориг. px)
     minPanelH: 130,           // Мінімальна висота валідної панелі (ориг. px)
     whiteLum: 234,            // Поріг яскравості білого гаттера
@@ -536,13 +536,13 @@ async function exportPanel(pagePath, panelBox, outPath, opts) {
                 kernel: sharp.kernel.lanczos3,
                 withoutEnlargement: false
             });
-            pipeline = pipeline.sharpen({ sigma: 0.85, m1: 0.8, m2: 1.8 });
+            pipeline = pipeline.sharpen({ sigma: 0.75, m1: 0.7, m2: 1.5 });
             outW = targetW;
             outH = Math.round(extractH * (targetW / extractW));
             upscaled = true;
         }
     } else {
-        pipeline = pipeline.sharpen({ sigma: 0.45, m1: 0.45, m2: 0.9 });
+        pipeline = pipeline.sharpen({ sigma: 0.4, m1: 0.4, m2: 0.75 });
     }
 
     await pipeline

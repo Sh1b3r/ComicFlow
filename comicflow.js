@@ -3670,6 +3670,43 @@ document.addEventListener('DOMContentLoaded', () => {
                 readerStrip.appendChild(pageEl);
             });
 
+            // Smart Preload: eagerly preload 5 panels ahead using IntersectionObserver
+            if (window.__comicflowPreloadObserver) {
+                window.__comicflowPreloadObserver.disconnect();
+            }
+            const allStripPages = Array.from(readerStrip.querySelectorAll('.comic-strip-image-page'));
+            const preloadedSet = new Set();
+            function preloadAhead(fromIndex) {
+                const end = Math.min(allStripPages.length, fromIndex + 6);
+                for (let k = fromIndex; k < end; k++) {
+                    if (preloadedSet.has(k)) continue;
+                    preloadedSet.add(k);
+                    const imgEl = allStripPages[k].querySelector('.reader-strip-image');
+                    if (imgEl) {
+                        imgEl.loading = 'eager';
+                        const srcUrl = imgEl.getAttribute('src');
+                        if (srcUrl) {
+                            const pre = new Image();
+                            pre.decoding = 'async';
+                            pre.src = srcUrl;
+                        }
+                    }
+                }
+            }
+            preloadAhead(0);
+            if ('IntersectionObserver' in window && allStripPages.length > 0) {
+                const preloadObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const idx = Math.max(0, (parseInt(entry.target.dataset.pageIndex, 10) || 1) - 1);
+                            preloadAhead(idx);
+                        }
+                    });
+                }, { rootMargin: '1800px 0px 2200px 0px' });
+                allStripPages.forEach(p => preloadObserver.observe(p));
+                window.__comicflowPreloadObserver = preloadObserver;
+            }
+
             const endCard = document.createElement('div');
             endCard.className = 'reader-end-chapter-card';
 
@@ -4217,6 +4254,141 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     window.addEventListener('orientationchange', updateLandscapeBtnState);
     window.addEventListener('resize', updateLandscapeBtnState);
+
+    // ===== EYE COMFORT MODES (Стандарт / Чіткий текст / Нічний комфорт) =====
+    const readerComfortBtn = document.getElementById('reader-comfort-btn');
+    const EYE_COMFORT_MODES = ['normal', 'crisp', 'night'];
+    let currentEyeComfort = 'normal';
+    try {
+        const savedComfort = localStorage.getItem('comicflow_eye_comfort');
+        if (EYE_COMFORT_MODES.includes(savedComfort)) currentEyeComfort = savedComfort;
+    } catch (_) { }
+
+    function getEyeComfortLabel(mode) {
+        if (currentAppLanguage === 'en') {
+            if (mode === 'crisp') return 'Crisp Text Mode';
+            if (mode === 'night') return 'Night Comfort Mode';
+            return 'Standard Colors';
+        }
+        if (currentAppLanguage === 'ru') {
+            if (mode === 'crisp') return 'Чёткий текст';
+            if (mode === 'night') return 'Ночной комфорт';
+            return 'Стандартные цвета';
+        }
+        if (mode === 'crisp') return 'Чіткий текст';
+        if (mode === 'night') return 'Нічний комфорт';
+        return 'Стандартні кольори';
+    }
+
+    function applyEyeComfortMode(mode, showNotice = false) {
+        currentEyeComfort = EYE_COMFORT_MODES.includes(mode) ? mode : 'normal';
+        document.body.classList.remove('reader-comfort-crisp', 'reader-comfort-night');
+        if (currentEyeComfort === 'crisp') document.body.classList.add('reader-comfort-crisp');
+        if (currentEyeComfort === 'night') document.body.classList.add('reader-comfort-night');
+        try { localStorage.setItem('comicflow_eye_comfort', currentEyeComfort); } catch (_) { }
+        if (readerComfortBtn) {
+            readerComfortBtn.classList.toggle('active', currentEyeComfort === 'crisp');
+            readerComfortBtn.classList.toggle('mode-night', currentEyeComfort === 'night');
+            const lbl = getEyeComfortLabel(currentEyeComfort);
+            readerComfortBtn.title = lbl;
+            readerComfortBtn.setAttribute('aria-label', lbl);
+        }
+        if (showNotice) showRotateToast(getEyeComfortLabel(currentEyeComfort));
+    }
+
+    applyEyeComfortMode(currentEyeComfort, false);
+    if (readerComfortBtn) {
+        readerComfortBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const nextIdx = (EYE_COMFORT_MODES.indexOf(currentEyeComfort) + 1) % EYE_COMFORT_MODES.length;
+            applyEyeComfortMode(EYE_COMFORT_MODES[nextIdx], true);
+        });
+    }
+
+    // ===== HOLD-TO-MAGNIFY OPTICAL LOUPE (Умная лупа по удержанию пальца) =====
+    const readerLoupe = document.getElementById('reader-loupe');
+    if (readerStrip && readerLoupe) {
+        const LOUPE_SIZE = 184;
+        const LOUPE_ZOOM = 2.35;
+        let loupeTimer = null;
+        let loupeActive = false;
+        let loupeImg = null;
+        let loupeStartX = 0;
+        let loupeStartY = 0;
+
+        function positionLoupe(clientX, clientY) {
+            if (!loupeImg) return;
+            const rect = loupeImg.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+
+            const relX = Math.max(0, Math.min(rect.width, clientX - rect.left));
+            const relY = Math.max(0, Math.min(rect.height, clientY - rect.top));
+
+            const bgW = rect.width * LOUPE_ZOOM;
+            const bgH = rect.height * LOUPE_ZOOM;
+            const bgPosX = -(relX * LOUPE_ZOOM - LOUPE_SIZE / 2);
+            const bgPosY = -(relY * LOUPE_ZOOM - LOUPE_SIZE / 2);
+
+            // Place loupe above the finger so thumb never obscures speech bubbles
+            const half = LOUPE_SIZE / 2;
+            let lx = Math.max(8, Math.min(window.innerWidth - LOUPE_SIZE - 8, clientX - half));
+            let ly = clientY - LOUPE_SIZE - 26;
+            if (ly < 10) ly = Math.min(window.innerHeight - LOUPE_SIZE - 10, clientY + 36);
+
+            readerLoupe.style.backgroundImage = `url("${loupeImg.currentSrc || loupeImg.src}")`;
+            readerLoupe.style.backgroundSize = `${bgW}px ${bgH}px`;
+            readerLoupe.style.backgroundPosition = `${bgPosX}px ${bgPosY}px`;
+            readerLoupe.style.transform = `translate3d(${lx}px, ${ly}px, 0) scale(1)`;
+        }
+
+        function hideLoupe() {
+            clearTimeout(loupeTimer);
+            loupeTimer = null;
+            if (!loupeActive) return;
+            loupeActive = false;
+            loupeImg = null;
+            readerLoupe.classList.remove('active');
+            readerLoupe.style.transform = 'translate3d(-9999px, -9999px, 0) scale(0.82)';
+        }
+
+        readerStrip.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) { hideLoupe(); return; }
+            const img = e.target.closest('.reader-strip-image');
+            if (!img) return;
+            const t = e.touches[0];
+            loupeStartX = t.clientX;
+            loupeStartY = t.clientY;
+            loupeImg = img;
+            clearTimeout(loupeTimer);
+            loupeTimer = setTimeout(() => {
+                if (!loupeImg) return;
+                loupeActive = true;
+                readerLoupe.classList.add('active');
+                positionLoupe(loupeStartX, loupeStartY);
+                if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) { } }
+            }, 260);
+        }, { passive: true });
+
+        readerStrip.addEventListener('touchmove', (e) => {
+            if (!e.touches || e.touches.length !== 1) { hideLoupe(); return; }
+            const t = e.touches[0];
+            if (!loupeActive) {
+                if (loupeTimer && Math.hypot(t.clientX - loupeStartX, t.clientY - loupeStartY) > 9) {
+                    clearTimeout(loupeTimer);
+                    loupeTimer = null;
+                }
+                return;
+            }
+            e.preventDefault();
+            positionLoupe(t.clientX, t.clientY);
+        }, { passive: false });
+
+        readerStrip.addEventListener('touchend', hideLoupe, { passive: true });
+        readerStrip.addEventListener('touchcancel', hideLoupe, { passive: true });
+        readerStrip.addEventListener('contextmenu', (e) => {
+            if (e.target.closest('.reader-strip-image')) e.preventDefault();
+        });
+    }
 
     let isScrollTicking = false;
     let lastReportedPageIndex = -1;
