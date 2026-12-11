@@ -4177,10 +4177,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (_) { }
 
-        if (locked) {
+        if (locked || document.fullscreenElement || document.webkitFullscreenElement) {
+            const prevMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const prevRatio = Math.min(1, Math.max(0, window.scrollY / prevMax));
             isReaderLandscapeLocked = true;
             document.body.classList.add('reader-landscape-active');
             if (readerNavbar) readerNavbar.classList.add('nav-hidden');
+            requestAnimationFrame(() => {
+                if (viewReaderEl) {
+                    const nextMax = Math.max(0, viewReaderEl.scrollHeight - viewReaderEl.clientHeight);
+                    viewReaderEl.scrollTop = Math.round(prevRatio * nextMax);
+                }
+            });
         } else if (window.innerWidth <= window.innerHeight) {
             const msg = currentAppLanguage === 'en'
                 ? 'Rotate your phone horizontally for landscape mode'
@@ -4214,15 +4222,18 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastReportedPageIndex = -1;
     let saveProgressTimeout = null;
 
-    window.addEventListener('scroll', () => {
+    const viewReaderEl = document.getElementById('view-reader');
+    function handleReaderScroll(isContainerScroll) {
         if (currentActiveView !== 'reader' || currentReaderMode === 'page') return;
 
         if (!isScrollTicking) {
             isScrollTicking = true;
             requestAnimationFrame(() => {
                 isScrollTicking = false;
-                const scrollY = window.scrollY;
-                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollY = (isContainerScroll && viewReaderEl) ? viewReaderEl.scrollTop : window.scrollY;
+                const maxScroll = (isContainerScroll && viewReaderEl)
+                    ? (viewReaderEl.scrollHeight - viewReaderEl.clientHeight)
+                    : (document.documentElement.scrollHeight - window.innerHeight);
                 const progress = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollY / maxScroll) * 100)) : 0;
 
                 if (readerScrollProgressBar) {
@@ -4270,7 +4281,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
-    }, { passive: true });
+    }
+
+    window.addEventListener('scroll', () => handleReaderScroll(false), { passive: true });
+    if (viewReaderEl) {
+        viewReaderEl.addEventListener('scroll', () => handleReaderScroll(true), { passive: true });
+    }
 
     document.addEventListener('click', (e) => {
         const heroBtn = e.target.closest('.hero-read-btn');
