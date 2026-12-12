@@ -1027,10 +1027,234 @@ document.addEventListener('DOMContentLoaded', () => {
             chapters: [
                 { num: 1, title: { ua: 'Випуск #85: Red Tusks of Zulu-Zaan', en: 'Issue #85: Red Tusks of Zulu-Zaan', ru: 'Выпуск #85: Red Tusks of Zulu-Zaan' }, date: { ua: 'Березень 1946', en: 'March 1946', ru: 'Март 1946' } }
             ]
+        },
+        'pepper-carrot': {
+            title: { ua: 'Пеппер та Морквич', en: 'Pepper&Carrot', ru: 'Перчинка и Морковка' },
+            fullTitle: { ua: 'Пеппер та Морквич (Епізоди #1–6)', en: 'Pepper&Carrot (Episodes #1–6)', ru: 'Перчинка и Морковка (Эпизоды #1–6)' },
+            author: { ua: 'Девід Ревуа', en: 'David Revoy', ru: 'Дэвид Ревуа' },
+            artist: { ua: 'Девід Ревуа', en: 'David Revoy', ru: 'Дэвид Ревуа' },
+            origTitle: { ua: 'David Revoy • Сучасний веб-комікс (CC-BY 4.0)', en: 'David Revoy • Modern Open-Source Webcomic (CC-BY 4.0)', ru: 'David Revoy • Современный веб-комикс (CC-BY 4.0)' },
+            genres: {
+                ua: ['Фентезі', 'Магія', 'Сучасний арт', 'Українською'],
+                en: ['Fantasy', 'Magic', 'Modern Painted Art', 'CC-BY 4.0'],
+                ru: ['Фэнтези', 'Магия', 'Современный арт', 'CC-BY 4.0']
+            },
+            synopsis: {
+                ua: 'Яскравий сучасний фентезі-комікс із розкішною цифровою аквареллю від французького художника Девіда Ревуа (ліцензія CC-BY 4.0) в офіційному українському перекладі! Юна відьмочка Пеппер та її рудий кіт Морквич постійно потрапляють у магічні пригоди, варять неймовірні зілля й змагаються з іншими чарівницями.',
+                en: 'A vibrant modern painted fantasy webcomic by French illustrator David Revoy (CC-BY 4.0)! Follow young witch Pepper and her cat Carrot through magical mishaps, wild potion contests, and enchanting worlds.',
+                ru: 'Яркий современный фэнтези-комикс с потрясающей цифровой акварелью от французского художника Дэвида Ревуа (CC-BY 4.0) в официальном украинском переводе! Юная ведьмочка Пеппер и её рыжий кот Морквич варят безумные зелья и попадают в волшебные переделки.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Епізод #1: Зілля польоту', en: 'Episode #1: The Potion of Flight', ru: 'Эпизод #1: Зелье полёта' }, date: { ua: 'Травень 2014', en: 'May 2014', ru: 'Май 2014' } },
+                { num: 2, title: { ua: 'Епізод #2: Веселкові зілля', en: 'Episode #2: Rainbow Potions', ru: 'Эпизод #2: Радужные зелья' }, date: { ua: 'Липень 2014', en: 'July 2014', ru: 'Июль 2014' } },
+                { num: 3, title: { ua: 'Епізод #3: Таємні інгредієнти', en: 'Episode #3: The Secret Ingredients', ru: 'Эпизод #3: Секретные ингредиенты' }, date: { ua: 'Жовтень 2014', en: 'October 2014', ru: 'Октябрь 2014' } },
+                { num: 4, title: { ua: 'Епізод #4: Осяяння', en: 'Episode #4: Stroke of Genius', ru: 'Эпизод #4: Озарение' }, date: { ua: 'Листопад 2014', en: 'November 2014', ru: 'Ноябрь 2014' } },
+                { num: 5, title: { ua: 'Епізод #5: Святковий спецвипуск', en: 'Episode #5: Special Holiday Episode', ru: 'Эпизод #5: Праздничный спецвыпуск' }, date: { ua: 'Грудень 2014', en: 'December 2014', ru: 'Декабрь 2014' } },
+                { num: 6, title: { ua: 'Епізод #6: Конкурс зілля', en: 'Episode #6: The Potion Contest', ru: 'Эпизод #6: Конкурс зелий' }, date: { ua: 'Березень 2015', en: 'March 2015', ru: 'Март 2015' } }
+            ]
         }
     };
 
     const COMICS_DATA = {
+        'pepper-carrot': {
+            id: 'pepper-carrot',
+            playable: true,
+            title: 'Pepper&Carrot',
+            fullTitle: 'Пеппер та Морквич (Епізоди #1–6)',
+            origTitle: 'David Revoy • Сучасний веб-комікс (CC-BY 4.0)',
+            scanLang: 'ua',
+            scanLangs: ['ua'],
+            issue: '#1–6',
+            year: '2014',
+            tags: 'fantasy magic modern pepper carrot david revoy cc-by ukrainian',
+            rating: '9.5',
+            publisher: 'David Revoy (CC-BY 4.0)',
+            author: 'Девід Ревуа',
+            artist: 'Девід Ревуа',
+            status: 'Виходить',
+            genres: ['Фентезі', 'Магія', 'Сучасний арт', 'Українською'],
+            cover: {
+                img: 'images/pepper-carrot/cover.jpg',
+                bg: 'radial-gradient(circle at 50% 50%, #3b2654 0%, #11131a 80%)',
+                publisher: 'CC-BY 4.0',
+                code: 'MODERN HD',
+                logo: 'PEPPER & CARROT',
+                sub: '6 FULL EPISODES • UA',
+                author: 'DAVID REVOY',
+                artist: 'DAVID REVOY'
+            },
+            synopsis: 'Яскравий сучасний фентезі-комікс із розкішною цифровою аквареллю від французького художника Девіда Ревуа (ліцензія CC-BY 4.0) в офіційному українському перекладі!',
+            chapters: [
+                {
+                    num: 1,
+                    title: 'Епізод #1: Зілля польоту',
+                    date: 'Травень 2014',
+                    pages: [
+                        { img: 'images/pepper-carrot/ep01/panel_001.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_002.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_003.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_004.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_005.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_006.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_007.jpg' },
+                        { img: 'images/pepper-carrot/ep01/panel_008.jpg' }
+                    ]
+                },
+                {
+                    num: 2,
+                    title: 'Епізод #2: Веселкові зілля',
+                    date: 'Липень 2014',
+                    pages: [
+                        { img: 'images/pepper-carrot/ep02/panel_001.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_002.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_003.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_004.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_005.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_006.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_007.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_008.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_009.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_010.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_011.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_012.jpg' },
+                        { img: 'images/pepper-carrot/ep02/panel_013.jpg' }
+                    ]
+                },
+                {
+                    num: 3,
+                    title: 'Епізод #3: Таємні інгредієнти',
+                    date: 'Жовтень 2014',
+                    pages: [
+                        { img: 'images/pepper-carrot/ep03/panel_001.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_002.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_003.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_004.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_005.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_006.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_007.jpg', panorama: true, ar: 3.35 },
+                        { img: 'images/pepper-carrot/ep03/panel_008.jpg', panorama: true, ar: 2.58 },
+                        { img: 'images/pepper-carrot/ep03/panel_009.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_010.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_011.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_012.jpg', panorama: true, ar: 2.79 },
+                        { img: 'images/pepper-carrot/ep03/panel_013.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_014.jpg', panorama: true, ar: 3.05 },
+                        { img: 'images/pepper-carrot/ep03/panel_015.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_016.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_017.jpg', panorama: true, ar: 4.65 },
+                        { img: 'images/pepper-carrot/ep03/panel_018.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_019.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_020.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_021.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_022.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_023.jpg', panorama: true, ar: 3.05 },
+                        { img: 'images/pepper-carrot/ep03/panel_024.jpg' },
+                        { img: 'images/pepper-carrot/ep03/panel_025.jpg' }
+                    ]
+                },
+                {
+                    num: 4,
+                    title: 'Епізод #4: Осяяння',
+                    date: 'Листопад 2014',
+                    pages: [
+                        { img: 'images/pepper-carrot/ep04/panel_001.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_002.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_003.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_004.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_005.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_006.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_007.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_008.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_009.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_010.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_011.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_012.jpg', panorama: true, ar: 3.5 },
+                        { img: 'images/pepper-carrot/ep04/panel_013.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_014.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_015.jpg', panorama: true, ar: 3.82 },
+                        { img: 'images/pepper-carrot/ep04/panel_016.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_017.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_018.jpg', panorama: true, ar: 2.68 },
+                        { img: 'images/pepper-carrot/ep04/panel_019.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_020.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_021.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_022.jpg' },
+                        { img: 'images/pepper-carrot/ep04/panel_023.jpg', panorama: true, ar: 2.92 },
+                        { img: 'images/pepper-carrot/ep04/panel_024.jpg', panorama: true, ar: 3.68 }
+                    ]
+                },
+                {
+                    num: 5,
+                    title: 'Епізод #5: Святковий спецвипуск',
+                    date: 'Грудень 2014',
+                    pages: [
+                        { img: 'images/pepper-carrot/ep05/panel_001.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_002.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_003.jpg', panorama: true, ar: 2.62 },
+                        { img: 'images/pepper-carrot/ep05/panel_004.jpg', panorama: true, ar: 2.84 },
+                        { img: 'images/pepper-carrot/ep05/panel_005.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_006.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_007.jpg', panorama: true, ar: 2.69 },
+                        { img: 'images/pepper-carrot/ep05/panel_008.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_009.jpg', panorama: true, ar: 2.92 },
+                        { img: 'images/pepper-carrot/ep05/panel_010.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_011.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_012.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_013.jpg' },
+                        { img: 'images/pepper-carrot/ep05/panel_014.jpg' }
+                    ]
+                },
+                {
+                    num: 6,
+                    title: 'Епізод #6: Конкурс зілля',
+                    date: 'Березень 2015',
+                    pages: [
+                        { img: 'images/pepper-carrot/ep06/panel_001.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_002.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_003.jpg', panorama: true, ar: 3.75 },
+                        { img: 'images/pepper-carrot/ep06/panel_004.jpg', panorama: true, ar: 3.77 },
+                        { img: 'images/pepper-carrot/ep06/panel_005.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_006.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_007.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_008.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_009.jpg', panorama: true, ar: 4.53 },
+                        { img: 'images/pepper-carrot/ep06/panel_010.jpg', panorama: true, ar: 2.44 },
+                        { img: 'images/pepper-carrot/ep06/panel_011.jpg', panorama: true, ar: 3.52 },
+                        { img: 'images/pepper-carrot/ep06/panel_012.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_013.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_014.jpg', panorama: true, ar: 5.1 },
+                        { img: 'images/pepper-carrot/ep06/panel_015.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_016.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_017.jpg', panorama: true, ar: 4.79 },
+                        { img: 'images/pepper-carrot/ep06/panel_018.jpg', panorama: true, ar: 3.22 },
+                        { img: 'images/pepper-carrot/ep06/panel_019.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_020.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_021.jpg', panorama: true, ar: 3.35 },
+                        { img: 'images/pepper-carrot/ep06/panel_022.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_023.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_024.jpg', panorama: true, ar: 3.26 },
+                        { img: 'images/pepper-carrot/ep06/panel_025.jpg', panorama: true, ar: 5.85 },
+                        { img: 'images/pepper-carrot/ep06/panel_026.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_027.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_028.jpg', panorama: true, ar: 5.14 },
+                        { img: 'images/pepper-carrot/ep06/panel_029.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_030.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_031.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_032.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_033.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_034.jpg', panorama: true, ar: 3.79 },
+                        { img: 'images/pepper-carrot/ep06/panel_035.jpg', panorama: true, ar: 3.8 },
+                        { img: 'images/pepper-carrot/ep06/panel_036.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_037.jpg' },
+                        { img: 'images/pepper-carrot/ep06/panel_038.jpg', panorama: true, ar: 3.64 },
+                        { img: 'images/pepper-carrot/ep06/panel_039.jpg', panorama: true, ar: 3.41 },
+                        { img: 'images/pepper-carrot/ep06/panel_040.jpg', panorama: true, ar: 4.79 },
+                        { img: 'images/pepper-carrot/ep06/panel_041.jpg', panorama: true, ar: 4.13 },
+                        { img: 'images/pepper-carrot/ep06/panel_042.jpg' }
+                    ]
+                }
+            ]
+        },
         'jumbo-comics': {
             id: 'jumbo-comics',
             playable: true,
@@ -2340,7 +2564,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentCards = grid.querySelectorAll('.comic-card');
         currentCards.forEach(c => c.remove());
 
-        Object.values(COMICS_DATA).filter(c => c.id !== 'local-cbz').forEach(comic => {
+        Object.values(COMICS_DATA).filter(c => c.id !== 'local-cbz').sort((a, b) => (b.playable ? 1 : 0) - (a.playable ? 1 : 0)).forEach(comic => {
             const card = createCardElement(comic);
             if (emptyState) {
                 grid.insertBefore(card, emptyState);
@@ -5740,7 +5964,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===== HERO SPOTLIGHT CAROUSEL (Playable Featured Comics) =====
-    const SPOTLIGHT_IDS = ['ultron', 'rocket-moon', 'black-terror', 'captain-marvel', 'adventures-unknown', 'jumbo-comics'];
+    const SPOTLIGHT_IDS = ['ultron', 'pepper-carrot', 'rocket-moon', 'black-terror', 'captain-marvel', 'adventures-unknown', 'jumbo-comics'];
     let spotlightIdx = 0;
     let spotlightTimer = null;
     const heroPrevBtn = document.getElementById('hero-prev-btn');
