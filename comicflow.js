@@ -936,7 +936,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 ru: 'Легендарный выпуск Золотого века в свободном доступе (Public Domain, 1953)! Капитан Марвел сталкивается с невероятной космической угрозой, когда сама Земля оживает и бросает вызов Могущественнейшему Смертному.'
             },
             chapters: [
-                { num: 1, title: { ua: 'Випуск #148: Captain Marvel Battles the World', en: 'Issue #148: Captain Marvel Battles the World', ru: 'Выпуск #148: Captain Marvel Battles the World' }, date: { ua: 'Вересень 1953', en: 'September 1953', ru: 'Сентябрь 1953' } }
+                { num: 1, title: { ua: 'Випуск #148: Captain Marvel Battles the World', en: 'Issue #148: Captain Marvel Battles the World', ru: 'Выпуск #148: Captain Marvel Battles the World' }, date: { ua: 'Вересень 1953', en: 'September 1953', ru: 'Сентябрь 1953' } },
+                { num: 2, title: { ua: 'Випуск #1 (1941): Класика Джека Кірбі та Джо Саймона', en: 'Issue #1 (1941): Jack Kirby & Joe Simon Classic', ru: 'Выпуск #1 (1941): Классика Джека Кирби и Джо Саймона' }, date: { ua: 'Березень 1941', en: 'March 1941', ru: 'Март 1941' } }
             ]
         },
         'rocket-moon': {
@@ -978,10 +979,116 @@ document.addEventListener('DOMContentLoaded', () => {
             chapters: [
                 { num: 1, title: { ua: 'Випуск #1: Nemesis of Crime', en: 'Issue #1: Nemesis of Crime', ru: 'Выпуск #1: Nemesis of Crime' }, date: { ua: 'Зима 1942', en: 'Winter 1942', ru: 'Зима 1942' } }
             ]
+        },
+        'adventures-unknown': {
+            title: { ua: 'Пригоди в Невідомому #97', en: 'Adventures into the Unknown #97', ru: 'Приключения в Неизвестном #97' },
+            fullTitle: { ua: 'Adventures into the Unknown #97 (1958)', en: 'Adventures into the Unknown #97 (1958)', ru: 'Adventures into the Unknown #97 (1958)' },
+            author: { ua: 'Річард Е. Г\'юз', en: 'Richard E. Hughes', ru: 'Ричард Э. Хьюз' },
+            artist: { ua: 'Огден Вітні', en: 'Ogden Whitney', ru: 'Огден Уитни' },
+            origTitle: { ua: 'ACG • First Ongoing Horror Series (Public Domain)', en: 'ACG • First Ongoing Horror Series (Public Domain)', ru: 'ACG • Первая хоррор-серия в истории (Public Domain)' },
+            genres: {
+                ua: ['Містика', 'Саспенс', 'Класика', 'Public Domain'],
+                en: ['Supernatural', 'Suspense', 'Classic', 'Public Domain'],
+                ru: ['Мистика', 'Саспенс', 'Классика', 'Public Domain']
+            },
+            synopsis: {
+                ua: 'Випуск із першої в історії коміксів регулярної містичної серії (ACG, 1958)! Історія «Неймовірний дивак» про людину з незрозумілими телепатичними силами та інші моторошні оповіді невідомого.',
+                en: 'From the very first ongoing supernatural suspense series in comic history (ACG, 1958)! Featuring "The Fabulous Misfit" by Ogden Whitney and eerie tales beyond the veil.',
+                ru: 'Выпуск из первой в истории комиксов регулярной мистической серии (ACG, 1958)! История «Невероятный чудак» от Огдена Уитни и загадочные рассказы о сверхъестественном.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #97: The Fabulous Misfit', en: 'Issue #97: The Fabulous Misfit', ru: 'Выпуск #97: The Fabulous Misfit' }, date: { ua: 'Червень 1958', en: 'June 1958', ru: 'Июнь 1958' } }
+            ]
         }
     };
 
     const COMICS_DATA = {
+        'adventures-unknown': {
+            id: 'adventures-unknown',
+            playable: true,
+            title: 'Adventures into the Unknown #97',
+            fullTitle: 'Adventures into the Unknown #97 (1958)',
+            origTitle: 'ACG • First Ongoing Horror Series (Public Domain)',
+            scanLang: 'en',
+            scanLangs: ['en'],
+            issue: '#097',
+            year: '1958',
+            tags: 'horror mystery suspense supernatural unknown golden age public domain classic',
+            rating: '8.9',
+            publisher: 'ACG (Public Domain)',
+            author: 'Річард Е. Г\'юз',
+            artist: 'Огден Вітні',
+            status: 'Завершено',
+            genres: ['Містика', 'Саспенс', 'Класика', 'Public Domain'],
+            cover: {
+                img: 'images/adventures-unknown/cover.jpg',
+                bg: 'radial-gradient(circle at 50% 50%, #1d4d2c 0%, #101218 80%)',
+                publisher: 'ACG',
+                code: 'SUSPENSE 1958',
+                logo: 'ADVENTURES INTO THE UNKNOWN',
+                sub: 'THE FABULOUS MISFIT',
+                author: 'HUGHES',
+                artist: 'WHITNEY'
+            },
+            synopsis: 'Випуск із першої в історії коміксів регулярної містичної серії (ACG, 1958)! Історія «Неймовірний дивак» про людину з незрозумілими телепатичними силами.',
+            chapters: [
+                {
+                    num: 1,
+                    title: 'Випуск #97: The Fabulous Misfit',
+                    date: 'Червень 1958',
+                    pages: [
+                        { img: 'images/adventures-unknown/webtoon/panel_002.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_003.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_004.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_005.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_006.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_007.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_008.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_009.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_010.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_011.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_012.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_013.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_014.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_015.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_016.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_017.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_018.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_019.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_020.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_021.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_022.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_023.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_024.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_025.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_026.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_027.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_028.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_029.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_030.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_031.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_032.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_033.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_034.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_035.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_036.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_037.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_038.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_039.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_040.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_041.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_042.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_043.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_044.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_045.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_046.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_047.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_048.jpg' },
+                        { img: 'images/adventures-unknown/webtoon/panel_049.jpg' }
+                    ]
+                }
+            ]
+        },
         'rocket-moon': {
             id: 'rocket-moon',
             playable: true,
@@ -1245,6 +1352,144 @@ document.addEventListener('DOMContentLoaded', () => {
                         { img: 'images/captain-marvel/webtoon/panel_076.jpg' },
                         { img: 'images/captain-marvel/webtoon/panel_077.jpg', panorama: true, ar: 2.72 },
                         { img: 'images/captain-marvel/webtoon/panel_078.jpg', panorama: true, ar: 6.64 }
+                    ]
+                },
+                {
+                    num: 2,
+                    title: 'Випуск #1 (1941): Класика Джека Кірбі та Джо Саймона',
+                    date: 'Березень 1941',
+                    pages: [
+                        { img: 'images/captain-marvel/ch2/panel_001.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_002.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_003.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_004.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_005.jpg', panorama: true, ar: 2.68 },
+                        { img: 'images/captain-marvel/ch2/panel_006.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_007.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_008.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_009.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_010.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_011.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_012.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_013.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_014.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_015.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_016.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_017.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_018.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_019.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_020.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_021.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_022.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_023.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_024.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_025.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_026.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_027.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_028.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_029.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_030.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_031.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_032.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_033.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_034.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_035.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_036.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_037.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_038.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_039.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_040.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_041.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_042.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_043.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_044.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_045.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_046.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_047.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_048.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_049.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_050.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_051.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_052.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_053.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_054.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_055.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_056.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_057.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_058.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_059.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_060.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_061.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_062.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_063.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_064.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_065.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_066.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_067.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_068.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_069.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_070.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_071.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_072.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_073.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_074.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_075.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_076.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_077.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_078.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_079.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_080.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_081.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_082.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_083.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_084.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_085.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_086.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_087.jpg', panorama: true, ar: 2.35 },
+                        { img: 'images/captain-marvel/ch2/panel_088.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_089.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_090.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_091.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_092.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_093.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_094.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_095.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_096.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_097.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_098.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_099.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_100.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_101.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_102.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_103.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_104.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_105.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_106.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_107.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_108.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_109.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_110.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_111.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_112.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_113.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_114.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_115.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_116.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_117.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_118.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_119.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_120.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_121.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_122.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_123.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_124.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_125.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_126.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_127.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_128.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_129.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_130.jpg' },
+                        { img: 'images/captain-marvel/ch2/panel_131.jpg' }
                     ]
                 }
             ]
@@ -3057,6 +3302,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         renderTags();
+        if (typeof syncLocalBtnLabel === 'function') syncLocalBtnLabel();
+        if (typeof renderHeroSpotlight === 'function') renderHeroSpotlight(spotlightIdx || 0);
         renderCatalog();
         renderBookmarksView();
         renderTimeline(currentEventKey || 'age-of-ultron');
@@ -3500,10 +3747,25 @@ document.addEventListener('DOMContentLoaded', () => {
         allChip.textContent = I18N[currentAppLanguage].allIssues;
         allChip.dataset.query = '';
         allChip.addEventListener('click', () => {
+            window.__comicflowPlayableOnly = false;
             handleSearchInput('');
             if (currentActiveView !== 'home') switchView('home');
         });
         tagsContainer.appendChild(allChip);
+
+        const playableChip = document.createElement('button');
+        const playableLabel = currentAppLanguage === 'en' ? '▶ Ready to Read (5)' : (currentAppLanguage === 'ru' ? '▶ Доступны сейчас (5)' : '▶ Готові до читання (5)');
+        playableChip.className = `tag-chip tag-chip-playable ${window.__comicflowPlayableOnly ? 'active' : ''}`;
+        playableChip.textContent = playableLabel;
+        playableChip.dataset.query = '__playable__';
+        playableChip.addEventListener('click', () => {
+            window.__comicflowPlayableOnly = !window.__comicflowPlayableOnly;
+            if (searchInput) searchInput.value = '';
+            performSearch('');
+            renderTags();
+            if (currentActiveView !== 'home') switchView('home');
+        });
+        tagsContainer.appendChild(playableChip);
 
         topQueries.forEach(query => {
             const chip = document.createElement('button');
@@ -3574,7 +3836,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return a.includes(q) || q.includes(a);
             });
 
-            const isMatch = !q ||
+            const cidCard = card.dataset.comicId; const playablePass = !window.__comicflowPlayableOnly || Boolean(COMICS_DATA[cidCard] && COMICS_DATA[cidCard].playable); const isMatch = playablePass && (!q ||
                 title.includes(q) ||
                 canonicalTitle.includes(q) ||
                 origTitle.includes(q) ||
@@ -3591,7 +3853,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 year.includes(q) ||
                 issue.includes(q) ||
                 tags.includes(q) ||
-                matchesAliases;
+                matchesAliases);
 
             if (isMatch) {
                 card.classList.remove('hidden');
@@ -4047,6 +4309,27 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <img src="${resolveMediaUrl(pageData.img)}" onerror="handleMediaError(this, '${pageData.img}')" alt="${comic.title} - ${I18N[currentAppLanguage].page} ${pIdx + 1}" class="reader-strip-image" loading="${pIdx < 5 ? 'eager' : 'lazy'}" decoding="${pIdx < 5 ? 'sync' : 'async'}">
                             </div>
                         `;
+                        // Auto-upgrade wide local .cbz images (AR >= 2.35) to Cinema Panorama automatically!
+                        const plainImg = pageEl.querySelector('.reader-strip-image');
+                        const plainWrap = pageEl.querySelector('.strip-image-wrapper');
+                        if (plainImg && plainWrap && comic.id === 'local-cbz') {
+                            plainImg.addEventListener('load', () => {
+                                if (plainImg.naturalHeight > 0 && (plainImg.naturalWidth / plainImg.naturalHeight) >= 2.35) {
+                                    const arVal = plainImg.naturalWidth / plainImg.naturalHeight;
+                                    plainWrap.classList.add('is-panorama');
+                                    if (arVal >= 4.8) plainWrap.classList.add('is-ultra-panorama');
+                                    const trackDiv = document.createElement('div');
+                                    trackDiv.className = 'panorama-scroll-track';
+                                    plainWrap.insertBefore(trackDiv, plainImg);
+                                    trackDiv.appendChild(plainImg);
+                                    const hint = document.createElement('span');
+                                    hint.className = 'panorama-swipe-hint';
+                                    hint.textContent = panHintText;
+                                    plainWrap.appendChild(hint);
+                                    trackDiv.addEventListener('scroll', () => { if (trackDiv.scrollLeft > 12) plainWrap.classList.add('panorama-panned'); }, { passive: true });
+                                }
+                            }, { once: true });
+                        }
                     }
                 } else {
                     pageEl.innerHTML = `
@@ -4140,24 +4423,44 @@ document.addEventListener('DOMContentLoaded', () => {
             const endCard = document.createElement('div');
             endCard.className = 'reader-end-chapter-card';
 
-            const hasNextChapter = comic.chapters.some(c => c.num === currentChapterNum + 1);
+            const nextPlayableChapter = comic.chapters.find(c => c.num > currentChapterNum && !c.comingSoon);
+            const playableOthers = Object.values(COMICS_DATA).filter(c => c.playable && c.id !== comic.id);
+            const recComic = playableOthers.length > 0 ? playableOthers[(Math.abs(comic.id.length + currentChapterNum)) % playableOthers.length] : null;
+            const recTitle = recComic ? ((COMIC_I18N[recComic.id]?.fullTitle && COMIC_I18N[recComic.id].fullTitle[currentAppLanguage]) || recComic.fullTitle) : '';
+            const recLabel = currentAppLanguage === 'en' ? 'Up Next in ComicFlow' : (currentAppLanguage === 'ru' ? 'Рекомендуем дальше' : 'Рекомендуємо далі');
+            const recHtml = recComic ? `
+                <div class="reader-end-rec-wrap">
+                    <span class="reader-end-rec-label">${recLabel}</span>
+                    <button type="button" class="reader-end-rec-card" id="reader-end-rec-btn">
+                        ${recComic.cover && recComic.cover.img ? `<img class="reader-end-rec-thumb" src="${resolveMediaUrl(recComic.cover.img)}" onerror="handleMediaError(this, '${recComic.cover.img}')" alt="${recTitle}">` : ''}
+                        <div class="reader-end-rec-info">
+                            <span class="reader-end-rec-title">${recTitle}</span>
+                            <span class="reader-end-rec-meta">▶ ${recComic.chapters.filter(c => !c.comingSoon).length} ${I18N[currentAppLanguage].issuesCount} • ${recComic.year}</span>
+                        </div>
+                    </button>
+                </div>` : '';
 
             endCard.innerHTML = `
                 <div class="reader-end-chapter-title">${I18N[currentAppLanguage].endChapter} #${currentChapterNum}</div>
                 <div class="reader-end-chapter-subtitle">${I18N[currentAppLanguage].endChapterDesc}</div>
                 <div class="reader-end-actions-row">
-                    ${hasNextChapter ? `<button class="reader-next-chapter-btn" id="reader-next-chapter-btn">${I18N[currentAppLanguage].nextChapter} #${currentChapterNum + 1} →</button>` : ''}
+                    ${nextPlayableChapter ? `<button class="reader-next-chapter-btn" id="reader-next-chapter-btn">${I18N[currentAppLanguage].nextChapter} #${nextPlayableChapter.num} →</button>` : ''}
                     <button class="reader-back-to-details-btn" id="reader-end-back-title-btn">${I18N[currentAppLanguage].backToDetails}</button>
                 </div>
+                ${recHtml}
             `;
 
             readerStrip.appendChild(endCard);
 
             const nextBtn = endCard.querySelector('#reader-next-chapter-btn');
-            if (nextBtn) {
+            if (nextBtn && nextPlayableChapter) {
                 nextBtn.addEventListener('click', () => {
-                    openComicReader(comic.id, currentChapterNum + 1);
+                    openComicReader(comic.id, nextPlayableChapter.num);
                 });
+            }
+            const recBtn = endCard.querySelector('#reader-end-rec-btn');
+            if (recBtn && recComic) {
+                recBtn.addEventListener('click', () => openComicTitle(recComic.id, true, 'push'));
             }
 
             const endBackBtn = endCard.querySelector('#reader-end-back-title-btn');
@@ -5344,7 +5647,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===== HERO SPOTLIGHT CAROUSEL (Playable Featured Comics) =====
-    const SPOTLIGHT_IDS = ['ultron', 'rocket-moon', 'black-terror', 'captain-marvel'];
+    const SPOTLIGHT_IDS = ['ultron', 'rocket-moon', 'black-terror', 'captain-marvel', 'adventures-unknown'];
     let spotlightIdx = 0;
     let spotlightTimer = null;
     const heroPrevBtn = document.getElementById('hero-prev-btn');
@@ -5397,6 +5700,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 spotlightIdx = i;
                 renderHeroSpotlight(spotlightIdx);
                 resetSpotlightTimer();
+
+    // ===== READER GESTURES & SHORTCUTS HELP MODAL (? in Quick HUD) =====
+    const hudHelpBtn = document.getElementById('hud-help-btn');
+    const readerHelpOverlay = document.getElementById('reader-help-overlay');
+    const readerHelpClose = document.getElementById('reader-help-close');
+    const readerHelpTitle = document.getElementById('reader-help-title');
+    const readerHelpList = document.getElementById('reader-help-list');
+
+    function openReaderHelpModal() {
+        if (!readerHelpOverlay || !readerHelpList) return;
+        const lang = currentAppLanguage;
+        if (readerHelpTitle) {
+            readerHelpTitle.textContent = lang === 'en' ? 'Reader Gestures & Controls' : (lang === 'ru' ? 'Жесты и управление читалкой' : 'Жести та керування читалкою');
+        }
+        const rows = lang === 'en' ? [
+            ['Hold finger on text', '2.3× / 3.1× Optical Loupe'],
+            ['Tap center', 'Show / Hide Quick HUD & Scrubber'],
+            ['Tap bottom / Space', 'Next panel (Step-Scroll)'],
+            ['Tap top / Shift+Space', 'Previous panel'],
+            ['Double-tap', 'Fullscreen pinch-zoom lightbox'],
+            ['Swipe wide panel', 'Cinema Panorama glide'],
+            ['▶ / ★ / A+ / 👁 / ▭', 'Auto-scroll, Bookmark, Scale, Eye Mode, Landscape']
+        ] : (lang === 'ru' ? [
+            ['Удержание на тексте', 'Оптическая лупа 2.3× / 3.1×'],
+            ['Тап по центру', 'Показать / скрыть Quick HUD и ползунок'],
+            ['Тап внизу / Пробел', 'Следующий кадр'],
+            ['Тап вверху / ↑', 'Предыдущий кадр'],
+            ['Двойной тап', 'Полноэкранный зум-лайтбокс'],
+            ['Свайп широкого кадра', 'Плавная Cinema Panorama'],
+            ['▶ / ★ / A+ / 👁 / ▭', 'Автоскролл, Закладка, Масштаб, Комфорт, Альбомный']
+        ] : [
+            ['Утримання на тексті', 'Оптична лупа 2.3× / 3.1×'],
+            ['Тап по центру', 'Показати / сховати Quick HUD і повзунок'],
+            ['Тап знизу / Пробіл', 'Наступний кадр'],
+            ['Тап зверху / ↑', 'Попередній кадр'],
+            ['Подвійний тап', 'Повноекранний зум-лайтбокс'],
+            ['Свайп широкого кадру', 'Плавна Cinema Panorama'],
+            ['▶ / ★ / A+ / 👁 / ▭', 'Автоскрол, Закладка, Масштаб, Комфорт, Альбомний']
+        ]);
+        readerHelpList.innerHTML = rows.map(([k, v]) => `<div class="reader-help-item"><span>${v}</span><span class="reader-help-key">${k}</span></div>`).join('');
+        readerHelpOverlay.classList.add('open');
+    }
+
+    function closeReaderHelpModal() {
+        if (readerHelpOverlay) readerHelpOverlay.classList.remove('open');
+    }
+
+    if (hudHelpBtn) hudHelpBtn.addEventListener('click', (e) => { e.stopPropagation(); openReaderHelpModal(); });
+    if (readerHelpClose) readerHelpClose.addEventListener('click', closeReaderHelpModal);
+    if (readerHelpOverlay) readerHelpOverlay.addEventListener('click', (e) => { if (e.target === readerHelpOverlay) closeReaderHelpModal(); });
             });
             heroNavDots.appendChild(dot);
         });

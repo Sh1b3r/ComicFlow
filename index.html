@@ -600,10 +600,20 @@
                                             <path d="M18 10v4"></path>
                                         </svg>
                                     </button>
+                                    <button type="button" class="hud-icon-btn" id="hud-help-btn" title="Жести та керування" aria-label="Жести та керування">?</button>
                                 </div>
                             </div>
                             <div class="hud-scrubber-row">
                                 <input type="range" class="hud-scrubber" id="hud-scrubber" min="1" max="1" value="1" aria-label="Перехід до кадру">
+                            </div>
+                        </div>
+                        <div class="reader-help-overlay" id="reader-help-overlay" role="dialog" aria-modal="true" aria-label="Жести та керування">
+                            <div class="reader-help-card">
+                                <div class="reader-help-header">
+                                    <h3 id="reader-help-title">Керування читалкою</h3>
+                                    <button type="button" class="reader-help-close" id="reader-help-close" aria-label="Закрити">×</button>
+                                </div>
+                                <div class="reader-help-list" id="reader-help-list"></div>
                             </div>
                         </div>
                     </div>
