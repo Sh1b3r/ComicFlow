@@ -3222,6 +3222,118 @@ body.reader-scale-large .reader-strip-container {
     cursor: pointer;
 }
 
+/* ===== LOCAL CBZ/ZIP READER BUTTON, PANEL BOOKMARKS & COMING SOON BADGES ===== */
+.catalog-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.open-local-comic-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--accent-rgb, 230, 36, 41), 0.45);
+    background: rgba(var(--accent-rgb, 230, 36, 41), 0.14);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+}
+
+.open-local-comic-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.open-local-comic-btn:hover {
+    background: rgba(var(--accent-rgb, 230, 36, 41), 0.26);
+    border-color: var(--accent, #E62429);
+    box-shadow: 0 4px 16px rgba(var(--accent-rgb, 230, 36, 41), 0.25);
+}
+
+.open-local-comic-btn:active {
+    transform: scale(0.96);
+}
+
+body.cbz-drag-over #view-home::after {
+    content: 'Відпустіть .cbz / .zip або зображення для відкриття в читалці';
+    position: fixed;
+    inset: 16px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    border: 2.5px dashed var(--accent, #E62429);
+    background: rgba(8, 9, 13, 0.88);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 24px;
+    pointer-events: none;
+}
+
+.hud-icon-btn.bookmarked {
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, 0.65);
+    background: rgba(251, 191, 36, 0.16);
+}
+
+.chapter-row-item.is-coming-soon {
+    opacity: 0.56;
+    cursor: default;
+}
+
+.chapter-row-item.is-coming-soon:hover {
+    transform: none;
+    border-color: var(--border);
+}
+
+.chapter-item-coming-soon-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text-muted, #94a3b8);
+}
+
+.title-resume-bookmark-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    background: rgba(251, 191, 36, 0.14);
+    color: #fde68a;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.14s ease;
+}
+
+.title-resume-bookmark-btn:hover {
+    background: rgba(251, 191, 36, 0.24);
+}
+
+.title-resume-bookmark-btn:active {
+    transform: scale(0.97);
+}
+
 .reader-rotate-toast {
     position: fixed;
     left: 50%;

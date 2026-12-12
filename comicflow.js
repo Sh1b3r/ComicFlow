@@ -918,10 +918,145 @@ document.addEventListener('DOMContentLoaded', () => {
             chapters: [
                 { num: 1, title: { ua: 'Випуск #500: Chaos Emerges', en: 'Issue #500: Chaos Emerges', ru: 'Выпуск #500: Chaos Emerges' }, date: { ua: 'Вересень 2004', en: 'September 2004', ru: 'Сентябрь 2004' } }
             ]
+        },
+        'captain-marvel': {
+            title: { ua: 'Капітан Марвел #148', en: 'Captain Marvel #148', ru: 'Капитан Марвел #148' },
+            fullTitle: { ua: 'Captain Marvel Adventures #148 (1953)', en: 'Captain Marvel Adventures #148 (1953)', ru: 'Captain Marvel Adventures #148 (1953)' },
+            author: { ua: 'Отто Біндер', en: 'Otto Binder', ru: 'Отто Биндер' },
+            artist: { ua: 'К. К. Бек', en: 'C. C. Beck', ru: 'К. К. Бек' },
+            origTitle: { ua: 'Fawcett Comics • Public Domain Classic #148', en: 'Fawcett Comics • Public Domain Classic #148', ru: 'Fawcett Comics • Public Domain Classic #148' },
+            genres: {
+                ua: ['Золотий вік', 'Супергероїка', 'Класика', 'Public Domain'],
+                en: ['Golden Age', 'Superheroes', 'Classic', 'Public Domain'],
+                ru: ['Золотой век', 'Супергероика', 'Классика', 'Public Domain']
+            },
+            synopsis: {
+                ua: 'Легендарний випуск Золотого віку у вільному доступі (Public Domain, 1953)! Капітан Марвел стикається з дивовижною космічною загрозою, коли сама Земля оживає й кидає виклик Наймогутнішому Смертному у світі.',
+                en: 'An iconic Golden Age Public Domain classic (1953)! Captain Marvel faces an extraordinary cosmic crisis when the entire Earth comes alive to challenge the World\'s Mightiest Mortal.',
+                ru: 'Легендарный выпуск Золотого века в свободном доступе (Public Domain, 1953)! Капитан Марвел сталкивается с невероятной космической угрозой, когда сама Земля оживает и бросает вызов Могущественнейшему Смертному.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #148: Captain Marvel Battles the World', en: 'Issue #148: Captain Marvel Battles the World', ru: 'Выпуск #148: Captain Marvel Battles the World' }, date: { ua: 'Вересень 1953', en: 'September 1953', ru: 'Сентябрь 1953' } }
+            ]
         }
     };
 
     const COMICS_DATA = {
+        'captain-marvel': {
+            id: 'captain-marvel',
+            title: 'Captain Marvel #148',
+            fullTitle: 'Captain Marvel Adventures #148 (1953)',
+            origTitle: 'Fawcett Comics • Public Domain Classic #148',
+            scanLang: 'en',
+            scanLangs: ['en'],
+            issue: '#148',
+            year: '1953',
+            tags: 'classic golden age captain marvel shazam public domain cosmic events',
+            rating: '9.1',
+            publisher: 'Fawcett Comics (Public Domain)',
+            author: 'Отто Біндер',
+            artist: 'К. К. Бек',
+            status: 'Завершено',
+            genres: ['Золотий вік', 'Супергероїка', 'Класика', 'Public Domain'],
+            cover: {
+                img: 'images/captain-marvel/cover.jpg',
+                bg: 'radial-gradient(circle at 50% 50%, #7a1c1c 0%, #14131d 80%)',
+                publisher: 'FAWCETT',
+                code: 'PUBLIC DOMAIN',
+                logo: 'CAPTAIN MARVEL',
+                sub: 'BATTLES THE WORLD',
+                author: 'BINDER',
+                artist: 'BECK'
+            },
+            synopsis: 'Легендарний випуск Золотого віку у вільному доступі (Public Domain, 1953)! Капітан Марвел стикається з дивовижною космічною загрозою, коли сама Земля оживає й кидає виклик Наймогутнішому Смертному у світі.',
+            chapters: [
+                {
+                    num: 1,
+                    title: 'Випуск #148: Captain Marvel Battles the World',
+                    date: 'Вересень 1953',
+                    pages: [
+                        { img: 'images/captain-marvel/webtoon/panel_001.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_002.jpg', panorama: true, ar: 3.65 },
+                        { img: 'images/captain-marvel/webtoon/panel_003.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_004.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_005.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_006.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_007.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_008.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_009.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_010.jpg', panorama: true, ar: 4.66 },
+                        { img: 'images/captain-marvel/webtoon/panel_011.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_012.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_013.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_014.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_015.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_016.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_017.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_018.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_019.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_020.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_021.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_022.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_023.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_024.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_025.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_026.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_027.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_028.jpg', panorama: true, ar: 2.5 },
+                        { img: 'images/captain-marvel/webtoon/panel_029.jpg', panorama: true, ar: 2.75 },
+                        { img: 'images/captain-marvel/webtoon/panel_030.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_031.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_032.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_033.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_034.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_035.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_036.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_037.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_038.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_039.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_040.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_041.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_042.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_043.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_044.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_045.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_046.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_047.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_048.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_049.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_050.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_051.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_052.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_053.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_054.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_055.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_056.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_057.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_058.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_059.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_060.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_061.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_062.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_063.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_064.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_065.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_066.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_067.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_068.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_069.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_070.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_071.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_072.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_073.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_074.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_075.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_076.jpg' },
+                        { img: 'images/captain-marvel/webtoon/panel_077.jpg', panorama: true, ar: 2.72 },
+                        { img: 'images/captain-marvel/webtoon/panel_078.jpg', panorama: true, ar: 6.64 }
+                    ]
+                }
+            ]
+        },
         'secret-wars': {
             id: 'secret-wars',
             title: 'Secret Wars',
@@ -1323,6 +1458,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 2,
+                    comingSoon: true,
                     title: 'Випуск #2: Stronger Than Steel',
                     date: 'Березень 2013',
                     pages: [
@@ -1333,6 +1469,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 3,
+                    comingSoon: true,
                     title: 'Випуск #3: Atomic Desert',
                     date: 'Квітень 2013',
                     pages: [
@@ -1342,6 +1479,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 4,
+                    comingSoon: true,
                     title: 'Випуск #4: The Savage Land',
                     date: 'Квітень 2013',
                     pages: [
@@ -1351,6 +1489,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 5,
+                    comingSoon: true,
                     title: 'Випуск #5: Time Warp',
                     date: 'Травень 2013',
                     pages: [
@@ -1360,6 +1499,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 6,
+                    comingSoon: true,
                     title: 'Випуск #6: The Past Unmade',
                     date: 'Травень 2013',
                     pages: [
@@ -1369,6 +1509,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 7,
+                    comingSoon: true,
                     title: 'Випуск #7: Broken Future',
                     date: 'Червень 2013',
                     pages: [
@@ -1378,6 +1519,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 8,
+                    comingSoon: true,
                     title: 'Випуск #8: The Price of Change',
                     date: 'Червень 2013',
                     pages: [
@@ -1387,6 +1529,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 9,
+                    comingSoon: true,
                     title: 'Випуск #9: Two Realities Collide',
                     date: 'Липень 2013',
                     pages: [
@@ -1396,6 +1539,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 {
                     num: 10,
+                    comingSoon: true,
                     title: 'Випуск #10: The Space-Time Rip',
                     date: 'Серпень 2013',
                     pages: [
@@ -1665,7 +1809,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentCards = grid.querySelectorAll('.comic-card');
         currentCards.forEach(c => c.remove());
 
-        Object.values(COMICS_DATA).forEach(comic => {
+        Object.values(COMICS_DATA).filter(c => c.id !== 'local-cbz').forEach(comic => {
             const card = createCardElement(comic);
             if (emptyState) {
                 grid.insertBefore(card, emptyState);
@@ -3426,27 +3570,66 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (chaptersList) {
             chaptersList.innerHTML = '';
+            const comingSoonLabel = currentAppLanguage === 'en' ? 'Coming Soon' : 'Скоро';
             comic.chapters.forEach(ch => {
+                const isComingSoon = Boolean(ch.comingSoon);
                 const row = document.createElement('div');
-                row.className = 'chapter-row-item';
+                row.className = 'chapter-row-item' + (isComingSoon ? ' is-coming-soon' : '');
                 const curChLoc = chLocList.find(c => c.num === ch.num) || {};
                 const chDate = (curChLoc.date && curChLoc.date[lang]) || ch.date;
                 const chTitle = (curChLoc.title && curChLoc.title[lang]) || ch.title;
+                const metaHtml = isComingSoon
+                    ? `${chDate}`
+                    : `${chDate} • ${ch.pages.length} ${I18N[currentAppLanguage].page.toLowerCase()}`;
+                const actionHtml = isComingSoon
+                    ? `<span class="chapter-item-coming-soon-badge">${comingSoonLabel}</span>`
+                    : `<button class="chapter-item-action">${I18N[currentAppLanguage].read}</button>`;
                 row.innerHTML = `
                     <div class="chapter-row-top">
                         <span class="chapter-item-num">#${String(ch.num).padStart(2, '0')}</span>
                         <span class="chapter-item-title">${chTitle}</span>
                     </div>
                     <div class="chapter-row-bottom">
-                        <span class="chapter-item-meta">${chDate} • ${ch.pages.length} ${I18N[currentAppLanguage].page.toLowerCase()}</span>
-                        <button class="chapter-item-action">${I18N[currentAppLanguage].read}</button>
+                        <span class="chapter-item-meta">${metaHtml}</span>
+                        ${actionHtml}
                     </div>
                 `;
                 row.addEventListener('click', () => {
+                    if (isComingSoon) {
+                        const msg = currentAppLanguage === 'en' ? 'This issue will be added soon — you can also open your own .cbz file!' : (currentAppLanguage === 'ru' ? 'Этот выпуск скоро появится — а свой .cbz можно открыть прямо на главной!' : 'Цей випуск скоро з\'явиться — а власний .cbz можна відкрити прямо на головній!');
+                        if (typeof showRotateToast === 'function') showRotateToast(msg);
+                        return;
+                    }
                     openComicReader(comic.id, ch.num);
                 });
                 chaptersList.appendChild(row);
             });
+        }
+
+        // Show Resume-from-Panel-Bookmark button on Title page if a panel bookmark exists for this comic
+        const existingResumeBm = document.getElementById('title-resume-bookmark-btn');
+        if (existingResumeBm) existingResumeBm.remove();
+        if (titleStartReadingBtn && titleStartReadingBtn.parentElement && typeof getPanelBookmark === 'function') {
+            const savedBm = getPanelBookmark(comic.id);
+            if (savedBm && savedBm.panelIndex >= 0) {
+                const resumeBtn = document.createElement('button');
+                resumeBtn.type = 'button';
+                resumeBtn.id = 'title-resume-bookmark-btn';
+                resumeBtn.className = 'title-resume-bookmark-btn';
+                const lbl = currentAppLanguage === 'en'
+                    ? `★ Resume #${savedBm.chapterNum} • Panel ${savedBm.panelIndex + 1}`
+                    : (currentAppLanguage === 'ru'
+                        ? `★ Продолжить #${savedBm.chapterNum} • Кадр ${savedBm.panelIndex + 1}`
+                        : `★ Продовжити #${savedBm.chapterNum} • Кадр ${savedBm.panelIndex + 1}`);
+                resumeBtn.textContent = lbl;
+                resumeBtn.addEventListener('click', () => {
+                    openComicReader(comic.id, savedBm.chapterNum);
+                    setTimeout(() => {
+                        if (typeof scrollToPanelIndex === 'function') scrollToPanelIndex(savedBm.panelIndex, 'smooth');
+                    }, 360);
+                });
+                titleStartReadingBtn.parentElement.insertBefore(resumeBtn, titleStartReadingBtn.nextSibling);
+            }
         }
 
         if (titleStartReadingBtn) {
@@ -3540,7 +3723,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (readerChapterSelect) {
             readerChapterSelect.innerHTML = '';
-            comic.chapters.forEach(ch => {
+            comic.chapters.filter(ch => !ch.comingSoon).forEach(ch => {
                 const opt = document.createElement('option');
                 opt.value = ch.num;
                 const chPrefix = currentAppLanguage === 'ua' ? 'Випуск' : (currentAppLanguage === 'ru' ? 'Выпуск' : 'Issue');
@@ -3852,7 +4035,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (readerBackToTitle) {
         readerBackToTitle.addEventListener('click', () => {
-            openComicTitle(currentComicId, true, 'pop');
+            if (currentComicId === 'local-cbz') {
+                switchView('home', true, 'pop');
+            } else {
+                openComicTitle(currentComicId, true, 'pop');
+            }
         });
     }
 
@@ -4596,6 +4783,255 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
             e.preventDefault();
             stepToPanel(-1);
+        }
+    });
+
+    // ===== EXACT-PANEL BOOKMARKS (Закладка на конкретний кадр) =====
+    const PANEL_BM_KEY = 'comicflow_panel_bookmarks_v1';
+    const hudPanelBookmarkBtn = document.getElementById('hud-panel-bookmark-btn');
+
+    function loadPanelBookmarks() {
+        try { return JSON.parse(localStorage.getItem(PANEL_BM_KEY) || '{}') || {}; } catch (_) { return {}; }
+    }
+
+    function getPanelBookmark(comicId) {
+        return loadPanelBookmarks()[comicId] || null;
+    }
+
+    function updateHudPanelBookmarkUI() {
+        if (!hudPanelBookmarkBtn || !currentComicId) return;
+        const bm = getPanelBookmark(currentComicId);
+        const curIdx = getCurrentCenteredPanelIndex();
+        const isHere = Boolean(bm && bm.chapterNum === currentChapterNum && bm.panelIndex === curIdx);
+        hudPanelBookmarkBtn.classList.toggle('bookmarked', isHere);
+        hudPanelBookmarkBtn.textContent = isHere ? '★' : '☆';
+    }
+
+    if (hudPanelBookmarkBtn) {
+        hudPanelBookmarkBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!currentComicId) return;
+            const all = loadPanelBookmarks();
+            const curIdx = getCurrentCenteredPanelIndex();
+            const existing = all[currentComicId];
+            if (existing && existing.chapterNum === currentChapterNum && existing.panelIndex === curIdx) {
+                delete all[currentComicId];
+                try { localStorage.setItem(PANEL_BM_KEY, JSON.stringify(all)); } catch (_) { }
+                updateHudPanelBookmarkUI();
+                showRotateToast(currentAppLanguage === 'en' ? 'Panel bookmark removed' : (currentAppLanguage === 'ru' ? 'Закладка кадра удалена' : 'Закладку кадру видалено'));
+            } else {
+                all[currentComicId] = { comicId: currentComicId, chapterNum: currentChapterNum, panelIndex: curIdx, savedAt: Date.now() };
+                try { localStorage.setItem(PANEL_BM_KEY, JSON.stringify(all)); } catch (_) { }
+                updateHudPanelBookmarkUI();
+                const msg = currentAppLanguage === 'en'
+                    ? `★ Panel #${curIdx + 1} bookmarked`
+                    : (currentAppLanguage === 'ru' ? `★ Закладка на кадр #${curIdx + 1}` : `★ Закладка на кадр #${curIdx + 1}`);
+                showRotateToast(msg);
+            }
+        });
+    }
+
+    // Keep HUD bookmark star synced as user scrolls/toggles HUD
+    const origSyncHud = syncQuickHudProgress;
+    syncQuickHudProgress = function(pageNum, totalPages) {
+        origSyncHud(pageNum, totalPages);
+        updateHudPanelBookmarkUI();
+    };
+
+    // ===== BUILT-IN LOCAL .CBZ / .ZIP / IMAGE COMIC READER (Zero-dependency, 100% Offline) =====
+    const openLocalComicBtn = document.getElementById('open-local-comic-btn');
+    const localComicInput = document.getElementById('local-comic-input');
+    const openLocalComicLabel = document.getElementById('open-local-comic-label');
+    let activeLocalBlobUrls = [];
+
+    function syncLocalBtnLabel() {
+        if (!openLocalComicLabel) return;
+        openLocalComicLabel.textContent = currentAppLanguage === 'en'
+            ? 'Open .cbz / images'
+            : (currentAppLanguage === 'ru' ? 'Открыть .cbz / фото' : 'Відкрити .cbz / фото');
+    }
+    syncLocalBtnLabel();
+
+    function revokeLocalBlobUrls() {
+        activeLocalBlobUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (_) { } });
+        activeLocalBlobUrls = [];
+    }
+
+    async function inflateRawBytes(compressedBytes) {
+        if (typeof DecompressionStream === 'undefined') {
+            throw new Error('Browser does not support DecompressionStream');
+        }
+        const ds = new DecompressionStream('deflate-raw');
+        const writer = ds.writable.getWriter();
+        writer.write(compressedBytes);
+        writer.close();
+        const reader = ds.readable.getReader();
+        const chunks = [];
+        let totalLen = 0;
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            totalLen += value.byteLength;
+        }
+        const out = new Uint8Array(totalLen);
+        let offset = 0;
+        for (const c of chunks) { out.set(c, offset); offset += c.byteLength; }
+        return out;
+    }
+
+    async function extractImagesFromZipFile(file) {
+        const buf = await file.arrayBuffer();
+        const view = new DataView(buf);
+        const bytes = new Uint8Array(buf);
+        // Locate End of Central Directory (EOCD) signature 0x06054b50
+        let eocdPos = -1;
+        for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+            if (view.getUint32(i, true) === 0x06054b50) { eocdPos = i; break; }
+        }
+        if (eocdPos === -1) throw new Error('Invalid ZIP/CBZ archive');
+
+        const totalEntries = view.getUint16(eocdPos + 10, true);
+        const cdOffset = view.getUint32(eocdPos + 16, true);
+        const decoder = new TextDecoder('utf-8');
+        const imgEntries = [];
+        let ptr = cdOffset;
+
+        for (let i = 0; i < totalEntries; i++) {
+            if (ptr + 46 > bytes.length || view.getUint32(ptr, true) !== 0x02014b50) break;
+            const method = view.getUint16(ptr + 10, true);
+            const compSize = view.getUint32(ptr + 20, true);
+            const nameLen = view.getUint16(ptr + 28, true);
+            const extraLen = view.getUint16(ptr + 30, true);
+            const commentLen = view.getUint16(ptr + 32, true);
+            const localHeaderOffset = view.getUint32(ptr + 42, true);
+            const name = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+            ptr += 46 + nameLen + extraLen + commentLen;
+
+            if (!name.startsWith('__MACOSX') && !name.endsWith('/') && /\.(jpe?g|png|webp|avif)$/i.test(name)) {
+                imgEntries.push({ name, method, compSize, localHeaderOffset });
+            }
+        }
+
+        imgEntries.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+        const urls = [];
+
+        for (const ent of imgEntries) {
+            const lh = ent.localHeaderOffset;
+            if (lh + 30 > bytes.length || view.getUint32(lh, true) !== 0x04034b50) continue;
+            const lNameLen = view.getUint16(lh + 26, true);
+            const lExtraLen = view.getUint16(lh + 28, true);
+            const dataStart = lh + 30 + lNameLen + lExtraLen;
+            const slice = bytes.subarray(dataStart, dataStart + ent.compSize);
+            let rawData;
+            if (ent.method === 0) rawData = slice;
+            else if (ent.method === 8) rawData = await inflateRawBytes(slice);
+            else continue;
+
+            const ext = ent.name.toLowerCase();
+            const mime = ext.endsWith('.png') ? 'image/png' : ext.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
+            const blobUrl = URL.createObjectURL(new Blob([rawData], { type: mime }));
+            urls.push(blobUrl);
+        }
+        return urls;
+    }
+
+    async function handleLocalComicFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (files.length === 0) return;
+
+        try {
+            const archiveFile = files.find(f => /\.(cbz|zip)$/i.test(f.name));
+            let blobUrls = [];
+            let displayName = 'Local Comic';
+
+            if (archiveFile) {
+                displayName = archiveFile.name.replace(/\.(cbz|zip)$/i, '').replace(/[_-]+/g, ' ').trim();
+                showRotateToast(currentAppLanguage === 'en' ? `Opening ${displayName}...` : (currentAppLanguage === 'ru' ? `Открываем ${displayName}...` : `Відкриваємо ${displayName}...`));
+                blobUrls = await extractImagesFromZipFile(archiveFile);
+            } else {
+                const imgFiles = files
+                    .filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|avif)$/i.test(f.name))
+                    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+                displayName = imgFiles.length > 0 ? imgFiles[0].name.replace(/\.[^.]+$/, '') : 'Local Comic';
+                blobUrls = imgFiles.map(f => URL.createObjectURL(f));
+            }
+
+            if (blobUrls.length === 0) {
+                showRotateToast(currentAppLanguage === 'en' ? 'No comic images found in selection' : (currentAppLanguage === 'ru' ? 'Не найдено изображений комикса' : 'Не знайдено зображень коміксу'));
+                return;
+            }
+
+            revokeLocalBlobUrls();
+            activeLocalBlobUrls = blobUrls;
+
+            COMICS_DATA['local-cbz'] = {
+                id: 'local-cbz',
+                title: displayName,
+                fullTitle: displayName,
+                origTitle: 'Local CBZ / Files',
+                scanLang: 'en',
+                scanLangs: ['en'],
+                issue: '#LOCAL',
+                year: String(new Date().getFullYear()),
+                tags: 'local cbz',
+                rating: '10',
+                publisher: 'Local Library',
+                author: '',
+                artist: '',
+                status: 'Local',
+                genres: ['CBZ'],
+                cover: { img: blobUrls[0], bg: '#141720' },
+                synopsis: '',
+                chapters: [
+                    {
+                        num: 1,
+                        title: displayName,
+                        date: 'Local',
+                        pages: blobUrls.map(u => ({ img: u }))
+                    }
+                ]
+            };
+            openComicReader('local-cbz', 1);
+        } catch (err) {
+            console.error('[Local CBZ Reader]', err);
+            showRotateToast(currentAppLanguage === 'en' ? 'Could not read .cbz/.zip archive' : (currentAppLanguage === 'ru' ? 'Не удалось распаковать .cbz/.zip' : 'Не вдалося розпакувати .cbz/.zip'));
+        }
+    }
+
+    if (openLocalComicBtn && localComicInput) {
+        openLocalComicBtn.addEventListener('click', () => localComicInput.click());
+        localComicInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files.length > 0) {
+                handleLocalComicFiles(e.target.files);
+                localComicInput.value = '';
+            }
+        });
+    }
+
+    // Drag & Drop .cbz/.zip/images directly onto home view
+    let dragCounter = 0;
+    document.addEventListener('dragenter', (e) => {
+        if (currentActiveView !== 'home') return;
+        if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+            dragCounter++;
+            document.body.classList.add('cbz-drag-over');
+        }
+    });
+    document.addEventListener('dragover', (e) => {
+        if (document.body.classList.contains('cbz-drag-over')) e.preventDefault();
+    });
+    document.addEventListener('dragleave', () => {
+        if (dragCounter > 0) dragCounter--;
+        if (dragCounter === 0) document.body.classList.remove('cbz-drag-over');
+    });
+    document.addEventListener('drop', (e) => {
+        if (!document.body.classList.contains('cbz-drag-over')) return;
+        e.preventDefault();
+        dragCounter = 0;
+        document.body.classList.remove('cbz-drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            handleLocalComicFiles(e.dataTransfer.files);
         }
     });
 

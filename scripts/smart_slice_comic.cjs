@@ -23,7 +23,9 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const sharp = require('sharp');
 
 const DEFAULTS = {
@@ -43,15 +45,42 @@ function parseArgs(argv) {
     const opts = { ...DEFAULTS };
     for (const arg of argv) {
         if (arg.startsWith('--input=')) opts.input = arg.slice(8).replace(/^["']|["']$/g, '');
+        else if (arg.startsWith('--cbz=')) opts.cbz = arg.slice(6).replace(/^["']|["']$/g, '');
         else if (arg.startsWith('--output=')) opts.output = arg.slice(9).replace(/^["']|["']$/g, '');
+        else if (arg.startsWith('--cover-out=')) opts.coverOut = arg.slice(12).replace(/^["']|["']$/g, '');
         else if (arg.startsWith('--update-js=')) opts.updateJs = arg.slice(12).replace(/^["']|["']$/g, '');
         else if (arg.startsWith('--comic=')) opts.comicId = arg.slice(8).trim();
         else if (arg.startsWith('--chapter=')) opts.chapterNum = parseInt(arg.slice(10).trim(), 10);
         else if (arg.startsWith('--min-width=')) opts.minTargetWidth = parseInt(arg.slice(12), 10);
         else if (arg.startsWith('--quality=')) opts.jpegQuality = parseInt(arg.slice(10), 10);
+        else if (arg.startsWith('--max-pages=')) opts.maxPages = parseInt(arg.slice(12), 10);
         else if (arg === '--dry-run') opts.dryRun = true;
     }
     return opts;
+}
+
+function extractCbzToTempDir(cbzPath) {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'comicflow-cbz-'));
+    if (process.platform === 'win32') {
+        const psCmd = `Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${cbzPath.replace(/'/g, "''")}', '${tmpDir.replace(/'/g, "''")}')`;
+        execFileSync('powershell', ['-NoProfile', '-Command', psCmd], { stdio: 'pipe' });
+    } else {
+        execFileSync('unzip', ['-q', cbzPath, '-d', tmpDir], { stdio: 'pipe' });
+    }
+    // Collect all nested image files in natural sort order
+    const validExts = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+    const collected = [];
+    function walk(dir) {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+            if (entry.name.startsWith('.') || entry.name === '__MACOSX') continue;
+            const full = path.join(dir, entry.name);
+            if (entry.isDirectory()) walk(full);
+            else if (validExts.has(path.extname(entry.name).toLowerCase())) collected.push(full);
+        }
+    }
+    walk(tmpDir);
+    collected.sort((a, b) => naturalSort(path.relative(tmpDir, a), path.relative(tmpDir, b)));
+    return { tmpDir, files: collected };
 }
 
 function naturalSort(a, b) {
@@ -64,6 +93,57 @@ function isNearWhite(r, g, b, lumT = DEFAULTS.whiteLum, satT = DEFAULTS.whiteSat
     const maxC = Math.max(r, g, b);
     const minC = Math.min(r, g, b);
     return (maxC - minC) <= satT;
+}
+
+/**
+ * Автоматично визначає колір паперу/полів сторінки (працює і для сучасних білих сканів,
+ * і для вінтажних кремових/пожовклих сканів Золотого віку!).
+ */
+function detectPagePaperColor(rgb, imgW, imgH) {
+    let rSum = 0, gSum = 0, bSum = 0, cnt = 0;
+    const band = Math.min(18, Math.floor(Math.min(imgW, imgH) * 0.025));
+
+    const sample = (x, y) => {
+        const i = (y * imgW + x) * 3;
+        const r = rgb[i], g = rgb[i + 1], b = rgb[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        const sat = Math.max(r, g, b) - Math.min(r, g, b);
+        if (lum >= 180 && sat <= 72) {
+            rSum += r; gSum += g; bSum += b; cnt++;
+        }
+    };
+
+    for (let x = 0; x < imgW; x += 4) {
+        for (let y = 0; y < band; y += 3) sample(x, y);
+        for (let y = imgH - band; y < imgH; y += 3) sample(x, y);
+    }
+    for (let y = band; y < imgH - band; y += 4) {
+        for (let x = 0; x < band; x += 3) sample(x, y);
+        for (let x = imgW - band; x < imgW; x += 3) sample(x, y);
+    }
+
+    if (cnt < 60) {
+        return { r: 255, g: 255, b: 255, isVintage: false };
+    }
+    const pr = Math.round(rSum / cnt);
+    const pg = Math.round(gSum / cnt);
+    const pb = Math.round(bSum / cnt);
+    const sat = Math.max(pr, pg, pb) - Math.min(pr, pg, pb);
+    const lum = 0.299 * pr + 0.587 * pg + 0.114 * pb;
+    const isVintage = lum < 236 || sat > 18;
+    return { r: pr, g: pg, b: pb, lum, isVintage };
+}
+
+function isGutterPixel(r, g, b, paper, opts) {
+    if (!paper || !paper.isVintage) {
+        return isNearWhite(r, g, b, opts.whiteLum, opts.whiteSat);
+    }
+    const dr = r - paper.r;
+    const dg = g - paper.g;
+    const db = b - paper.b;
+    const distSq = dr * dr + dg * dg + db * db;
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    return (distSq <= 42 * 42 && lum >= Math.max(165, paper.lum - 28)) || isNearWhite(r, g, b, 232, 36);
 }
 
 function rowWhiteRatio(rgb, imgW, x0, x1, y, lumT = 232, satT = 34) {
@@ -142,6 +222,7 @@ function detectPanelsViaCCL(rgb, imgW, imgH, opts) {
     const scale = 2;
     const sw = Math.ceil(imgW / scale);
     const sh = Math.ceil(imgH / scale);
+    const paper = detectPagePaperColor(rgb, imgW, imgH);
 
     const isWhite = new Uint8Array(sw * sh);
     for (let sy = 0; sy < sh; sy++) {
@@ -155,7 +236,7 @@ function detectPanelsViaCCL(rgb, imgW, imgH, opts) {
                 const rowOff = y * imgW * 3;
                 for (let x = x0; x < x1; x++) {
                     const i = rowOff + x * 3;
-                    if (!isNearWhite(rgb[i], rgb[i + 1], rgb[i + 2], opts.whiteLum, opts.whiteSat)) {
+                    if (!isGutterPixel(rgb[i], rgb[i + 1], rgb[i + 2], paper, opts)) {
                         allWhite = false;
                         break;
                     }
@@ -594,29 +675,57 @@ function updateComicflowJs(jsPath, comicId, chapterNum, pageEntries) {
 
 async function main() {
     const opts = parseArgs(process.argv.slice(2));
-    if (!opts.input || !opts.output) {
-        console.log('ComicFlow Smart Comic Slicer v5.0 (Pure Intact Panels + Cinema Panorama)');
+    if ((!opts.input && !opts.cbz) || !opts.output) {
+        console.log('ComicFlow Smart Comic Slicer v5.1 (Pure Intact Panels + Cinema Panorama + CBZ)');
         console.log('Використання:');
         console.log('  node scripts/smart_slice_comic.cjs --input=images/ultron --output=images/ultron/webtoon [--update-js=comicflow.js --comic=ultron --chapter=1]');
+        console.log('  node scripts/smart_slice_comic.cjs --cbz="issue.cbz" --output=images/comic/webtoon --cover-out=images/comic/cover.jpg');
         process.exit(0);
     }
 
-    const inputDir = path.resolve(opts.input);
     const outputDir = path.resolve(opts.output);
+    let tempExtractDir = null;
+    let pageFullPaths = [];
 
-    if (!fs.existsSync(inputDir)) {
-        console.error(`[Помилка] Вхідну папку не знайдено: ${inputDir}`);
-        process.exit(1);
+    if (opts.cbz) {
+        const cbzAbs = path.resolve(opts.cbz);
+        if (!fs.existsSync(cbzAbs)) {
+            console.error(`[Помилка] CBZ/ZIP архів не знайдено: ${cbzAbs}`);
+            process.exit(1);
+        }
+        console.log(`Розпакування CBZ/ZIP: ${cbzAbs}...`);
+        const extracted = extractCbzToTempDir(cbzAbs);
+        tempExtractDir = extracted.tmpDir;
+        pageFullPaths = extracted.files;
+        if (opts.coverOut && pageFullPaths.length > 0 && !opts.dryRun) {
+            const coverAbs = path.resolve(opts.coverOut);
+            fs.mkdirSync(path.dirname(coverAbs), { recursive: true });
+            await sharp(pageFullPaths[0])
+                .resize({ width: 720, kernel: sharp.kernel.lanczos3, withoutEnlargement: true })
+                .jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true })
+                .toFile(coverAbs);
+            console.log(`Обкладинку збережено: ${coverAbs}`);
+        }
+    } else {
+        const inputDir = path.resolve(opts.input);
+        if (!fs.existsSync(inputDir)) {
+            console.error(`[Помилка] Вхідну папку не знайдено: ${inputDir}`);
+            process.exit(1);
+        }
+        const validExts = new Set(['.jpg', '.jpeg', '.png', '.webp']);
+        pageFullPaths = fs.readdirSync(inputDir)
+            .filter(f => validExts.has(path.extname(f).toLowerCase()))
+            .filter(f => !f.toLowerCase().includes('cover'))
+            .sort(naturalSort)
+            .map(f => path.join(inputDir, f));
     }
 
-    const validExts = new Set(['.jpg', '.jpeg', '.png', '.webp']);
-    const pageFiles = fs.readdirSync(inputDir)
-        .filter(f => validExts.has(path.extname(f).toLowerCase()))
-        .filter(f => !f.toLowerCase().includes('cover'))
-        .sort(naturalSort);
+    if (opts.maxPages && opts.maxPages > 0) {
+        pageFullPaths = pageFullPaths.slice(0, opts.maxPages);
+    }
 
-    console.log('=== ComicFlow Smart Comic Slicer v5.0 (Pure Intact Panels) ===');
-    console.log(`Вхідні оригінали: ${inputDir} (${pageFiles.length} стор.)`);
+    console.log('=== ComicFlow Smart Comic Slicer v5.1 (Pure Intact Panels) ===');
+    console.log(`Вхідні сторінки:  ${opts.cbz ? path.resolve(opts.cbz) : path.resolve(opts.input)} (${pageFullPaths.length} стор.)`);
     console.log(`Вихідна папка:    ${outputDir}`);
     console.log(`Якість:           MozJPEG ${opts.jpegQuality}, 4:4:4 chroma, Lanczos3 >= ${opts.minTargetWidth}px\n`);
 
@@ -635,29 +744,35 @@ async function main() {
     const pageEntries = [];
     const relOutputPrefix = path.relative(process.cwd(), outputDir).split(path.sep).join('/');
 
-    for (const file of pageFiles) {
-        const pagePath = path.join(inputDir, file);
-        const result = await detectPanelsOnPage(pagePath, opts);
-        console.log(`[${file}] ${result.width}x${result.height} -> mode=${result.mode}, цілісних кадрів=${result.panels.length}`);
+    try {
+        for (const pagePath of pageFullPaths) {
+            const file = path.basename(pagePath);
+            const result = await detectPanelsOnPage(pagePath, opts);
+            console.log(`[${file}] ${result.width}x${result.height} -> mode=${result.mode}, цілісних кадрів=${result.panels.length}`);
 
-        for (const panel of result.panels) {
-            panelCounter++;
-            const outName = `panel_${String(panelCounter).padStart(3, '0')}.jpg`;
-            const outPath = path.join(outputDir, outName);
-            const relImg = `${relOutputPrefix}/${outName}`;
+            for (const panel of result.panels) {
+                panelCounter++;
+                const outName = `panel_${String(panelCounter).padStart(3, '0')}.jpg`;
+                const outPath = path.join(outputDir, outName);
+                const relImg = `${relOutputPrefix}/${outName}`;
 
-            if (!opts.dryRun) {
-                const stats = await exportPanel(pagePath, panel, outPath, opts);
-                if (stats.isPanorama) panoramaCount++;
-                totalBytesKB += stats.sizeKB;
-                pageEntries.push({ img: relImg, panorama: stats.isPanorama, ar: stats.ar });
-                const pTag = stats.isPanorama ? ' [CINEMA PANORAMA]' : '';
-                const upTag = stats.upscaled ? ` -> ${stats.outW}x${stats.outH}` : '';
-                console.log(`    -> ${outName}: src=${stats.extractW}x${stats.extractH} (AR=${stats.ar.toFixed(2)})${upTag} ${stats.sizeKB}KB${pTag}`);
-            } else {
-                const ar = (panel.x1 - panel.x0) / (panel.y1 - panel.y0);
-                console.log(`    -> ${outName}: src=${panel.x1 - panel.x0}x${panel.y1 - panel.y0} (AR=${ar.toFixed(2)})`);
+                if (!opts.dryRun) {
+                    const stats = await exportPanel(pagePath, panel, outPath, opts);
+                    if (stats.isPanorama) panoramaCount++;
+                    totalBytesKB += stats.sizeKB;
+                    pageEntries.push({ img: relImg, panorama: stats.isPanorama, ar: stats.ar });
+                    const pTag = stats.isPanorama ? ' [CINEMA PANORAMA]' : '';
+                    const upTag = stats.upscaled ? ` -> ${stats.outW}x${stats.outH}` : '';
+                    console.log(`    -> ${outName}: src=${stats.extractW}x${stats.extractH} (AR=${stats.ar.toFixed(2)})${upTag} ${stats.sizeKB}KB${pTag}`);
+                } else {
+                    const ar = (panel.x1 - panel.x0) / (panel.y1 - panel.y0);
+                    console.log(`    -> ${outName}: src=${panel.x1 - panel.x0}x${panel.y1 - panel.y0} (AR=${ar.toFixed(2)})`);
+                }
             }
+        }
+    } finally {
+        if (tempExtractDir) {
+            fs.rmSync(tempExtractDir, { recursive: true, force: true });
         }
     }
 
