@@ -755,6 +755,30 @@ document.addEventListener('DOMContentLoaded', () => {
             { step: '01', phase: 'Вторгнення • Негативна зона', title: 'Annihilation: Prologue', desc: 'Хвиля анігіляції на чолі з Аннігілусом проривається крізь межу галактик.', comicId: 'annihilation', thumb: 'PROLOGUE' },
             { step: '02', phase: 'Опір • Останній Корпус', title: 'Nova: Centurion Reborn', desc: 'Річард Райдер стає єдиним носієм сили всього Корпусу Нова.', comicId: 'annihilation', thumb: 'NOVA #1' },
             { step: '03', phase: 'Фінальний контрудар', title: 'Annihilation: War End', desc: 'Об\'єднаний флот Ґалактуса, Нови та Зоряного Лорда вибиває загарбників.', comicId: 'annihilation', thumb: 'ANNIHILATION #6' }
+        ],
+        'house-of-m': [
+            { step: '01', phase: 'Пролог • Злам реальності', title: 'Avengers: Disassembled', desc: 'Багряна Відьма втрачає контроль над магією хаосу, що призводить до падіння Месників.', comicId: 'avengers', thumb: 'PROLOGUE' },
+            { step: '02', phase: 'Акт I • Новий світ Магнето', title: 'House of M #1–3: Світ мрій', desc: 'Ванда переписує реальність — мутанти стають правлячою расою, але Росомаха пам\'ятає правду.', comicId: 'house-of-m', thumb: 'HOUSE OF M #1' },
+            { step: '03', phase: 'Акт II • Пробудження героїв', title: 'House of M #4–6: Повстання', desc: 'Логан, Лейла Міллер та Люк Кейдж повертають пам\'ять Месникам і Людям Ікс перед штурмом Геноші.', comicId: 'house-of-m', thumb: 'HOUSE OF M #5' },
+            { step: '04', phase: 'Кульмінація • Три слова', title: 'House of M #7–8: Більше жодних мутантів', desc: 'Фінальна битва у палаці Дому Магнуса завершується фразою, що назавжди змінює Всесвіт Marvel.', comicId: 'house-of-m', thumb: 'NO MORE MUTANTS' }
+        ],
+        'civil-war': [
+            { step: '01', phase: 'Каталізатор • Стемфорд', title: 'Civil War #1: Акт про реєстрацію', desc: 'Трагедія у Стемфорді розколює спільноту героїв: Залізна Людина підтримує закон, Капітан Америка йде в підпілля.', comicId: 'civil-war', thumb: 'CIVIL WAR #1' },
+            { step: '02', phase: 'Ескалація • Вибір Павука', title: 'Civil War #2–3: Зняття маски', desc: 'Пітер Паркер розкриває світові свою таємницю, а перша засідка переростає у справжню війну.', comicId: 'civil-war', thumb: 'CIVIL WAR #2' },
+            { step: '03', phase: 'Точка неповернення', title: 'Civil War #4–5: Клон Тора та В\'язниця 42', desc: 'Битва забирає життя Голіафа, а Старк відкриває в\'язницю для незгодних героїв у Негативній Зоні.', comicId: 'civil-war', thumb: 'CIVIL WAR #4' },
+            { step: '04', phase: 'Фінал • Битва за Нью-Йорк', title: 'Civil War #6–7: Ціна перемоги', desc: 'Вирішальне зіткнення двох армій героїв у центрі Мангеттена та несподівана капітуляція Стіва Роджерса.', comicId: 'civil-war', thumb: 'CIVIL WAR #7' }
+        ],
+        'infinity-gauntlet': [
+            { step: '01', phase: 'Акт I • Клацання', title: 'Infinity Gauntlet #1–2: Бог смерті', desc: 'Танос збирає всі шість Каменів Нескінченності й одним клацанням стирає половину всього живого у Всесвіті.', comicId: 'infinity-gauntlet', thumb: 'THE SNAP #1' },
+            { step: '02', phase: 'Акт II • План Адама Ворлока', title: 'Infinity Gauntlet #3–4: Штурм святині', desc: 'Вцілілі герої Землі кидаються у самовбивчу атаку проти Таноса, доки Ворлок готує таємний козир.', comicId: 'infinity-gauntlet', thumb: 'GAUNTLET #4' },
+            { step: '03', phase: 'Акт III • Космічний пантеон', title: 'Infinity Gauntlet #5: Гнів Вічності', desc: 'Галактус, Целестіали, Хаос, Порядок і сама Вічність вступають у битву за долю світобудови.', comicId: 'infinity-gauntlet', thumb: 'GAUNTLET #5' },
+            { step: '04', phase: 'Фінал • Небула та Ворлок', title: 'Infinity Gauntlet #6: Новий хранитель', desc: 'Підступна зрада Небули змушує Таноса об\'єднатися з героями, щоб відновити Всесвіт.', comicId: 'infinity-gauntlet', thumb: 'GAUNTLET #6' }
+        ],
+        'secret-invasion': [
+            { step: '01', phase: 'Пролог • Кому можна довіряти?', title: 'Secret Invasion #1–2: Тінь Скруллів', desc: 'Тіло Електри перетворюється на Скрулла — герої усвідомлюють, що прибульці роками підміняли їхніх союзників.', comicId: 'secret-invasion', thumb: 'INVASION #1' },
+            { step: '02', phase: 'Акт I • Дика Земля', title: 'Secret Invasion #3–4: Корабель з минулого', desc: 'На Дикій Землі розбивається корабель із «класичними» версіями Месників, сіючи тотальну параною.', comicId: 'secret-invasion', thumb: 'INVASION #3' },
+            { step: '03', phase: 'Акт II • Повномасштабний удар', title: 'Secret Invasion #5–6: Падіння Щ.И.Т.а', desc: 'Армада Скруллів знищує Гелікерієр, відключає броню Старка й захоплює Нью-Йорк.', comicId: 'secret-invasion', thumb: 'INVASION #5' },
+            { step: '04', phase: 'Фінал • Темне Правління', title: 'Secret Invasion #7–8: Битва у Центральному парку', desc: 'Нік Ф\'юрі, Месники та лиходії дають останній бій королеві Веранке, але переможцем стає Норман Озборн.', comicId: 'secret-invasion', thumb: 'INVASION #8' }
         ]
     };
 
@@ -918,10 +942,430 @@ document.addEventListener('DOMContentLoaded', () => {
             chapters: [
                 { num: 1, title: { ua: 'Випуск #500: Chaos Emerges', en: 'Issue #500: Chaos Emerges', ru: 'Выпуск #500: Chaos Emerges' }, date: { ua: 'Вересень 2004', en: 'September 2004', ru: 'Сентябрь 2004' } }
             ]
+        },
+        'house-of-m': {
+            title: { ua: 'Дім М', en: 'House of M', ru: 'День М' },
+            fullTitle: { ua: 'Дім М (2005)', en: 'House of M (2005)', ru: 'День М (2005)' },
+            author: { ua: 'Браян Майкл Бендіс', en: 'Brian Michael Bendis', ru: 'Брайан Майкл Бендис' },
+            artist: { ua: 'Олів\'є Куапель', en: 'Olivier Coipel', ru: 'Оливье Куапель' },
+            origTitle: { ua: 'Marvel Comics • House of M #1-8', en: 'Marvel Comics • House of M #1-8', ru: 'Marvel Comics • House of M #1-8' },
+            genres: {
+                ua: ['Глобальна подія', 'Люди Ікс', 'Месники', 'Зміна реальності'],
+                en: ['Global Event', 'X-Men', 'Avengers', 'Reality Warp'],
+                ru: ['Глобальное событие', 'Люди Икс', 'Мстители', 'Изменение реальности']
+            },
+            synopsis: {
+                ua: 'Багряна Відьма переписує весь Всесвіт Marvel одним спалахом білого світла. У новому світі мутанти правлять Землею на чолі з Домом Магнуса, а кожен герой отримав те, про що мріяв. Лише Росомаха пам\'ятає правду — і збирає загін, щоб повернути справжній світ, навіть ціною катастрофи «Більше жодних мутантів».',
+                en: 'The Scarlet Witch rewrites the entire Marvel Universe in a blinding flash of white light. Mutants rule the Earth under the House of Magnus while every hero lives their greatest dream—except Wolverine, who remembers the truth and leads a rebellion toward the shattering words: "No More Mutants."',
+                ru: 'Алая Ведьма переписывает всю Вселенную Marvel одной вспышкой белого света. Мутанты правят Землёй во главе с Домом Магнуса, а герои живут в мире своих грёз — и лишь Росомаха помнит правду, ведя восстание к роковым словам «Больше никаких мутантов».'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #1: A World Reborn', en: 'Issue #1: A World Reborn', ru: 'Выпуск #1: Перерождённый мир' }, date: { ua: 'Червень 2005', en: 'June 2005', ru: 'Июнь 2005' } },
+                { num: 2, title: { ua: 'Випуск #2: The Awakening', en: 'Issue #2: The Awakening', ru: 'Выпуск #2: Пробуждение' }, date: { ua: 'Червень 2005', en: 'June 2005', ru: 'Июнь 2005' } },
+                { num: 3, title: { ua: 'Випуск #3: Memories of Blood', en: 'Issue #3: Memories of Blood', ru: 'Выпуск #3: Память крови' }, date: { ua: 'Липень 2005', en: 'July 2005', ru: 'Июль 2005' } },
+                { num: 4, title: { ua: 'Випуск #4: Layla Miller', en: 'Issue #4: Layla Miller', ru: 'Выпуск #4: Лейла Миллер' }, date: { ua: 'Липень 2005', en: 'July 2005', ru: 'Июль 2005' } },
+                { num: 5, title: { ua: 'Випуск #5: Resistance Rises', en: 'Issue #5: Resistance Rises', ru: 'Выпуск #5: Восстание' }, date: { ua: 'Серпень 2005', en: 'August 2005', ru: 'Август 2005' } },
+                { num: 6, title: { ua: 'Випуск #6: Siege of Genosha', en: 'Issue #6: Siege of Genosha', ru: 'Выпуск #6: Осада Геноши' }, date: { ua: 'Вересень 2005', en: 'September 2005', ru: 'Сентябрь 2005' } },
+                { num: 7, title: { ua: 'Випуск #7: The House Falls', en: 'Issue #7: The House Falls', ru: 'Выпуск #7: Падение Дома' }, date: { ua: 'Жовтень 2005', en: 'October 2005', ru: 'Октябрь 2005' } },
+                { num: 8, title: { ua: 'Випуск #8: No More Mutants', en: 'Issue #8: No More Mutants', ru: 'Выпуск #8: Больше никаких мутантов' }, date: { ua: 'Листопад 2005', en: 'November 2005', ru: 'Ноябрь 2005' } }
+            ]
+        },
+        'civil-war': {
+            title: { ua: 'Громадянська Війна', en: 'Civil War', ru: 'Гражданская Война' },
+            fullTitle: { ua: 'Громадянська Війна (2006)', en: 'Civil War (2006)', ru: 'Гражданская Война (2006)' },
+            author: { ua: 'Марк Міллар', en: 'Mark Millar', ru: 'Марк Миллар' },
+            artist: { ua: 'Стів МакНівен', en: 'Steve McNiven', ru: 'Стив МакНивен' },
+            origTitle: { ua: 'Marvel Comics • Civil War #1-7', en: 'Marvel Comics • Civil War #1-7', ru: 'Marvel Comics • Civil War #1-7' },
+            genres: {
+                ua: ['Глобальна подія', 'Месники', 'Протистояння', 'Драма'],
+                en: ['Global Event', 'Avengers', 'Conflict', 'Drama'],
+                ru: ['Глобальное событие', 'Мстители', 'Противостояние', 'Драма']
+            },
+            synopsis: {
+                ua: 'Чий бік обереш ти? Після трагедії у Стемфорді уряд США ухвалює Акт про реєстрацію супергероїв. Тоні Старк очолює прихильників закону, а Капітан Америка стає на чолі підпільного опору. Друзі стають ворогами у найбільшому розколі в історії Marvel.',
+                en: 'Whose side are you on? After the Stamford tragedy, the Superhuman Registration Act tears the Marvel Universe in two. Iron Man leads the pro-registration force while Captain America commands the underground rebellion in the defining superhero clash of the 21st century.',
+                ru: 'На чьей ты стороне? После трагедии в Стэмфорде Акт о регистрации супергероев раскалывает вселенную Marvel надвое. Железный Человек возглавляет сторонников закона, а Капитан Америка уходит в подполье.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #1: Stamford', en: 'Issue #1: Stamford', ru: 'Выпуск #1: Стэмфорд' }, date: { ua: 'Травень 2006', en: 'May 2006', ru: 'Май 2006' } },
+                { num: 2, title: { ua: 'Випуск #2: Unmasked', en: 'Issue #2: Unmasked', ru: 'Выпуск #2: Без маски' }, date: { ua: 'Червень 2006', en: 'June 2006', ru: 'Июнь 2006' } },
+                { num: 3, title: { ua: 'Випуск #3: Ambush', en: 'Issue #3: Ambush', ru: 'Выпуск #3: Засада' }, date: { ua: 'Липень 2006', en: 'July 2006', ru: 'Июль 2006' } },
+                { num: 4, title: { ua: 'Випуск #4: Casualties of War', en: 'Issue #4: Casualties of War', ru: 'Выпуск #4: Жертвы войны' }, date: { ua: 'Вересень 2006', en: 'September 2006', ru: 'Сентябрь 2006' } },
+                { num: 5, title: { ua: 'Випуск #5: Negative Zone', en: 'Issue #5: Negative Zone', ru: 'Выпуск #5: Негативная Зона' }, date: { ua: 'Листопад 2006', en: 'November 2006', ru: 'Ноябрь 2006' } },
+                { num: 6, title: { ua: 'Випуск #6: Prison Break', en: 'Issue #6: Prison Break', ru: 'Выпуск #6: Побег из 42' }, date: { ua: 'Грудень 2006', en: 'December 2006', ru: 'Декабрь 2006' } },
+                { num: 7, title: { ua: 'Випуск #7: The Final Battle', en: 'Issue #7: The Final Battle', ru: 'Выпуск #7: Финальная битва' }, date: { ua: 'Січень 2007', en: 'January 2007', ru: 'Январь 2007' } }
+            ]
+        },
+        'infinity-gauntlet': {
+            title: { ua: 'Рукавичка Нескінченності', en: 'Infinity Gauntlet', ru: 'Перчатка Бесконечности' },
+            fullTitle: { ua: 'Рукавичка Нескінченності (1991)', en: 'The Infinity Gauntlet (1991)', ru: 'Перчатка Бесконечности (1991)' },
+            author: { ua: 'Джим Старлін', en: 'Jim Starlin', ru: 'Джим Старлин' },
+            artist: { ua: 'Джордж Перес та Рон Лім', en: 'George Perez & Ron Lim', ru: 'Джордж Перес и Рон Лим' },
+            origTitle: { ua: 'Marvel Comics • Infinity Gauntlet #1-6', en: 'Marvel Comics • Infinity Gauntlet #1-6', ru: 'Marvel Comics • Infinity Gauntlet #1-6' },
+            genres: {
+                ua: ['Глобальна подія', 'Космос', 'Танос', 'Класика'],
+                en: ['Global Event', 'Cosmic', 'Thanos', 'Classic'],
+                ru: ['Глобальное событие', 'Космос', 'Танос', 'Классика']
+            },
+            synopsis: {
+                ua: 'Божевільний Титан Танос здобув абсолютну владу над часом, простором, душею, реальністю, розумом і силою. Одним клацанням пальців він знищує половину Всесвіту. Вцілілі герої Землі та космічні сутності на чолі з Адамом Ворлоком кидають виклик всемогутньому богу.',
+                en: 'The Mad Titan Thanos commands absolute omnipotence over Space, Time, Power, Soul, Mind, and Reality. With one snap of his fingers, half the universe vanishes. Earth\'s surviving heroes and the cosmic pantheon unite under Adam Warlock for a desperate final stand.',
+                ru: 'Безумный Титан Танос обрёл абсолютное всемогущество над всеми шестью Камнями Бесконечности. Одним щелчком он стирает половину Вселенной, и уцелевшие герои вместе с космическими сущностями бросают ему последний вызов.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #1: God', en: 'Issue #1: God', ru: 'Выпуск #1: Бог' }, date: { ua: 'Липень 1991', en: 'July 1991', ru: 'Июль 1991' } },
+                { num: 2, title: { ua: 'Випуск #2: From Bad to Worse', en: 'Issue #2: From Bad to Worse', ru: 'Выпуск #2: От плохого к худшему' }, date: { ua: 'Серпень 1991', en: 'August 1991', ru: 'Август 1991' } },
+                { num: 3, title: { ua: 'Випуск #3: Preparations for War', en: 'Issue #3: Preparations for War', ru: 'Выпуск #3: Подготовка к войне' }, date: { ua: 'Вересень 1991', en: 'September 1991', ru: 'Сентябрь 1991' } },
+                { num: 4, title: { ua: 'Випуск #4: Cosmic Battle on the Edge of Time', en: 'Issue #4: Cosmic Battle on the Edge of Time', ru: 'Выпуск #4: Космическая битва' }, date: { ua: 'Жовтень 1991', en: 'October 1991', ru: 'Октябрь 1991' } },
+                { num: 5, title: { ua: 'Випуск #5: Astral Conflagration', en: 'Issue #5: Astral Conflagration', ru: 'Выпуск #5: Астральный пожар' }, date: { ua: 'Листопад 1991', en: 'November 1991', ru: 'Ноябрь 1991' } },
+                { num: 6, title: { ua: 'Випуск #6: The Final Confrontation', en: 'Issue #6: The Final Confrontation', ru: 'Выпуск #6: Финальное противостояние' }, date: { ua: 'Грудень 1991', en: 'December 1991', ru: 'Декабрь 1991' } }
+            ]
+        },
+        'secret-invasion': {
+            title: { ua: 'Таємне Вторгнення', en: 'Secret Invasion', ru: 'Секретное Вторжение' },
+            fullTitle: { ua: 'Таємне Вторгнення (2008)', en: 'Secret Invasion (2008)', ru: 'Секретное Вторжение (2008)' },
+            author: { ua: 'Браян Майкл Бендіс', en: 'Brian Michael Bendis', ru: 'Брайан Майкл Бендис' },
+            artist: { ua: 'Лейніл Френсіс Ю', en: 'Leinil Francis Yu', ru: 'Лейнил Фрэнсис Ю' },
+            origTitle: { ua: 'Marvel Comics • Secret Invasion #1-8', en: 'Marvel Comics • Secret Invasion #1-8', ru: 'Marvel Comics • Secret Invasion #1-8' },
+            genres: {
+                ua: ['Глобальна подія', 'Месники', 'Скрулли', 'Параноя'],
+                en: ['Global Event', 'Avengers', 'Skrulls', 'Espionage'],
+                ru: ['Глобальное событие', 'Мстители', 'Скруллы', 'Шпионаж']
+            },
+            synopsis: {
+                ua: 'Кому ти довіряєш? Імперія перевертнів-Скруллів роками таємно підміняла наймогутніших героїв Землі, готуючи вирішальний удар. Коли армада прибульців з\'являється в небі над Нью-Йорком, жоден із Месників не знає, чи стоїть поруч із ним справжній друг.',
+                en: 'Who do you trust? For years, the shapeshifting Skrull Empire has secretly replaced Earth\'s mightiest heroes. When the invasion fleet finally strikes New York, paranoia shatters the Avengers from within.',
+                ru: 'Кому ты доверяешь? Империя оборотней-Скруллов годами тайно подменяла величайших героев Земли. Когда флот вторжения наносит удар по Нью-Йорку, никто не знает, кто из союзников настоящий.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #1: Who Do You Trust?', en: 'Issue #1: Who Do You Trust?', ru: 'Выпуск #1: Кому ты доверяешь?' }, date: { ua: 'Квітень 2008', en: 'April 2008', ru: 'Апрель 2008' } },
+                { num: 2, title: { ua: 'Випуск #2: Savage Land', en: 'Issue #2: Savage Land', ru: 'Выпуск #2: Дикая Земля' }, date: { ua: 'Травень 2008', en: 'May 2008', ru: 'Май 2008' } },
+                { num: 3, title: { ua: 'Випуск #3: He Loves You', en: 'Issue #3: He Loves You', ru: 'Выпуск #3: Он любит тебя' }, date: { ua: 'Червень 2008', en: 'June 2008', ru: 'Июнь 2008' } },
+                { num: 4, title: { ua: 'Випуск #4: The Secret Warriors', en: 'Issue #4: The Secret Warriors', ru: 'Выпуск #4: Секретные Воины' }, date: { ua: 'Липень 2008', en: 'July 2008', ru: 'Июль 2008' } },
+                { num: 5, title: { ua: 'Випуск #5: Manhattan Under Siege', en: 'Issue #5: Manhattan Under Siege', ru: 'Выпуск #5: Осада Манхэттена' }, date: { ua: 'Серпень 2008', en: 'August 2008', ru: 'Август 2008' } },
+                { num: 6, title: { ua: 'Випуск #6: Queen Veranke', en: 'Issue #6: Queen Veranke', ru: 'Выпуск #6: Королева Веранке' }, date: { ua: 'Вересень 2008', en: 'September 2008', ru: 'Сентябрь 2008' } },
+                { num: 7, title: { ua: 'Випуск #7: Battle of Central Park', en: 'Issue #7: Battle of Central Park', ru: 'Выпуск #7: Битва в Центральном парке' }, date: { ua: 'Жовтень 2008', en: 'October 2008', ru: 'Октябрь 2008' } },
+                { num: 8, title: { ua: 'Випуск #8: Dark Reign', en: 'Issue #8: Dark Reign', ru: 'Выпуск #8: Тёмное Правление' }, date: { ua: 'Грудень 2008', en: 'December 2008', ru: 'Декабрь 2008' } }
+            ]
         }
     };
 
     const COMICS_DATA = {
+        'house-of-m': {
+            id: 'house-of-m',
+            title: 'House of M',
+            fullTitle: 'Дім М (2005)',
+            origTitle: 'Marvel Comics • House of M #1-8',
+            scanLangs: ['ua', 'ru', 'en'],
+            issue: '#1–8',
+            year: '2005',
+            tags: '616 events x-men avengers house of m scarlet witch magneto bendis день м дім м',
+            rating: '9.4',
+            publisher: 'Marvel Comics',
+            author: 'Браян Майкл Бендіс',
+            artist: 'Олів\'є Куапель',
+            status: 'Завершено',
+            genres: ['Глобальна подія', 'Люди Ікс', 'Месники', 'Зміна реальності'],
+            cover: {
+                bg: 'radial-gradient(circle at 50% 35%, #8f1136 0%, #2a0a18 55%, #0d0c12 100%)',
+                publisher: 'MARVEL',
+                code: 'NO MORE MUTANTS',
+                logo: 'HOUSE OF M',
+                sub: 'REALITY REWRITTEN',
+                author: 'BENDIS',
+                artist: 'COIPEL'
+            },
+            synopsis: 'Багряна Відьма переписує весь Всесвіт Marvel одним спалахом білого світла. У новому світі мутанти правлять Землею на чолі з Домом Магнуса, і лише Росомаха пам\'ятає правду.',
+            chapters: [
+                {
+                    num: 1,
+                    comingSoon: true,
+                    title: 'Випуск #1: A World Reborn',
+                    date: 'Червень 2005',
+                    pages: []
+                },
+                {
+                    num: 2,
+                    comingSoon: true,
+                    title: 'Випуск #2: The Awakening',
+                    date: 'Червень 2005',
+                    pages: []
+                },
+                {
+                    num: 3,
+                    comingSoon: true,
+                    title: 'Випуск #3: Memories of Blood',
+                    date: 'Липень 2005',
+                    pages: []
+                },
+                {
+                    num: 4,
+                    comingSoon: true,
+                    title: 'Випуск #4: Layla Miller',
+                    date: 'Липень 2005',
+                    pages: []
+                },
+                {
+                    num: 5,
+                    comingSoon: true,
+                    title: 'Випуск #5: Resistance Rises',
+                    date: 'Серпень 2005',
+                    pages: []
+                },
+                {
+                    num: 6,
+                    comingSoon: true,
+                    title: 'Випуск #6: Siege of Genosha',
+                    date: 'Вересень 2005',
+                    pages: []
+                },
+                {
+                    num: 7,
+                    comingSoon: true,
+                    title: 'Випуск #7: The House Falls',
+                    date: 'Жовтень 2005',
+                    pages: []
+                },
+                {
+                    num: 8,
+                    comingSoon: true,
+                    title: 'Випуск #8: No More Mutants',
+                    date: 'Листопад 2005',
+                    pages: []
+                }
+            ]
+        },
+        'civil-war': {
+            id: 'civil-war',
+            title: 'Civil War',
+            fullTitle: 'Громадянська Війна (2006)',
+            origTitle: 'Marvel Comics • Civil War #1-7',
+            scanLangs: ['ua', 'ru', 'en'],
+            issue: '#1–7',
+            year: '2006',
+            tags: '616 events avengers iron man captain america spider-man civil war millar гражданская громадянська',
+            rating: '9.5',
+            publisher: 'Marvel Comics',
+            author: 'Марк Міллар',
+            artist: 'Стів МакНівен',
+            status: 'Завершено',
+            genres: ['Глобальна подія', 'Месники', 'Протистояння', 'Драма'],
+            cover: {
+                bg: 'linear-gradient(135deg, #8b141c 0%, #141928 50%, #103263 100%)',
+                publisher: 'MARVEL',
+                code: 'WHOSE SIDE?',
+                logo: 'CIVIL WAR',
+                sub: 'HERO VS HERO',
+                author: 'MILLAR',
+                artist: 'MCNIVEN'
+            },
+            synopsis: 'Після трагедії у Стемфорді Акт про реєстрацію супергероїв розколює спільноту Месників: Залізна Людина проти Капітана Америки у найбільшому протистоянні Marvel.',
+            chapters: [
+                {
+                    num: 1,
+                    comingSoon: true,
+                    title: 'Випуск #1: Stamford',
+                    date: 'Травень 2006',
+                    pages: []
+                },
+                {
+                    num: 2,
+                    comingSoon: true,
+                    title: 'Випуск #2: Unmasked',
+                    date: 'Червень 2006',
+                    pages: []
+                },
+                {
+                    num: 3,
+                    comingSoon: true,
+                    title: 'Випуск #3: Ambush',
+                    date: 'Липень 2006',
+                    pages: []
+                },
+                {
+                    num: 4,
+                    comingSoon: true,
+                    title: 'Випуск #4: Casualties of War',
+                    date: 'Вересень 2006',
+                    pages: []
+                },
+                {
+                    num: 5,
+                    comingSoon: true,
+                    title: 'Випуск #5: Negative Zone',
+                    date: 'Листопад 2006',
+                    pages: []
+                },
+                {
+                    num: 6,
+                    comingSoon: true,
+                    title: 'Випуск #6: Prison Break',
+                    date: 'Грудень 2006',
+                    pages: []
+                },
+                {
+                    num: 7,
+                    comingSoon: true,
+                    title: 'Випуск #7: The Final Battle',
+                    date: 'Січень 2007',
+                    pages: []
+                }
+            ]
+        },
+        'infinity-gauntlet': {
+            id: 'infinity-gauntlet',
+            title: 'Infinity Gauntlet',
+            fullTitle: 'Рукавичка Нескінченності (1991)',
+            origTitle: 'Marvel Comics • Infinity Gauntlet #1-6',
+            scanLangs: ['ua', 'ru', 'en'],
+            issue: '#1–6',
+            year: '1991',
+            tags: '616 events cosmic thanos infinity gauntlet starlin перчатка рукавичка танос',
+            rating: '9.6',
+            publisher: 'Marvel Comics',
+            author: 'Джим Старлін',
+            artist: 'Джордж Перес та Рон Лім',
+            status: 'Завершено',
+            genres: ['Глобальна подія', 'Космос', 'Танос', 'Класика'],
+            cover: {
+                bg: 'radial-gradient(circle at 50% 30%, #7d5310 0%, #3a145c 52%, #0c0b16 100%)',
+                publisher: 'MARVEL',
+                code: 'COSMIC SAGA',
+                logo: 'INFINITY GAUNTLET',
+                sub: 'THE MAD TITAN REIGNS',
+                author: 'STARLIN',
+                artist: 'PEREZ'
+            },
+            synopsis: 'Божевільний Титан Танос здобуває всі шість Каменів Нескінченності й одним клацанням стирає половину Всесвіту. Вцілілі герої та космічні сутності кидають йому останній виклик.',
+            chapters: [
+                {
+                    num: 1,
+                    comingSoon: true,
+                    title: 'Випуск #1: God',
+                    date: 'Липень 1991',
+                    pages: []
+                },
+                {
+                    num: 2,
+                    comingSoon: true,
+                    title: 'Випуск #2: From Bad to Worse',
+                    date: 'Серпень 1991',
+                    pages: []
+                },
+                {
+                    num: 3,
+                    comingSoon: true,
+                    title: 'Випуск #3: Preparations for War',
+                    date: 'Вересень 1991',
+                    pages: []
+                },
+                {
+                    num: 4,
+                    comingSoon: true,
+                    title: 'Випуск #4: Cosmic Battle on the Edge of Time',
+                    date: 'Жовтень 1991',
+                    pages: []
+                },
+                {
+                    num: 5,
+                    comingSoon: true,
+                    title: 'Випуск #5: Astral Conflagration',
+                    date: 'Листопад 1991',
+                    pages: []
+                },
+                {
+                    num: 6,
+                    comingSoon: true,
+                    title: 'Випуск #6: The Final Confrontation',
+                    date: 'Грудень 1991',
+                    pages: []
+                }
+            ]
+        },
+        'secret-invasion': {
+            id: 'secret-invasion',
+            title: 'Secret Invasion',
+            fullTitle: 'Таємне Вторгнення (2008)',
+            origTitle: 'Marvel Comics • Secret Invasion #1-8',
+            scanLangs: ['ua', 'ru', 'en'],
+            issue: '#1–8',
+            year: '2008',
+            tags: '616 events avengers skrulls secret invasion bendis секретное таємне вторгнення',
+            rating: '9.1',
+            publisher: 'Marvel Comics',
+            author: 'Браян Майкл Бендіс',
+            artist: 'Лейніл Френсіс Ю',
+            status: 'Завершено',
+            genres: ['Глобальна подія', 'Месники', 'Скрулли', 'Параноя'],
+            cover: {
+                bg: 'radial-gradient(circle at 50% 35%, #166534 0%, #0d2b1d 55%, #0a0c10 100%)',
+                publisher: 'MARVEL',
+                code: 'WHO DO YOU TRUST?',
+                logo: 'SECRET INVASION',
+                sub: 'EMBRACE CHANGE',
+                author: 'BENDIS',
+                artist: 'YU'
+            },
+            synopsis: 'Імперія перевертнів-Скруллів роками таємно підміняла наймогутніших героїв Землі. Коли флот прибульців атакує Нью-Йорк, параноя розриває Месників зсередини.',
+            chapters: [
+                {
+                    num: 1,
+                    comingSoon: true,
+                    title: 'Випуск #1: Who Do You Trust?',
+                    date: 'Квітень 2008',
+                    pages: []
+                },
+                {
+                    num: 2,
+                    comingSoon: true,
+                    title: 'Випуск #2: Savage Land',
+                    date: 'Травень 2008',
+                    pages: []
+                },
+                {
+                    num: 3,
+                    comingSoon: true,
+                    title: 'Випуск #3: He Loves You',
+                    date: 'Червень 2008',
+                    pages: []
+                },
+                {
+                    num: 4,
+                    comingSoon: true,
+                    title: 'Випуск #4: The Secret Warriors',
+                    date: 'Липень 2008',
+                    pages: []
+                },
+                {
+                    num: 5,
+                    comingSoon: true,
+                    title: 'Випуск #5: Manhattan Under Siege',
+                    date: 'Серпень 2008',
+                    pages: []
+                },
+                {
+                    num: 6,
+                    comingSoon: true,
+                    title: 'Випуск #6: Queen Veranke',
+                    date: 'Вересень 2008',
+                    pages: []
+                },
+                {
+                    num: 7,
+                    comingSoon: true,
+                    title: 'Випуск #7: Battle of Central Park',
+                    date: 'Жовтень 2008',
+                    pages: []
+                },
+                {
+                    num: 8,
+                    comingSoon: true,
+                    title: 'Випуск #8: Dark Reign',
+                    date: 'Грудень 2008',
+                    pages: []
+                }
+            ]
+        },
         'secret-wars': {
             id: 'secret-wars',
             title: 'Secret Wars',
