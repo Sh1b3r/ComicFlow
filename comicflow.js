@@ -1809,6 +1809,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             document.body.classList.remove('reader-active');
             if (typeof exitReaderLandscape === 'function') exitReaderLandscape();
+            if (typeof hideQuickHud === 'function') hideQuickHud();
         }
 
         if (viewName === 'search') {
@@ -4173,6 +4174,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 : (active ? 'Вийти з альбомного режиму' : 'Альбомний режим'));
         readerLandscapeBtn.title = label;
         readerLandscapeBtn.setAttribute('aria-label', label);
+        const hudLandEl = document.getElementById('hud-landscape-btn');
+        if (hudLandEl) hudLandEl.classList.toggle('active', active);
     }
 
     function exitReaderLandscape() {
@@ -4293,6 +4296,11 @@ document.addEventListener('DOMContentLoaded', () => {
             readerComfortBtn.title = lbl;
             readerComfortBtn.setAttribute('aria-label', lbl);
         }
+        const hudComfortEl = document.getElementById('hud-comfort-btn');
+        if (hudComfortEl) {
+            hudComfortEl.classList.toggle('active', currentEyeComfort === 'crisp');
+            hudComfortEl.classList.toggle('mode-night', currentEyeComfort === 'night');
+        }
         if (showNotice) showRotateToast(getEyeComfortLabel(currentEyeComfort));
     }
 
@@ -4308,8 +4316,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== HOLD-TO-MAGNIFY OPTICAL LOUPE (Умная лупа по удержанию пальца) =====
     const readerLoupe = document.getElementById('reader-loupe');
     if (readerStrip && readerLoupe) {
-        const LOUPE_SIZE = 184;
-        const LOUPE_ZOOM = 2.35;
+        const getLoupeSize = () => document.body.classList.contains('reader-scale-large') ? 212 : 184;
+        const getLoupeZoom = () => document.body.classList.contains('reader-scale-large') ? 3.15 : 2.35;
         let loupeTimer = null;
         let loupeActive = false;
         let loupeImg = null;
@@ -4324,16 +4332,18 @@ document.addEventListener('DOMContentLoaded', () => {
             const relX = Math.max(0, Math.min(rect.width, clientX - rect.left));
             const relY = Math.max(0, Math.min(rect.height, clientY - rect.top));
 
-            const bgW = rect.width * LOUPE_ZOOM;
-            const bgH = rect.height * LOUPE_ZOOM;
-            const bgPosX = -(relX * LOUPE_ZOOM - LOUPE_SIZE / 2);
-            const bgPosY = -(relY * LOUPE_ZOOM - LOUPE_SIZE / 2);
+            const loupeSize = getLoupeSize();
+            const loupeZoom = getLoupeZoom();
+            const bgW = rect.width * loupeZoom;
+            const bgH = rect.height * loupeZoom;
+            const bgPosX = -(relX * loupeZoom - loupeSize / 2);
+            const bgPosY = -(relY * loupeZoom - loupeSize / 2);
 
             // Place loupe above the finger so thumb never obscures speech bubbles
-            const half = LOUPE_SIZE / 2;
-            let lx = Math.max(8, Math.min(window.innerWidth - LOUPE_SIZE - 8, clientX - half));
-            let ly = clientY - LOUPE_SIZE - 26;
-            if (ly < 10) ly = Math.min(window.innerHeight - LOUPE_SIZE - 10, clientY + 36);
+            const half = loupeSize / 2;
+            let lx = Math.max(8, Math.min(window.innerWidth - loupeSize - 8, clientX - half));
+            let ly = clientY - loupeSize - 26;
+            if (ly < 10) ly = Math.min(window.innerHeight - loupeSize - 10, clientY + 36);
 
             readerLoupe.style.backgroundImage = `url("${loupeImg.currentSrc || loupeImg.src}")`;
             readerLoupe.style.backgroundSize = `${bgW}px ${bgH}px`;
@@ -4390,6 +4400,205 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ===== QUICK READER HUD, SCRUBBER, SMART STEP-SCROLL & SCALE PRESET =====
+    const readerQuickHud = document.getElementById('reader-quick-hud');
+    const hudScrubber = document.getElementById('hud-scrubber');
+    const hudPageCounter = document.getElementById('hud-page-counter');
+    const hudPrevPanelBtn = document.getElementById('hud-prev-panel-btn');
+    const hudNextPanelBtn = document.getElementById('hud-next-panel-btn');
+    const hudScaleBtn = document.getElementById('hud-scale-btn');
+    const hudComfortBtn = document.getElementById('hud-comfort-btn');
+    const hudLandscapeBtn = document.getElementById('hud-landscape-btn');
+    let isHudScrubbing = false;
+
+    function isUsingContainerScroll() {
+        if (!viewReaderEl) return false;
+        return document.body.classList.contains('reader-landscape-active') ||
+            Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function getReaderPagesList() {
+        if (!readerStrip) return [];
+        return Array.from(readerStrip.querySelectorAll('.comic-strip-page'));
+    }
+
+    function syncQuickHudProgress(pageNum, totalPages) {
+        const total = Math.max(1, totalPages || getReaderPagesList().length || 1);
+        const cur = Math.min(total, Math.max(1, pageNum || 1));
+        if (hudPageCounter) hudPageCounter.textContent = `${cur} / ${total}`;
+        if (hudScrubber && !isHudScrubbing) {
+            hudScrubber.max = String(total);
+            hudScrubber.value = String(cur);
+        }
+    }
+
+    function hideQuickHud() {
+        if (readerQuickHud) readerQuickHud.classList.remove('hud-visible');
+    }
+
+    function toggleQuickHud() {
+        if (!readerQuickHud) return;
+        const willShow = !readerQuickHud.classList.contains('hud-visible');
+        const pages = getReaderPagesList();
+        if (willShow && pages.length > 0) {
+            syncQuickHudProgress(Math.max(1, (lastReportedPageIndex >= 0 ? lastReportedPageIndex + 1 : 1)), pages.length);
+        }
+        readerQuickHud.classList.toggle('hud-visible', willShow);
+        if (readerNavbar) {
+            readerNavbar.classList.toggle('nav-hidden', !willShow);
+        }
+    }
+
+    function scrollToPanelIndex(targetIdx, behavior = 'smooth') {
+        const pages = getReaderPagesList();
+        if (pages.length === 0) return;
+        const clamped = Math.max(0, Math.min(pages.length - 1, targetIdx));
+        if (currentReaderMode === 'page') {
+            const delta = clamped - (currentPageIndex || 0);
+            if (delta !== 0 && typeof flipReaderPage === 'function') flipReaderPage(delta);
+            syncQuickHudProgress(clamped + 1, pages.length);
+            return;
+        }
+        const targetEl = pages[clamped];
+        if (!targetEl) return;
+        const useContainer = isUsingContainerScroll();
+        const viewportH = useContainer ? viewReaderEl.clientHeight : window.innerHeight;
+        const rect = targetEl.getBoundingClientRect();
+        const curScroll = useContainer ? viewReaderEl.scrollTop : window.scrollY;
+        // Center panel vertically in viewport (or align top if panel is taller than viewport)
+        const offsetInViewport = rect.height < viewportH * 0.92 ? (viewportH - rect.height) / 2 : 12;
+        const destY = Math.max(0, curScroll + rect.top - offsetInViewport);
+        if (useContainer) {
+            viewReaderEl.scrollTo({ top: destY, behavior });
+        } else {
+            window.scrollTo({ top: destY, behavior });
+        }
+        lastReportedPageIndex = clamped;
+        syncQuickHudProgress(clamped + 1, pages.length);
+    }
+
+    function getCurrentCenteredPanelIndex() {
+        const pages = getReaderPagesList();
+        if (pages.length === 0) return 0;
+        const midY = (isUsingContainerScroll() && viewReaderEl ? viewReaderEl.clientHeight : window.innerHeight) * 0.45;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < pages.length; i++) {
+            const r = pages[i].getBoundingClientRect();
+            const center = (r.top + r.bottom) / 2;
+            const d = Math.abs(center - midY);
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        return bestIdx;
+    }
+
+    function stepToPanel(delta) {
+        const pages = getReaderPagesList();
+        if (pages.length === 0) return;
+        const cur = getCurrentCenteredPanelIndex();
+        scrollToPanelIndex(cur + delta, 'smooth');
+    }
+
+    // Scale Preset (Normal / Large: bigger panoramas, wider desktop strip, 3.15x 212px loupe)
+    let isLargeReaderScale = false;
+    try {
+        isLargeReaderScale = localStorage.getItem('comicflow_reader_scale') === 'large';
+    } catch (_) { }
+
+    function applyReaderScale(large, showNotice = false) {
+        isLargeReaderScale = Boolean(large);
+        document.body.classList.toggle('reader-scale-large', isLargeReaderScale);
+        try { localStorage.setItem('comicflow_reader_scale', isLargeReaderScale ? 'large' : 'normal'); } catch (_) { }
+        if (hudScaleBtn) {
+            hudScaleBtn.classList.toggle('active', isLargeReaderScale);
+            hudScaleBtn.textContent = isLargeReaderScale ? 'A++' : 'A+';
+        }
+        if (showNotice) {
+            const msg = currentAppLanguage === 'en'
+                ? (isLargeReaderScale ? 'Large Scale + 3.1× Loupe' : 'Standard Scale')
+                : (currentAppLanguage === 'ru'
+                    ? (isLargeReaderScale ? 'Крупный масштаб + лупа 3.1×' : 'Стандартный масштаб')
+                    : (isLargeReaderScale ? 'Крупний масштаб + лупа 3.1×' : 'Стандартний масштаб'));
+            showRotateToast(msg);
+        }
+    }
+    applyReaderScale(isLargeReaderScale, false);
+
+    if (hudScaleBtn) hudScaleBtn.addEventListener('click', (e) => { e.stopPropagation(); applyReaderScale(!isLargeReaderScale, true); });
+    if (hudPrevPanelBtn) hudPrevPanelBtn.addEventListener('click', (e) => { e.stopPropagation(); stepToPanel(-1); });
+    if (hudNextPanelBtn) hudNextPanelBtn.addEventListener('click', (e) => { e.stopPropagation(); stepToPanel(1); });
+    if (hudComfortBtn && readerComfortBtn) hudComfortBtn.addEventListener('click', (e) => { e.stopPropagation(); readerComfortBtn.click(); });
+    if (hudLandscapeBtn && readerLandscapeBtn) hudLandscapeBtn.addEventListener('click', (e) => { e.stopPropagation(); readerLandscapeBtn.click(); });
+
+    if (hudScrubber) {
+        hudScrubber.addEventListener('input', () => {
+            isHudScrubbing = true;
+            const val = parseInt(hudScrubber.value, 10) || 1;
+            const total = parseInt(hudScrubber.max, 10) || getReaderPagesList().length || 1;
+            if (hudPageCounter) hudPageCounter.textContent = `${val} / ${total}`;
+            scrollToPanelIndex(val - 1, 'auto');
+        });
+        hudScrubber.addEventListener('change', () => { isHudScrubbing = false; });
+    }
+
+    // Single-tap zones on reader strip (debounced so double-tap lightbox & long-press loupe never conflict)
+    let singleTapTimer = null;
+    if (readerStrip) {
+        let tapDownX = 0, tapDownY = 0, tapDownTime = 0;
+        readerStrip.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            tapDownX = e.clientX;
+            tapDownY = e.clientY;
+            tapDownTime = Date.now();
+        }, { passive: true });
+
+        readerStrip.addEventListener('pointerup', (e) => {
+            if (currentActiveView !== 'reader' || currentReaderMode === 'page') return;
+            if (e.target.closest('button, select, input, .reader-quick-hud')) return;
+            if (!e.target.closest('.reader-strip-image')) return;
+            const dist = Math.hypot(e.clientX - tapDownX, e.clientY - tapDownY);
+            const dt = Date.now() - tapDownTime;
+            // Ignore drags, scrolls, and long-press loupe holds (>= 240ms)
+            if (dist > 10 || dt >= 240) return;
+
+            if (singleTapTimer) {
+                // Second tap of a double-tap -> cancel single-tap action, let lightbox open
+                clearTimeout(singleTapTimer);
+                singleTapTimer = null;
+                return;
+            }
+            const clickY = e.clientY;
+            const winH = window.innerHeight;
+            singleTapTimer = setTimeout(() => {
+                singleTapTimer = null;
+                if (readerLightbox && !readerLightbox.classList.contains('hidden-overlay')) return;
+                if (clickY >= winH * 0.72) {
+                    stepToPanel(1);
+                } else if (clickY <= winH * 0.24 && clickY > 52) {
+                    stepToPanel(-1);
+                } else {
+                    toggleQuickHud();
+                }
+            }, 250);
+        }, { passive: true });
+    }
+
+    // Keyboard Smart Step-Scroll (Space / Arrows / PageUp / PageDown)
+    document.addEventListener('keydown', (e) => {
+        if (currentActiveView !== 'reader') return;
+        if (readerLightbox && !readerLightbox.classList.contains('hidden-overlay')) return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (currentReaderMode === 'page') return;
+
+        if (e.code === 'Space' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+            e.preventDefault();
+            stepToPanel(e.shiftKey ? -1 : 1);
+        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            e.preventDefault();
+            stepToPanel(-1);
+        }
+    });
+
     let isScrollTicking = false;
     let lastReportedPageIndex = -1;
     let saveProgressTimeout = null;
@@ -4442,6 +4651,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (currentPageIndex !== lastReportedPageIndex) {
                         lastReportedPageIndex = currentPageIndex;
+                        if (typeof syncQuickHudProgress === 'function') syncQuickHudProgress(currentPageIndex + 1, pageCount);
                         if (readerProgressIndicator) {
                             readerProgressIndicator.textContent = `${I18N[currentAppLanguage].page} ${currentPageIndex + 1} ${I18N[currentAppLanguage].pageOf} ${pageCount}`;
                         }

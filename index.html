@@ -539,6 +539,33 @@
                         </nav>
                         <div class="reader-rotate-toast" id="reader-rotate-toast" role="status" aria-live="polite"></div>
                         <div class="reader-loupe" id="reader-loupe" aria-hidden="true"></div>
+                        <div class="reader-quick-hud" id="reader-quick-hud" role="region" aria-label="Панель швидкого керування">
+                            <div class="hud-top-row">
+                                <div class="hud-step-group">
+                                    <button type="button" class="hud-icon-btn" id="hud-prev-panel-btn" title="Попередній кадр" aria-label="Попередній кадр">↑</button>
+                                    <span class="hud-page-counter" id="hud-page-counter">1 / 112</span>
+                                    <button type="button" class="hud-icon-btn" id="hud-next-panel-btn" title="Наступний кадр" aria-label="Наступний кадр">↓</button>
+                                </div>
+                                <div class="hud-actions-group">
+                                    <button type="button" class="hud-pill-btn" id="hud-scale-btn" title="Розмір кадрів і лупи" aria-label="Розмір кадрів і лупи">A+</button>
+                                    <button type="button" class="hud-icon-btn" id="hud-comfort-btn" title="Режим комфорту для очей" aria-label="Режим комфорту для очей">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="hud-icon-btn" id="hud-landscape-btn" title="Альбомний режим" aria-label="Альбомний режим">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="2" y="6" width="20" height="12" rx="2.5"></rect>
+                                            <path d="M18 10v4"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="hud-scrubber-row">
+                                <input type="range" class="hud-scrubber" id="hud-scrubber" min="1" max="1" value="1" aria-label="Перехід до кадру">
+                            </div>
+                        </div>
                     </div>
                 </section>
             </div>
