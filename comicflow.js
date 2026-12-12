@@ -938,12 +938,204 @@ document.addEventListener('DOMContentLoaded', () => {
             chapters: [
                 { num: 1, title: { ua: 'Випуск #148: Captain Marvel Battles the World', en: 'Issue #148: Captain Marvel Battles the World', ru: 'Выпуск #148: Captain Marvel Battles the World' }, date: { ua: 'Вересень 1953', en: 'September 1953', ru: 'Сентябрь 1953' } }
             ]
+        },
+        'rocket-moon': {
+            title: { ua: 'Ракета на Місяць', en: 'Rocket to the Moon', ru: 'Ракета на Луну' },
+            fullTitle: { ua: 'Rocket to the Moon (1951)', en: 'Rocket to the Moon (1951)', ru: 'Rocket to the Moon (1951)' },
+            author: { ua: 'Отіс Адельберт Клайн', en: 'Otis Adelbert Kline', ru: 'Отис Адельберт Клайн' },
+            artist: { ua: 'Джо Орландо та Воллі Вуд', en: 'Joe Orlando & Wally Wood', ru: 'Джо Орландо и Уолли Вуд' },
+            origTitle: { ua: 'Avon Periodicals • Sci-Fi Public Domain (1951)', en: 'Avon Periodicals • Sci-Fi Public Domain (1951)', ru: 'Avon Periodicals • Sci-Fi Public Domain (1951)' },
+            genres: {
+                ua: ['Космічна фантастика', 'Золотий вік', 'Пригоди', 'Public Domain'],
+                en: ['Sci-Fi', 'Golden Age', 'Space Opera', 'Public Domain'],
+                ru: ['Космическая фантастика', 'Золотой век', 'Приключения', 'Public Domain']
+            },
+            synopsis: {
+                ua: 'Культова ретро-фантастика від легендарного художника Воллі Вуда! Дослідник Тед Дастін вирушає на Місяць, де разом із принцесою Мазою протистоїть підземній орді зелених загарбників, що планують підкорити Землю.',
+                en: 'Classic retro sci-fi illustrated by legends Joe Orlando & Wally Wood! Rocket explorer Ted Dustin journeys to the Moon and teams up with Princess Maza to stop the invading Green Monsters from conquering Earth.',
+                ru: 'Культовая ретро-фантастика от легендарных Джо Орландо и Уолли Вуда! Исследователь Тед Дастин отправляется на Луну и вместе с принцессой Мазой останавливает вторжение орды зелёных монстров на Землю.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Спецвипуск: Rocket to the Moon', en: 'One-Shot: Rocket to the Moon', ru: 'Спецвыпуск: Rocket to the Moon' }, date: { ua: '1951', en: '1951', ru: '1951' } }
+            ]
+        },
+        'black-terror': {
+            title: { ua: 'Чорний Терор #1', en: 'The Black Terror #1', ru: 'Чёрный Террор #1' },
+            fullTitle: { ua: 'The Black Terror #1 (1942)', en: 'The Black Terror #1 (1942)', ru: 'The Black Terror #1 (1942)' },
+            author: { ua: 'Річард Е. Г\'юз', en: 'Richard E. Hughes', ru: 'Ричард Э. Хьюз' },
+            artist: { ua: 'Дон Габріельсон', en: 'Don Gabrielson', ru: 'Дон Габриэльсон' },
+            origTitle: { ua: 'Nedor Comics • Golden Age Public Domain #1', en: 'Nedor Comics • Golden Age Public Domain #1', ru: 'Nedor Comics • Golden Age Public Domain #1' },
+            genres: {
+                ua: ['Супергероїка', 'Нуар', 'Золотий вік', 'Public Domain'],
+                en: ['Superheroes', 'Noir Action', 'Golden Age', 'Public Domain'],
+                ru: ['Супергероика', 'Нуар', 'Золотой век', 'Public Domain']
+            },
+            synopsis: {
+                ua: 'Перший випуск культового героя Золотого віку (1942)! Фармацевт Боб Бентон відкриває формулу надлюдської сили та стає невразливим месником у чорному костюмі з черепом на грудях.',
+                en: 'The iconic 1942 first issue! Pharmacist Bob Benton discovers a super-strength formula and becomes America\'s fearless crime-fighting nemesis in black.',
+                ru: 'Первый выпуск культового героя Золотого века (1942)! Фармацевт Боб Бентон открывает формулу сверхсилы и становится неуязвимым мстителем в чёрном костюме с черепом на груди.'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #1: Nemesis of Crime', en: 'Issue #1: Nemesis of Crime', ru: 'Выпуск #1: Nemesis of Crime' }, date: { ua: 'Зима 1942', en: 'Winter 1942', ru: 'Зима 1942' } }
+            ]
         }
     };
 
     const COMICS_DATA = {
+        'rocket-moon': {
+            id: 'rocket-moon',
+            playable: true,
+            title: 'Rocket to the Moon',
+            fullTitle: 'Rocket to the Moon (1951)',
+            origTitle: 'Avon Periodicals • Sci-Fi Public Domain (1951)',
+            scanLang: 'en',
+            scanLangs: ['en'],
+            issue: '#001',
+            year: '1951',
+            tags: 'cosmic sci-fi rocket moon space golden age public domain classic',
+            rating: '9.2',
+            publisher: 'Avon Periodicals (Public Domain)',
+            author: 'Отіс Адельберт Клайн',
+            artist: 'Джо Орландо та Воллі Вуд',
+            status: 'Завершено',
+            genres: ['Космічна фантастика', 'Золотий вік', 'Пригоди', 'Public Domain'],
+            cover: {
+                img: 'images/rocket-moon/cover.jpg',
+                bg: 'radial-gradient(circle at 50% 50%, #1d2c5e 0%, #10121a 80%)',
+                publisher: 'AVON',
+                code: 'SCI-FI 1951',
+                logo: 'ROCKET TO THE MOON',
+                sub: 'GOLDEN AGE SCI-FI',
+                author: 'KLINE',
+                artist: 'WOOD'
+            },
+            synopsis: 'Культова ретро-фантастика від легендарного художника Воллі Вуда! Дослідник Тед Дастін вирушає на Місяць, де разом із принцесою Мазою протистоїть орді зелених загарбників.',
+            chapters: [
+                {
+                    num: 1,
+                    title: 'Спецвипуск: Rocket to the Moon',
+                    date: '1951',
+                    pages: [
+                        { img: 'images/rocket-moon/webtoon/panel_001.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_002.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_003.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_004.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_005.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_006.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_007.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_008.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_009.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_010.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_011.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_012.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_013.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_014.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_015.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_016.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_017.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_018.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_019.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_020.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_021.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_022.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_023.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_024.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_025.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_026.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_027.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_028.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_029.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_030.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_031.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_032.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_033.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_034.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_035.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_036.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_037.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_038.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_039.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_040.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_041.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_042.jpg', panorama: true, ar: 3.37 },
+                        { img: 'images/rocket-moon/webtoon/panel_043.jpg' },
+                        { img: 'images/rocket-moon/webtoon/panel_044.jpg' }
+                    ]
+                }
+            ]
+        },
+        'black-terror': {
+            id: 'black-terror',
+            playable: true,
+            title: 'The Black Terror #1',
+            fullTitle: 'The Black Terror #1 (1942)',
+            origTitle: 'Nedor Comics • Golden Age Public Domain #1',
+            scanLang: 'en',
+            scanLangs: ['en'],
+            issue: '#001',
+            year: '1942',
+            tags: 'classic golden age black terror noir superhero public domain',
+            rating: '9.0',
+            publisher: 'Nedor Comics (Public Domain)',
+            author: 'Річард Е. Г\'юз',
+            artist: 'Дон Габріельсон',
+            status: 'Завершено',
+            genres: ['Супергероїка', 'Нуар', 'Золотий вік', 'Public Domain'],
+            cover: {
+                img: 'images/black-terror/cover.jpg',
+                bg: 'radial-gradient(circle at 50% 50%, #5e1b1b 0%, #11131b 80%)',
+                publisher: 'NEDOR',
+                code: 'FIRST ISSUE 1942',
+                logo: 'THE BLACK TERROR',
+                sub: 'NEMESIS OF CRIME',
+                author: 'HUGHES',
+                artist: 'GABRIELSON'
+            },
+            synopsis: 'Перший випуск культового героя Золотого віку (1942)! Фармацевт Боб Бентон відкриває формулу надлюдської сили та стає невразливим месником у чорному костюмі.',
+            chapters: [
+                {
+                    num: 1,
+                    title: 'Випуск #1: Nemesis of Crime',
+                    date: 'Зима 1942',
+                    pages: [
+                        { img: 'images/black-terror/webtoon/panel_001.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_002.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_003.jpg', panorama: true, ar: 3.07 },
+                        { img: 'images/black-terror/webtoon/panel_004.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_005.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_006.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_007.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_008.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_009.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_010.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_011.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_012.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_013.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_014.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_015.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_016.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_017.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_018.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_019.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_020.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_021.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_022.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_023.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_024.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_025.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_026.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_027.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_028.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_029.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_030.jpg' },
+                        { img: 'images/black-terror/webtoon/panel_031.jpg' }
+                    ]
+                }
+            ]
+        },
         'captain-marvel': {
             id: 'captain-marvel',
+            playable: true,
             title: 'Captain Marvel #148',
             fullTitle: 'Captain Marvel Adventures #148 (1953)',
             origTitle: 'Fawcett Comics • Public Domain Classic #148',
@@ -1311,6 +1503,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         'ultron': {
             id: 'ultron',
+            playable: true,
             title: 'Age of Ultron',
             fullTitle: 'Age of Ultron (2013)',
             origTitle: 'Marvel Comics • Age of Ultron #1-10',
@@ -1763,8 +1956,10 @@ document.addEventListener('DOMContentLoaded', () => {
         card.dataset.canonicalTitle = comic.title;
         card.dataset.localTitle = titleText;
 
+        const readyBadgeText = currentAppLanguage === 'en' ? '▶ Read' : (currentAppLanguage === 'ru' ? '▶ Читать' : '▶ Читати');
         card.innerHTML = `
             <div class="card-cover-wrap">
+                ${comic.playable ? `<span class="card-playable-pill">${readyBadgeText}</span>` : ''}
                 <span class="card-lang-pill">${scanBadgeText}</span>
                 ${comic.cover && comic.cover.img ? `<img src="${resolveMediaUrl(comic.cover.img)}" onerror="handleMediaError(this, '${comic.cover.img}')" alt="${titleText}" class="cover-image-pic">` : `
                 <div class="card-cover-art" style="background: ${comic.cover.bg};">
@@ -1859,6 +2054,56 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderBookmarksView() {
+        // Update Library Stats Bar & Saved Panel Bookmarks
+        const progressObj = getReadingProgress();
+        const panelBmsObj = typeof loadPanelBookmarks === 'function' ? loadPanelBookmarks() : {};
+        const savedIdsList = typeof getSavedBookmarks === 'function' ? getSavedBookmarks() : [];
+        const statStarted = document.getElementById('stat-comics-started');
+        const statPanels = document.getElementById('stat-panels-read');
+        const statBmCount = document.getElementById('stat-bookmarks-count');
+        const lblStarted = document.getElementById('stat-label-started');
+        const lblPanels = document.getElementById('stat-label-panels');
+        const lblBm = document.getElementById('stat-label-bookmarks');
+        const secPanelBmTitle = document.getElementById('sec-panel-bookmarks-title');
+        if (lblStarted) lblStarted.textContent = currentAppLanguage === 'en' ? 'Issues Started' : (currentAppLanguage === 'ru' ? 'Начато выпусков' : 'Розпочато');
+        if (lblPanels) lblPanels.textContent = currentAppLanguage === 'en' ? 'Panels Read' : (currentAppLanguage === 'ru' ? 'Кадров прочитано' : 'Кадрів прочитано');
+        if (lblBm) lblBm.textContent = currentAppLanguage === 'en' ? 'Bookmarks' : (currentAppLanguage === 'ru' ? 'Закладок' : 'Закладок');
+        if (secPanelBmTitle) secPanelBmTitle.textContent = currentAppLanguage === 'en' ? '📌 Saved Panel Bookmarks' : (currentAppLanguage === 'ru' ? '📌 Закладки на конкретные кадры' : '📌 Закладки на конкретні кадри');
+        const totalPanelsRead = Object.values(progressObj).reduce((acc, d) => acc + (parseInt(d.page, 10) || 0), 0);
+        if (statStarted) statStarted.textContent = String(Object.keys(progressObj).length);
+        if (statPanels) statPanels.textContent = String(totalPanelsRead);
+        if (statBmCount) statBmCount.textContent = String(savedIdsList.length + Object.keys(panelBmsObj).length);
+
+        const panelBmSection = document.getElementById('panel-bookmarks-section');
+        const panelBmGrid = document.getElementById('panel-bookmarks-grid');
+        if (panelBmSection && panelBmGrid) {
+            const bmEntries = Object.values(panelBmsObj).filter(bm => COMICS_DATA[bm.comicId]);
+            if (bmEntries.length === 0) {
+                panelBmSection.style.display = 'none';
+            } else {
+                panelBmSection.style.display = 'block';
+                panelBmGrid.innerHTML = '';
+                bmEntries.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)).forEach(bm => {
+                    const c = COMICS_DATA[bm.comicId];
+                    const card = document.createElement('div');
+                    card.className = 'panel-bookmark-card';
+                    const locTitle = (COMIC_I18N[c.id]?.fullTitle && COMIC_I18N[c.id].fullTitle[currentAppLanguage]) || c.fullTitle;
+                    const panelWord = currentAppLanguage === 'en' ? 'Panel' : 'Кадр';
+                    card.innerHTML = `
+                        ${c.cover && c.cover.img ? `<img class="panel-bookmark-thumb" src="${resolveMediaUrl(c.cover.img)}" onerror="handleMediaError(this, '${c.cover.img}')" alt="${locTitle}">` : '<div class="panel-bookmark-thumb"></div>'}
+                        <div class="panel-bookmark-info">
+                            <span class="panel-bookmark-title">${locTitle}</span>
+                            <span class="panel-bookmark-meta">★ #${bm.chapterNum} • ${panelWord} ${(bm.panelIndex || 0) + 1}</span>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => {
+                        openComicReader(c.id, bm.chapterNum);
+                        setTimeout(() => { if (typeof scrollToPanelIndex === 'function') scrollToPanelIndex(bm.panelIndex || 0, 'smooth'); }, 360);
+                    });
+                    panelBmGrid.appendChild(card);
+                });
+            }
+        }
         if (continueReadingGrid) {
             continueReadingGrid.innerHTML = '';
             const progress = getReadingProgress();
@@ -1954,6 +2199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.remove('reader-active');
             if (typeof exitReaderLandscape === 'function') exitReaderLandscape();
             if (typeof hideQuickHud === 'function') hideQuickHud();
+            if (typeof stopReaderAutoScroll === 'function') stopReaderAutoScroll();
         }
 
         if (viewName === 'search') {
@@ -5034,6 +5280,154 @@ document.addEventListener('DOMContentLoaded', () => {
             handleLocalComicFiles(e.dataTransfer.files);
         }
     });
+
+    // ===== AUTO-SCROLL HANDS-FREE READING MODE (Автоскрол у Quick HUD) =====
+    const hudAutoScrollBtn = document.getElementById('hud-autoscroll-btn');
+    const AUTO_SCROLL_SPEEDS = [0, 44, 82, 132]; // px/sec: Off, 1x, 2x, 3x
+    let autoScrollLevel = 0;
+    let autoScrollRaf = null;
+    let autoScrollLastTs = 0;
+
+    function stopReaderAutoScroll() {
+        autoScrollLevel = 0;
+        if (autoScrollRaf) { cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+        if (hudAutoScrollBtn) {
+            hudAutoScrollBtn.classList.remove('autoscroll-on');
+            hudAutoScrollBtn.textContent = '▶';
+        }
+    }
+
+    function autoScrollStep(ts) {
+        if (autoScrollLevel === 0 || currentActiveView !== 'reader' || currentReaderMode === 'page') {
+            stopReaderAutoScroll();
+            return;
+        }
+        if (autoScrollLastTs > 0) {
+            const dt = Math.min(0.1, (ts - autoScrollLastTs) / 1000);
+            const dy = AUTO_SCROLL_SPEEDS[autoScrollLevel] * dt;
+            const useContainer = isUsingContainerScroll();
+            if (useContainer && viewReaderEl) {
+                const maxS = viewReaderEl.scrollHeight - viewReaderEl.clientHeight;
+                if (viewReaderEl.scrollTop >= maxS - 2) { stopReaderAutoScroll(); return; }
+                viewReaderEl.scrollTop += dy;
+            } else {
+                const maxS = document.documentElement.scrollHeight - window.innerHeight;
+                if (window.scrollY >= maxS - 2) { stopReaderAutoScroll(); return; }
+                window.scrollBy(0, dy);
+            }
+        }
+        autoScrollLastTs = ts;
+        autoScrollRaf = requestAnimationFrame(autoScrollStep);
+    }
+
+    if (hudAutoScrollBtn) {
+        hudAutoScrollBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            autoScrollLevel = (autoScrollLevel + 1) % AUTO_SCROLL_SPEEDS.length;
+            if (autoScrollLevel === 0) {
+                stopReaderAutoScroll();
+                showRotateToast(currentAppLanguage === 'en' ? 'Auto-scroll paused' : (currentAppLanguage === 'ru' ? 'Автоскролл остановлен' : 'Автоскрол зупинено'));
+            } else {
+                hudAutoScrollBtn.classList.add('autoscroll-on');
+                hudAutoScrollBtn.textContent = `${autoScrollLevel}×`;
+                autoScrollLastTs = 0;
+                if (!autoScrollRaf) autoScrollRaf = requestAnimationFrame(autoScrollStep);
+                showRotateToast(currentAppLanguage === 'en' ? `Auto-scroll ${autoScrollLevel}×` : (currentAppLanguage === 'ru' ? `Автоскролл ${autoScrollLevel}×` : `Автоскрол ${autoScrollLevel}×`));
+            }
+        });
+    }
+
+    // Pause auto-scroll gracefully if user manually grabs the screen
+    if (readerStrip) {
+        readerStrip.addEventListener('touchstart', () => { if (autoScrollLevel > 0) stopReaderAutoScroll(); }, { passive: true });
+        readerStrip.addEventListener('wheel', () => { if (autoScrollLevel > 0) stopReaderAutoScroll(); }, { passive: true });
+    }
+
+    // ===== HERO SPOTLIGHT CAROUSEL (Playable Featured Comics) =====
+    const SPOTLIGHT_IDS = ['ultron', 'rocket-moon', 'black-terror', 'captain-marvel'];
+    let spotlightIdx = 0;
+    let spotlightTimer = null;
+    const heroPrevBtn = document.getElementById('hero-prev-btn');
+    const heroNextBtn = document.getElementById('hero-next-btn');
+    const heroNavDots = document.getElementById('hero-nav-dots');
+
+    function renderHeroSpotlight(idx) {
+        const cid = SPOTLIGHT_IDS[idx % SPOTLIGHT_IDS.length];
+        const comic = COMICS_DATA[cid];
+        if (!comic) return;
+        const loc = COMIC_I18N[cid] || {};
+        const lang = currentAppLanguage;
+        const heroTitleEl = document.querySelector('.hero-title');
+        const heroBadgeEl = document.querySelector('.hero .badge');
+        const heroDescEl = document.querySelector('.hero-desc');
+        const heroReadBtn = document.getElementById('hero-read-btn') || document.querySelector('.hero-read-btn');
+        const heroPoster = document.querySelector('.hero-poster');
+        const heroPosterImg = document.getElementById('hero-poster-img');
+
+        const titleStr = (loc.title && loc.title[lang]) || comic.title;
+        const descStr = (loc.synopsis && loc.synopsis[lang]) || comic.synopsis;
+        const badgeStr = cid === 'ultron'
+            ? (lang === 'en' ? 'Epic Event • Earth-616' : (lang === 'ru' ? 'Культовое событие • Earth-616' : 'Культова подія • Earth-616'))
+            : `${comic.publisher.split('(')[0].trim()} • ${comic.year} • Public Domain`;
+
+        if (heroTitleEl) heroTitleEl.textContent = titleStr.toUpperCase();
+        if (heroBadgeEl) heroBadgeEl.textContent = badgeStr;
+        if (heroDescEl) heroDescEl.textContent = descStr;
+        if (heroReadBtn) heroReadBtn.dataset.comicId = cid;
+        if (heroPoster) { heroPoster.dataset.comicId = cid; heroPoster.setAttribute('aria-label', titleStr); }
+        if (heroPosterImg && comic.cover && comic.cover.img) {
+            heroPosterImg.dataset.fallbackTried = '';
+            heroPosterImg.onerror = () => handleMediaError(heroPosterImg, comic.cover.img);
+            heroPosterImg.src = resolveMediaUrl(comic.cover.img);
+            heroPosterImg.alt = `${titleStr} Cover`;
+        }
+        if (heroNavDots) {
+            heroNavDots.querySelectorAll('.hero-nav-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+    }
+
+    if (heroNavDots) {
+        heroNavDots.innerHTML = '';
+        SPOTLIGHT_IDS.forEach((cid, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'hero-nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Slide ${i + 1}`);
+            dot.addEventListener('click', () => {
+                spotlightIdx = i;
+                renderHeroSpotlight(spotlightIdx);
+                resetSpotlightTimer();
+            });
+            heroNavDots.appendChild(dot);
+        });
+    }
+
+    function resetSpotlightTimer() {
+        clearInterval(spotlightTimer);
+        spotlightTimer = setInterval(() => {
+            if (currentActiveView === 'home') {
+                spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
+                renderHeroSpotlight(spotlightIdx);
+            }
+        }, 9000);
+    }
+
+    if (heroPrevBtn) {
+        heroPrevBtn.addEventListener('click', () => {
+            spotlightIdx = (spotlightIdx - 1 + SPOTLIGHT_IDS.length) % SPOTLIGHT_IDS.length;
+            renderHeroSpotlight(spotlightIdx);
+            resetSpotlightTimer();
+        });
+    }
+    if (heroNextBtn) {
+        heroNextBtn.addEventListener('click', () => {
+            spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
+            renderHeroSpotlight(spotlightIdx);
+            resetSpotlightTimer();
+        });
+    }
+    renderHeroSpotlight(0);
+    resetSpotlightTimer();
 
     let isScrollTicking = false;
     let lastReportedPageIndex = -1;

@@ -3334,6 +3334,182 @@ body.cbz-drag-over #view-home::after {
     transform: scale(0.97);
 }
 
+/* ===== HERO SPOTLIGHT CAROUSEL CONTROLS ===== */
+.hero-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.hero-spotlight-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+}
+
+.hero-nav-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.16s ease, transform 0.12s ease;
+}
+
+.hero-nav-arrow:hover {
+    background: rgba(var(--accent-rgb, 230, 36, 41), 0.35);
+}
+
+.hero-nav-arrow:active {
+    transform: scale(0.92);
+}
+
+.hero-nav-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 2px;
+}
+
+.hero-nav-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: width 0.22s ease, background 0.22s ease;
+}
+
+.hero-nav-dot.active {
+    width: 20px;
+    background: var(--accent, #E62429);
+}
+
+/* ===== PLAYABLE / READY BADGE ON CATALOG CARDS ===== */
+.card-playable-pill {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 4;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: rgba(16, 185, 129, 0.9);
+    color: #03150e;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+/* ===== LIBRARY READING STATS & PANEL BOOKMARKS GRID ===== */
+.library-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.library-stat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.library-stat-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.library-stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted, #94a3b8);
+}
+
+.panel-bookmarks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.panel-bookmark-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(251, 191, 36, 0.07);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.14s ease, border-color 0.18s ease;
+}
+
+.panel-bookmark-card:hover {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: rgba(251, 191, 36, 0.55);
+    transform: translateY(-1px);
+}
+
+.panel-bookmark-thumb {
+    width: 44px;
+    height: 62px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #141720;
+}
+
+.panel-bookmark-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.panel-bookmark-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #f8fafc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.panel-bookmark-meta {
+    font-size: 0.76rem;
+    color: #fde68a;
+    font-weight: 600;
+}
+
+.hud-pill-btn.autoscroll-on {
+    background: rgba(16, 185, 129, 0.24);
+    border-color: #10b981;
+    color: #6ee7b7;
+}
+
 .reader-rotate-toast {
     position: fixed;
     left: 50%;

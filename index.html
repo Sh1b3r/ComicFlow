@@ -160,9 +160,16 @@
                             <p class="hero-desc">
                                 Artificial Intelligence Ultron has conquered the planet in mere hours. Humanity stands on the brink of extinction. Experience the devastating saga by Brian Michael Bendis and Bryan Hitch.
                             </p>
-                            <button class="hero-read-btn js-open-title" data-comic-id="ultron">
-                                ▶ Read Issues & Synopsis
-                            </button>
+                            <div class="hero-actions-row">
+                                <button class="hero-read-btn js-open-title" id="hero-read-btn" data-comic-id="ultron">
+                                    ▶ Read Issues & Synopsis
+                                </button>
+                                <div class="hero-spotlight-nav" id="hero-spotlight-nav" aria-label="Featured comics">
+                                    <button type="button" class="hero-nav-arrow" id="hero-prev-btn" aria-label="Previous featured comic">‹</button>
+                                    <div class="hero-nav-dots" id="hero-nav-dots"></div>
+                                    <button type="button" class="hero-nav-arrow" id="hero-next-btn" aria-label="Next featured comic">›</button>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="hero-art">
@@ -366,6 +373,26 @@
                             </div>
                         </div>
 
+                        <div class="library-stats-bar" id="library-stats-bar">
+                            <div class="library-stat-card">
+                                <span class="library-stat-value" id="stat-comics-started">0</span>
+                                <span class="library-stat-label" id="stat-label-started">Розпочато</span>
+                            </div>
+                            <div class="library-stat-card">
+                                <span class="library-stat-value" id="stat-panels-read">0</span>
+                                <span class="library-stat-label" id="stat-label-panels">Кадрів прочитано</span>
+                            </div>
+                            <div class="library-stat-card">
+                                <span class="library-stat-value" id="stat-bookmarks-count">0</span>
+                                <span class="library-stat-label" id="stat-label-bookmarks">Закладок</span>
+                            </div>
+                        </div>
+
+                        <div class="search-section" id="panel-bookmarks-section" style="display: none;">
+                            <span class="search-section-title" id="sec-panel-bookmarks-title">📌 Закладки на конкретні кадри</span>
+                            <div class="panel-bookmarks-grid" id="panel-bookmarks-grid"></div>
+                        </div>
+
                         <div class="search-section">
                             <span class="search-section-title" data-i18n="secContinueReading">📖 Продовжити
                                 читання</span>
@@ -558,6 +585,7 @@
                                     <button type="button" class="hud-icon-btn" id="hud-next-panel-btn" title="Наступний кадр" aria-label="Наступний кадр">↓</button>
                                 </div>
                                 <div class="hud-actions-group">
+                                    <button type="button" class="hud-pill-btn" id="hud-autoscroll-btn" title="Автоскрол" aria-label="Автоскрол">▶</button>
                                     <button type="button" class="hud-icon-btn" id="hud-panel-bookmark-btn" title="Закладка на цей кадр" aria-label="Закладка на цей кадр">☆</button>
                                     <button type="button" class="hud-pill-btn" id="hud-scale-btn" title="Розмір кадрів і лупи" aria-label="Розмір кадрів і лупи">A+</button>
                                     <button type="button" class="hud-icon-btn" id="hud-comfort-btn" title="Режим комфорту для очей" aria-label="Режим комфорту для очей">
