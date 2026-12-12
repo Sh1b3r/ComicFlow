@@ -217,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastMainView = 'home';
     let currentComicId = 'ultron';
     let currentChapterNum = 1;
-    let currentEventKey = 'age-of-ultron';
+    let currentEventKey = 'golden-age';
 
     const I18N = {
         ua: {
@@ -746,6 +746,14 @@ document.addEventListener('DOMContentLoaded', () => {
             { step: '03', phase: 'Ключовий тай-ін • Поліція Батлворлду', title: 'Thors: Battleworld Law', desc: 'Корпус Торів розслідує вбивства, що ведуть до трону Доктора Дума.', comicId: 'secret-wars', thumb: 'THORS #1' },
             { step: '04', phase: 'Кульмінація • Переродження', title: 'Secret Wars: Beyond', desc: 'Фінальна битва Ріда Річардса та Бога-Імператора Дума за долю Всесвіту.', comicId: 'secret-wars', thumb: 'SECRET WARS #9' }
         ],
+        'golden-age': [
+            { step: '01', phase: '1941 • Fawcett Comics • Джек Кірбі', title: 'Captain Marvel Adventures #1', desc: 'Легендарний перший випуск Капітана Марвела від Джека Кірбі та Джо Саймона — початок Золотого віку.', comicId: 'captain-marvel', thumb: '1941 • #1' },
+            { step: '02', phase: '1942 • Nedor Comics • Нуар', title: 'The Black Terror #1', desc: 'Фармацевт Боб Бентон отримує надсилу й стає невразливим месником у чорному костюмі.', comicId: 'black-terror', thumb: '1942 • #1' },
+            { step: '03', phase: '1946 • Fiction House • Пригоди', title: 'Jumbo Comics #85: Sheena', desc: 'Шіна, Королева Джунглів, у класичній пригодницькій історії «Red Tusks of Zulu-Zaan».', comicId: 'jumbo-comics', thumb: '1946 • #85' },
+            { step: '04', phase: '1951 • Avon • Космічна фантастика', title: 'Rocket to the Moon', desc: 'Культова ретро-фантастика від Джо Орландо та Воллі Вуда про експедицію на Місяць.', comicId: 'rocket-moon', thumb: '1951 • SCI-FI' },
+            { step: '05', phase: '1953 • Fawcett Comics • Класика', title: 'Captain Marvel Adventures #148', desc: 'Капітан Марвел стикається з живою планетою у фінальній ері Fawcett Comics.', comicId: 'captain-marvel', thumb: '1953 • #148' },
+            { step: '06', phase: '1958 • ACG • Містика та саспенс', title: 'Adventures into the Unknown #97', desc: 'Перша в історії регулярна горор-серія: оповідь Огдена Вітні «Неймовірний дивак».', comicId: 'adventures-unknown', thumb: '1958 • #97' }
+        ],
         'age-of-ultron': [
             { step: '01', phase: 'Занепад • Світ роботів', title: 'Avengers: Broken Dawn', desc: 'Штучний інтелект Альтрон захоплює планету за лічені години.', comicId: 'ultron', thumb: 'ULTRON #1' },
             { step: '02', phase: 'План розпачу • Стрибок у часі', title: 'Wolverine: Time Warp', desc: 'Росомаха вирушає в минуле, щоб запобігти створенню Альтрона Хенком Пімом.', comicId: 'ultron', thumb: 'ULTRON #5' },
@@ -999,10 +1007,93 @@ document.addEventListener('DOMContentLoaded', () => {
             chapters: [
                 { num: 1, title: { ua: 'Випуск #97: The Fabulous Misfit', en: 'Issue #97: The Fabulous Misfit', ru: 'Выпуск #97: The Fabulous Misfit' }, date: { ua: 'Червень 1958', en: 'June 1958', ru: 'Июнь 1958' } }
             ]
+        },
+        'jumbo-comics': {
+            title: { ua: 'Джамбо Комікс #85: Шіна', en: 'Jumbo Comics #85: Sheena', ru: 'Джамбо Комикс #85: Шина' },
+            fullTitle: { ua: 'Jumbo Comics #85: Sheena (1946)', en: 'Jumbo Comics #85: Sheena (1946)', ru: 'Jumbo Comics #85: Sheena (1946)' },
+            author: { ua: 'В. Морґан Томас', en: 'W. Morgan Thomas', ru: 'У. Морган Томас' },
+            artist: { ua: 'Роберт Вебб', en: 'Robert Webb', ru: 'Роберт Уэбб' },
+            origTitle: { ua: 'Fiction House • Golden Age Adventure (Public Domain)', en: 'Fiction House • Golden Age Adventure (Public Domain)', ru: 'Fiction House • Приключения Золотого века (Public Domain)' },
+            genres: {
+                ua: ['Пригоди', 'Джунглі', 'Золотий вік', 'Public Domain'],
+                en: ['Adventure', 'Jungle', 'Golden Age', 'Public Domain'],
+                ru: ['Приключения', 'Джунгли', 'Золотой век', 'Public Domain']
+            },
+            synopsis: {
+                ua: 'Класичний пригодницький випуск 1946 року від Fiction House! Шіна, Королева Джунглів, вирушає в небезпечну експедицію в історії «Червоні бивні Зулу-Заана» та містичному трилері «Галерея привидів».',
+                en: 'Classic 1946 Golden Age adventure from Fiction House! Sheena, Queen of the Jungle, faces peril in "Red Tusks of Zulu-Zaan" alongside a Ghost Gallery thriller.',
+                ru: 'Классический приключенческий выпуск 1946 года от Fiction House! Шина, Королева Джунглей, отправляется в опасную экспедицию в истории «Красные бивни Зулу-Заана».'
+            },
+            chapters: [
+                { num: 1, title: { ua: 'Випуск #85: Red Tusks of Zulu-Zaan', en: 'Issue #85: Red Tusks of Zulu-Zaan', ru: 'Выпуск #85: Red Tusks of Zulu-Zaan' }, date: { ua: 'Березень 1946', en: 'March 1946', ru: 'Март 1946' } }
+            ]
         }
     };
 
     const COMICS_DATA = {
+        'jumbo-comics': {
+            id: 'jumbo-comics',
+            playable: true,
+            title: 'Jumbo Comics #85: Sheena',
+            fullTitle: 'Jumbo Comics #85: Sheena (1946)',
+            origTitle: 'Fiction House • Golden Age Adventure (Public Domain)',
+            scanLang: 'en',
+            scanLangs: ['en'],
+            issue: '#085',
+            year: '1946',
+            tags: 'adventure jungle sheena jumbo comics golden age public domain classic',
+            rating: '9.0',
+            publisher: 'Fiction House (Public Domain)',
+            author: 'В. Морґан Томас',
+            artist: 'Роберт Вебб',
+            status: 'Завершено',
+            genres: ['Пригоди', 'Джунглі', 'Золотий вік', 'Public Domain'],
+            cover: {
+                img: 'images/jumbo-comics/cover.jpg',
+                bg: 'radial-gradient(circle at 50% 50%, #7a5812 0%, #11131a 80%)',
+                publisher: 'FICTION HOUSE',
+                code: 'GOLDEN AGE 1946',
+                logo: 'JUMBO COMICS',
+                sub: 'SHEENA QUEEN OF THE JUNGLE',
+                author: 'THOMAS',
+                artist: 'WEBB'
+            },
+            synopsis: 'Класичний пригодницький випуск 1946 року від Fiction House! Шіна, Королева Джунглів, вирушає в небезпечну експедицію в історії «Червоні бивні Зулу-Заана».',
+            chapters: [
+                {
+                    num: 1,
+                    title: 'Випуск #85: Red Tusks of Zulu-Zaan',
+                    date: 'Березень 1946',
+                    pages: [
+                        { img: 'images/jumbo-comics/webtoon/panel_001.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_003.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_004.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_005.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_006.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_007.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_008.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_009.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_010.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_011.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_012.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_013.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_014.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_015.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_016.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_017.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_018.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_019.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_020.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_021.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_022.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_023.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_024.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_025.jpg' },
+                        { img: 'images/jumbo-comics/webtoon/panel_026.jpg' }
+                    ]
+                }
+            ]
+        },
         'adventures-unknown': {
             id: 'adventures-unknown',
             playable: true,
@@ -2438,6 +2529,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
+        if (viewName === 'home' && typeof renderHomeResumeBanner === 'function') renderHomeResumeBanner();
         if (viewName === 'reader') {
             document.body.classList.add('reader-active');
         } else {
@@ -3304,6 +3396,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTags();
         if (typeof syncLocalBtnLabel === 'function') syncLocalBtnLabel();
         if (typeof renderHeroSpotlight === 'function') renderHeroSpotlight(spotlightIdx || 0);
+        if (typeof renderHomeResumeBanner === 'function') renderHomeResumeBanner();
         renderCatalog();
         renderBookmarksView();
         renderTimeline(currentEventKey || 'age-of-ultron');
@@ -3754,7 +3847,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tagsContainer.appendChild(allChip);
 
         const playableChip = document.createElement('button');
-        const playableLabel = currentAppLanguage === 'en' ? '▶ Ready to Read (5)' : (currentAppLanguage === 'ru' ? '▶ Доступны сейчас (5)' : '▶ Готові до читання (5)');
+        const playableTotal = Object.values(COMICS_DATA).filter(c => c.playable && c.id !== 'local-cbz').length; const playableLabel = currentAppLanguage === 'en' ? `▶ Ready to Read (${playableTotal})` : (currentAppLanguage === 'ru' ? `▶ Доступны сейчас (${playableTotal})` : `▶ Готові до читання (${playableTotal})`);
         playableChip.className = `tag-chip tag-chip-playable ${window.__comicflowPlayableOnly ? 'active' : ''}`;
         playableChip.textContent = playableLabel;
         playableChip.dataset.query = '__playable__';
@@ -5647,7 +5740,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ===== HERO SPOTLIGHT CAROUSEL (Playable Featured Comics) =====
-    const SPOTLIGHT_IDS = ['ultron', 'rocket-moon', 'black-terror', 'captain-marvel', 'adventures-unknown'];
+    const SPOTLIGHT_IDS = ['ultron', 'rocket-moon', 'black-terror', 'captain-marvel', 'adventures-unknown', 'jumbo-comics'];
     let spotlightIdx = 0;
     let spotlightTimer = null;
     const heroPrevBtn = document.getElementById('hero-prev-btn');
@@ -5750,6 +5843,120 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hudHelpBtn) hudHelpBtn.addEventListener('click', (e) => { e.stopPropagation(); openReaderHelpModal(); });
     if (readerHelpClose) readerHelpClose.addEventListener('click', closeReaderHelpModal);
     if (readerHelpOverlay) readerHelpOverlay.addEventListener('click', (e) => { if (e.target === readerHelpOverlay) closeReaderHelpModal(); });
+
+    // ===== HOME QUICK-RESUME BANNER =====
+    const homeResumeBanner = document.getElementById('home-resume-banner');
+    const homeResumeThumb = document.getElementById('home-resume-thumb');
+    const homeResumeKicker = document.getElementById('home-resume-kicker');
+    const homeResumeTitle = document.getElementById('home-resume-title');
+    const homeResumeBarFill = document.getElementById('home-resume-bar-fill');
+    const homeResumeMeta = document.getElementById('home-resume-meta');
+    const homeResumeClick = document.getElementById('home-resume-click');
+    const homeResumeGoBtn = document.getElementById('home-resume-go-btn');
+    const homeResumeDismissBtn = document.getElementById('home-resume-dismiss-btn');
+    let homeResumeDismissed = false;
+    let homeResumeTarget = null;
+
+    function renderHomeResumeBanner() {
+        if (!homeResumeBanner || homeResumeDismissed) return;
+        const prog = getReadingProgress();
+        const entries = Object.entries(prog)
+            .filter(([cid, d]) => COMICS_DATA[cid] && COMICS_DATA[cid].playable && d && d.page > 0)
+            .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+        if (entries.length === 0) {
+            homeResumeBanner.style.display = 'none';
+            return;
+        }
+        const [cid, data] = entries[0];
+        const comic = COMICS_DATA[cid];
+        homeResumeTarget = { comicId: cid, chapter: data.chapter || 1, page: data.page || 1 };
+        const locTitle = (COMIC_I18N[cid]?.fullTitle && COMIC_I18N[cid].fullTitle[currentAppLanguage]) || comic.fullTitle;
+        if (homeResumeKicker) {
+            homeResumeKicker.textContent = currentAppLanguage === 'en' ? '📖 Continue Reading' : (currentAppLanguage === 'ru' ? '📖 Продолжить чтение' : '📖 Продовжити читання');
+        }
+        if (homeResumeTitle) homeResumeTitle.textContent = `${locTitle} • #${data.chapter || 1}`;
+        if (homeResumeBarFill) homeResumeBarFill.style.width = `${Math.min(100, Math.max(2, data.percent || 0))}%`;
+        if (homeResumeMeta) {
+            const word = currentAppLanguage === 'en' ? 'Panel' : 'Кадр';
+            homeResumeMeta.textContent = `${word} ${data.page}/${data.totalPages || '?'} (${data.percent || 0}%)`;
+        }
+        if (homeResumeThumb && comic.cover && comic.cover.img) {
+            homeResumeThumb.onerror = () => handleMediaError(homeResumeThumb, comic.cover.img);
+            homeResumeThumb.src = resolveMediaUrl(comic.cover.img);
+            homeResumeThumb.alt = locTitle;
+        }
+        homeResumeBanner.style.display = 'flex';
+    }
+
+    function jumpHomeResume() {
+        if (!homeResumeTarget) return;
+        const target = homeResumeTarget;
+        openComicReader(target.comicId, target.chapter);
+        if (target.page > 1) {
+            setTimeout(() => { if (typeof scrollToPanelIndex === 'function') scrollToPanelIndex(target.page - 1, 'smooth'); }, 380);
+        }
+    }
+    if (homeResumeClick) homeResumeClick.addEventListener('click', jumpHomeResume);
+    if (homeResumeGoBtn) homeResumeGoBtn.addEventListener('click', jumpHomeResume);
+    if (homeResumeDismissBtn) {
+        homeResumeDismissBtn.addEventListener('click', () => {
+            homeResumeDismissed = true;
+            if (homeResumeBanner) homeResumeBanner.style.display = 'none';
+        });
+    }
+    renderHomeResumeBanner();
+
+    // ===== SETTINGS BACKUP / RESTORE (JSON Export & Import) =====
+    const btnExportBackup = document.getElementById('btn-export-backup');
+    const btnImportBackup = document.getElementById('btn-import-backup');
+    const importBackupInput = document.getElementById('import-backup-input');
+    const BACKUP_KEYS = ['comicflow_progress', 'comicflow_bookmarks', 'comicflow_panel_bookmarks_v1', 'comicflow_eye_comfort', 'comicflow_reader_scale', 'comic_theme_color', 'comic_theme_rgb', 'comicflow_lang'];
+
+    if (btnExportBackup) {
+        btnExportBackup.addEventListener('click', () => {
+            const payload = { app: 'ComicFlow', exportedAt: new Date().toISOString(), data: {} };
+            BACKUP_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) payload.data[k] = v; } catch (_) { } });
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `comicflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showRotateToast(currentAppLanguage === 'en' ? 'Backup exported!' : (currentAppLanguage === 'ru' ? 'Резервная копия сохранена!' : 'Резервну копію збережено!'));
+        });
+    }
+
+    if (btnImportBackup && importBackupInput) {
+        btnImportBackup.addEventListener('click', () => importBackupInput.click());
+        importBackupInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+                const parsed = JSON.parse(await file.text());
+                if (!parsed || typeof parsed.data !== 'object') throw new Error('Invalid backup');
+                BACKUP_KEYS.forEach(k => {
+                    if (typeof parsed.data[k] === 'string') localStorage.setItem(k, parsed.data[k]);
+                });
+                renderHomeResumeBanner();
+                if (typeof renderBookmarksView === 'function') renderBookmarksView();
+                showRotateToast(currentAppLanguage === 'en' ? 'Backup restored!' : (currentAppLanguage === 'ru' ? 'Прогресс восстановлен!' : 'Прогрес відновлено!'));
+            } catch (_) {
+                showRotateToast(currentAppLanguage === 'en' ? 'Invalid backup file' : (currentAppLanguage === 'ru' ? 'Некорректный файл бэкапа' : 'Некоректний файл бекапу'));
+            }
+            importBackupInput.value = '';
+        });
+    }
+
+    // ===== OFFLINE / ONLINE STATUS INDICATOR =====
+    window.addEventListener('offline', () => {
+        showRotateToast(currentAppLanguage === 'en' ? 'Offline mode: cached issues are ready to read' : (currentAppLanguage === 'ru' ? 'Оффлайн-режим: кэшированные выпуски доступны' : 'Оффлайн-режим: кешовані випуски доступні'));
+    });
+    window.addEventListener('online', () => {
+        showRotateToast(currentAppLanguage === 'en' ? 'Back online' : (currentAppLanguage === 'ru' ? 'Подключение восстановлено' : 'З\'єднання відновлено'));
+    });
             });
             heroNavDots.appendChild(dot);
         });

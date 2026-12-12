@@ -181,6 +181,23 @@
                     </section>
 
                     <main class="catalog">
+                        <div class="home-resume-banner" id="home-resume-banner" style="display: none;">
+                            <div class="home-resume-left" id="home-resume-click">
+                                <img class="home-resume-thumb" id="home-resume-thumb" src="" alt="">
+                                <div class="home-resume-info">
+                                    <span class="home-resume-kicker" id="home-resume-kicker">📖 Продовжити читання</span>
+                                    <span class="home-resume-title" id="home-resume-title">Age of Ultron</span>
+                                    <div class="home-resume-bar-wrap">
+                                        <div class="home-resume-bar"><div class="home-resume-bar-fill" id="home-resume-bar-fill"></div></div>
+                                        <span class="home-resume-meta" id="home-resume-meta">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="home-resume-actions">
+                                <button type="button" class="home-resume-go-btn" id="home-resume-go-btn">▶</button>
+                                <button type="button" class="home-resume-dismiss-btn" id="home-resume-dismiss-btn" aria-label="Сховати">×</button>
+                            </div>
+                        </div>
                         <div class="catalog-header">
                             <h2 data-i18n="catalogTitle">Каталог випусків</h2>
                             <div class="catalog-header-actions">
@@ -352,7 +369,8 @@
                         </div>
 
                         <div class="event-tabs">
-                            <button class="event-tab-btn active" data-event="age-of-ultron">Age of Ultron (2013)</button>
+                            <button class="event-tab-btn active" data-event="golden-age">Golden Age (1939–1958)</button>
+                            <button class="event-tab-btn" data-event="age-of-ultron">Age of Ultron (2013)</button>
                             <button class="event-tab-btn" data-event="secret-wars">Secret Wars (2015)</button>
                             <button class="event-tab-btn" data-event="annihilation">Annihilation (2006)</button>
                         </div>
@@ -659,6 +677,15 @@
                             <span class="settings-install-pill" id="settings-install-btn-text" data-i18n="settingsInstallBtn">Встановити</span>
                         </span>
                     </button>
+
+                    <div class="settings-backup-row">
+                        <span class="settings-row-label" id="settings-backup-label">Резервна копія прогресу та закладок</span>
+                        <div class="settings-backup-btns">
+                            <button type="button" class="settings-backup-btn" id="btn-export-backup">Експорт JSON</button>
+                            <button type="button" class="settings-backup-btn" id="btn-import-backup">Імпорт</button>
+                            <input type="file" id="import-backup-input" accept=".json,application/json" hidden>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
