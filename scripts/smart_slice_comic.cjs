@@ -647,15 +647,24 @@ function updateComicflowJs(jsPath, comicId, chapterNum, pageEntries) {
     const comicIdx = content.indexOf(comicMarker);
     if (comicIdx === -1) throw new Error(`Не знайдено комікс "${comicId}" у ${jsPath}`);
 
+    const nextComicIdx = content.indexOf("id: '", comicIdx + comicMarker.length);
+    const searchEnd = nextComicIdx === -1 ? content.length : nextComicIdx;
+
     const chapterMarker = `num: ${chapterNum},`;
     const chapterIdx = content.indexOf(chapterMarker, comicIdx);
-    if (chapterIdx === -1) throw new Error(`Не знайдено випуск #${chapterNum} для "${comicId}" у ${jsPath}`);
+    if (chapterIdx === -1 || chapterIdx >= searchEnd) {
+        throw new Error(`Не знайдено випуск #${chapterNum} для "${comicId}" у ${jsPath}`);
+    }
 
     const pagesKeyIdx = content.indexOf('pages: [', chapterIdx);
-    if (pagesKeyIdx === -1) throw new Error(`Не знайдено масив pages для "${comicId}" #${chapterNum}`);
+    if (pagesKeyIdx === -1 || pagesKeyIdx >= searchEnd) {
+        throw new Error(`Не знайдено масив pages для "${comicId}" #${chapterNum}`);
+    }
 
     const arrayEndIdx = content.indexOf(']', pagesKeyIdx);
-    if (arrayEndIdx === -1) throw new Error(`Не знайдено закриваючу дужку ']' масиву pages`);
+    if (arrayEndIdx === -1 || arrayEndIdx >= searchEnd) {
+        throw new Error(`Не знайдено закриваючу дужку ']' масиву pages`);
+    }
 
     const indent = '                        ';
     const closingIndent = '                    ';
@@ -668,7 +677,9 @@ function updateComicflowJs(jsPath, comicId, chapterNum, pageEntries) {
         }).join(',\n') +
         `\n${closingIndent}]`;
 
-    const updated = content.slice(0, pagesKeyIdx) + newPagesBlock + content.slice(arrayEndIdx + 1);
+    // Також автоматично прибираємо прапорець comingSoon: true, якщо випуск щойно наповнили реальними кадрами
+    const chapterHeader = content.slice(chapterIdx, pagesKeyIdx).replace(/[ \t]*comingSoon:\s*true,\r?\n/, '');
+    const updated = content.slice(0, chapterIdx) + chapterHeader + newPagesBlock + content.slice(arrayEndIdx + 1);
     fs.writeFileSync(jsPath, updated, 'utf8');
     console.log(`\n[comicflow.js] Оновлено ${comicId} #${chapterNum}: ${pageEntries.length} цілісних кадрів (із них ${pageEntries.filter(e => e.panorama).length} панорам).`);
 }
