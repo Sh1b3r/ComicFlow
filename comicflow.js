@@ -271,7 +271,9 @@ document.addEventListener('DOMContentLoaded', () => {
             emptyDesc: 'За вашим запитом не знайдено жодного випуску. Спробуйте змінити ключове слово.',
             emptyBtn: 'Показати всі випуски',
             timelineTitle: 'Хронології та порядок читання',
+            timelineSub: 'Офіційний гід по масштабних подіях Marvel без плутанини в тай-інах',
             bookmarksTitle: 'Моя бібліотека та закладки',
+            bookmarksSub: 'Прогрес читання, збережені випуски та улюблені серії',
             secContinueReading: '📖 Продовжити читання',
             secSavedComics: '★ Збережені комікси на потім',
             metaYear: 'Рік випуску',
@@ -307,6 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
             settingsNavSideDesc: 'Класичний вузький сайдбар ліворуч',
             settingsReader: 'Режим гортання в читалці',
             settingsReaderPage: 'Посторінкове гортання',
+            settingsReaderPageDesc: 'Класичний книжковий режим з гортанням кліком або стрілками',
             settingsReaderScroll: 'Вертикальний скрол',
             settingsReaderScrollDesc: 'Плавний вертикальний потік читання сторінок',
             settingsTheme: 'Акцентна тема інтерфейсу',
@@ -340,7 +343,14 @@ document.addEventListener('DOMContentLoaded', () => {
             historyEmpty: 'Історія пошуку порожня',
             deleteQuery: 'Видалити запит',
             readerPrevPage: 'Попередня',
-            readerNextPage: 'Наступна'
+            readerNextPage: 'Наступна',
+            backupLabel: 'Резервна копія прогресу та закладок',
+            backupExport: 'Експорт JSON',
+            backupImport: 'Імпорт',
+            comingSoonStart: '⏳ Скоро • Відкрити свій .cbz',
+            readerEmptyTitle: 'Випуск готується до публікації',
+            readerEmptyDesc: 'Сторінки цього випуску ще не завантажені. Ви можете відкрити власний .cbz / .zip архів прямо зараз.',
+            readerOpenLocalBtn: '📂 Відкрити свій .cbz / фото'
         },
         en: {
             brandSuffix: 'FLOW',
@@ -438,7 +448,9 @@ document.addEventListener('DOMContentLoaded', () => {
             customColorPickerBtn: 'Custom color (RGB / HEX)',
             colorBrightness: 'Brightness',
             settingsLangHeading: 'Interface & Edition Language',
+            settingsLangUa: 'Українська',
             settingsLangEn: 'English (EN)',
+            settingsLangRu: 'Русский',
             metaScanLang: 'Edition Language',
             scanBadge_ru: 'RU',
             scanBadge_ua: 'UA',
@@ -463,7 +475,14 @@ document.addEventListener('DOMContentLoaded', () => {
             historyEmpty: 'Search history is empty',
             deleteQuery: 'Delete query',
             readerPrevPage: 'Previous',
-            readerNextPage: 'Next'
+            readerNextPage: 'Next',
+            backupLabel: 'Backup progress & bookmarks',
+            backupExport: 'Export JSON',
+            backupImport: 'Import',
+            comingSoonStart: '⏳ Coming Soon • Open .cbz',
+            readerEmptyTitle: 'Issue Coming Soon',
+            readerEmptyDesc: 'Pages for this issue have not been added yet. You can open your own local .cbz / .zip archive right now.',
+            readerOpenLocalBtn: '📂 Open local .cbz / images'
         },
         ru: {
             brandSuffix: 'FLOW',
@@ -518,6 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
             timelineTitle: 'Хронологии и порядок чтения',
             timelineSub: 'Официальный гайд по масштабным событиям Marvel без путаницы в тай-инах',
             bookmarksTitle: 'Моя библиотека и закладки',
+            bookmarksSub: 'Прогресс чтения, сохранённые выпуски и любимые серии',
             secContinueReading: '📖 Продолжить чтение',
             secSavedComics: '★ Сохраненные комиксы на потом',
             metaYear: 'Год выпуска',
@@ -560,6 +580,9 @@ document.addEventListener('DOMContentLoaded', () => {
             customColorPickerBtn: 'Свой цвет (RGB / HEX)',
             colorBrightness: 'Яркость',
             settingsLangHeading: 'Язык интерфейса и изданий',
+            settingsLangUa: 'Українська',
+            settingsLangEn: 'English',
+            settingsLangRu: 'Русский',
             metaScanLang: 'Язык издания',
             scanBadge_ru: 'RU',
             scanBadge_ua: 'UA',
@@ -584,7 +607,14 @@ document.addEventListener('DOMContentLoaded', () => {
             historyEmpty: 'История поиска пуста',
             deleteQuery: 'Удалить запрос',
             readerPrevPage: 'Предыдущая',
-            readerNextPage: 'Следующая'
+            readerNextPage: 'Следующая',
+            backupLabel: 'Резервная копия прогресса и закладок',
+            backupExport: 'Экспорт JSON',
+            backupImport: 'Импорт',
+            comingSoonStart: '⏳ Скоро • Открыть свой .cbz',
+            readerEmptyTitle: 'Выпуск скоро появится',
+            readerEmptyDesc: 'Страницы этого выпуска ещё не добавлены. Вы можете открыть свой локальный .cbz / .zip файл прямо сейчас.',
+            readerOpenLocalBtn: '📂 Открыть свой .cbz / фото'
         }
     };
 
@@ -628,6 +658,26 @@ document.addEventListener('DOMContentLoaded', () => {
             'avengers', 'avengers disassembled', 'brian michael bendis', 'david finch', 'scarlet witch', 'wanda',
             'мстители', 'мстители распад', 'алая ведьма', 'ванда максимофф', 'бендис', 'финч',
             'месники', 'месники розпад', 'багряна відьма', 'ванда', 'бендіс'
+        ],
+        'house-of-m': [
+            'house of m', 'scarlet witch', 'wanda', 'magneto', 'x-men', 'mutants', 'bendis', 'coipel', 'no more mutants',
+            'дом м', 'алая ведьма', 'ванда', 'магнето', 'люди икс', 'мутанты', 'бендис', 'больше никаких мутантов',
+            'дім м', 'багряна відьма', 'магнето', 'люди ікс', 'мутанти', 'бендіс'
+        ],
+        'civil-war': [
+            'civil war', 'iron man', 'captain america', 'tony stark', 'steve rogers', 'spider-man', 'mark millar', 'mcniven', 'registration',
+            'гражданская война', 'железный человек', 'капитан америка', 'тони старк', 'стив роджерс', 'марк миллар',
+            'громадянська війна', 'залізна людина', 'капітан америка', 'марк міллар'
+        ],
+        'infinity-gauntlet': [
+            'infinity gauntlet', 'thanos', 'infinity stones', 'adam warlock', 'silver surfer', 'jim starlin', 'george perez', 'snap', 'cosmic',
+            'перчатка бесконечности', 'танос', 'камни бесконечности', 'адам уорлок', 'джим старлин', 'космос',
+            'рукавичка нескінченності', 'танос', 'камені нескінченності', 'адам ворлок', 'космос'
+        ],
+        'secret-invasion': [
+            'secret invasion', 'skrulls', 'nick fury', 'avengers', 'bendis', 'yu', 'veranke', 'shield',
+            'секретное вторжение', 'скруллы', 'ник фьюри', 'мстители', 'бендис', 'щит',
+            'таємне вторгнення', 'скрулли', 'нік ф\'юрі', 'месники', 'бендіс'
         ]
     };
 
@@ -2062,6 +2112,7 @@ document.addEventListener('DOMContentLoaded', () => {
         card.className = 'comic-card';
         card.dataset.comicId = comic.id;
         card.dataset.tags = comic.tags || '';
+        card.tabIndex = 0;
 
         const sLang = getResolvedScanLanguage(comic);
         const scanBadgeText = I18N[currentAppLanguage]['scanBadge_' + sLang] || sLang.toUpperCase();
@@ -2109,10 +2160,6 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        card.addEventListener('click', () => {
-            openComicTitle(comic.id);
-        });
-
         return card;
     }
 
@@ -2135,12 +2182,12 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const raw = localStorage.getItem('comic_reading_progress');
             return raw ? JSON.parse(raw) : {
-                'ultron': { chapter: 1, page: 5, totalPages: 116, percent: 4 },
+                'ultron': { chapter: 1, page: 5, totalPages: 112, percent: 4 },
                 'spider-man': { chapter: 1, page: 1, totalPages: 3, percent: 33 }
             };
         } catch {
             return {
-                'ultron': { chapter: 1, page: 5, totalPages: 116, percent: 4 },
+                'ultron': { chapter: 1, page: 5, totalPages: 112, percent: 4 },
                 'spider-man': { chapter: 1, page: 1, totalPages: 3, percent: 33 }
             };
         }
@@ -2174,7 +2221,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update Library Stats Bar & Saved Panel Bookmarks
         const progressObj = getReadingProgress();
         const panelBmsObj = typeof loadPanelBookmarks === 'function' ? loadPanelBookmarks() : {};
-        const savedIdsList = typeof getSavedBookmarks === 'function' ? getSavedBookmarks() : [];
+        const savedIdsList = typeof getBookmarkedComics === 'function' ? getBookmarkedComics() : [];
         const statStarted = document.getElementById('stat-comics-started');
         const statPanels = document.getElementById('stat-panels-read');
         const statBmCount = document.getElementById('stat-bookmarks-count');
@@ -2204,6 +2251,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const c = COMICS_DATA[bm.comicId];
                     const card = document.createElement('div');
                     card.className = 'panel-bookmark-card';
+                    card.setAttribute('role', 'button');
+                    card.tabIndex = 0;
                     const locTitle = (COMIC_I18N[c.id]?.fullTitle && COMIC_I18N[c.id].fullTitle[currentAppLanguage]) || c.fullTitle;
                     const panelWord = currentAppLanguage === 'en' ? 'Panel' : 'Кадр';
                     card.innerHTML = `
@@ -2227,7 +2276,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const entries = Object.entries(progress);
 
             if (entries.length === 0) {
-                continueReadingGrid.innerHTML = `<div style="color:var(--text-muted); font-size:0.9rem;">${I18N[currentAppLanguage].noActiveReads}</div>`;
+                continueReadingGrid.innerHTML = `<div class="empty-inline-card">${I18N[currentAppLanguage].noActiveReads}</div>`;
             } else {
                 entries.forEach(([comicId, data]) => {
                     const comic = COMICS_DATA[comicId];
@@ -2235,21 +2284,29 @@ document.addEventListener('DOMContentLoaded', () => {
                     const card = document.createElement('div');
                     card.className = 'continue-card';
                     card.dataset.comicId = comic.id;
+                    card.setAttribute('role', 'button');
+                    card.tabIndex = 0;
+                    const resumeCh = data.chapter || 1;
+                    const resumePage = data.page || 1;
                     card.innerHTML = `
-                        <div class="continue-cover">${comic.cover && comic.cover.img ? `<img src="${resolveMediaUrl(comic.cover.img)}" onerror="handleMediaError(this, '${comic.cover.img}')" alt="${comic.title}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">` : `${comic.cover.logo || comic.title} #${data.chapter}`}</div>
+                        <div class="continue-cover">${comic.cover && comic.cover.img ? `<img src="${resolveMediaUrl(comic.cover.img)}" onerror="handleMediaError(this, '${comic.cover.img}')" alt="${comic.title}" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">` : `${comic.cover.logo || comic.title} #${resumeCh}`}</div>
                         <div class="continue-info">
-                            <div class="continue-title">${(COMIC_I18N[comic.id]?.fullTitle && COMIC_I18N[comic.id].fullTitle[currentAppLanguage]) || comic.fullTitle} • #${String(data.chapter).padStart(3, '0')}</div>
+                            <div class="continue-title">${(COMIC_I18N[comic.id]?.fullTitle && COMIC_I18N[comic.id].fullTitle[currentAppLanguage]) || comic.fullTitle} • #${String(resumeCh).padStart(3, '0')}</div>
                             <div class="continue-progress-wrap">
                                 <div class="continue-progress-bar">
                                     <div class="continue-progress-fill" style="width: ${data.percent}%;"></div>
                                 </div>
-                                <span class="continue-progress-text">${I18N[currentAppLanguage].page} ${data.page} ${I18N[currentAppLanguage].pageOf} ${data.totalPages} (${data.percent}%)</span>
+                                <span class="continue-progress-text">${I18N[currentAppLanguage].page} ${resumePage} ${I18N[currentAppLanguage].pageOf} ${data.totalPages} (${data.percent}%)</span>
                             </div>
-                            <button class="continue-btn js-open-reader" data-comic-id="${comic.id}">${I18N[currentAppLanguage].continueBtn}</button>
+                            <button class="continue-btn js-open-reader" data-comic-id="${comic.id}" data-chapter="${resumeCh}" data-page="${resumePage}">${I18N[currentAppLanguage].continueBtn}</button>
                         </div>
                     `;
-                    card.addEventListener('click', () => {
-                        openComicReader(comic.id, data.chapter);
+                    card.addEventListener('click', (ev) => {
+                        if (ev.target.closest('button')) return;
+                        openComicReader(comic.id, resumeCh);
+                        if (resumePage > 1) {
+                            setTimeout(() => { if (typeof scrollToPanelIndex === 'function') scrollToPanelIndex(resumePage - 1, 'smooth'); }, 360);
+                        }
                     });
                     continueReadingGrid.appendChild(card);
                 });
@@ -2261,7 +2318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const list = getBookmarkedComics();
 
             if (list.length === 0) {
-                savedComicsGrid.innerHTML = `<div style="grid-column: 1/-1; color: var(--text-muted); font-size: 0.95rem;">${I18N[currentAppLanguage].noBookmarks}</div>`;
+                savedComicsGrid.innerHTML = `<div class="empty-inline-card" style="grid-column: 1/-1;">${I18N[currentAppLanguage].noBookmarks}</div>`;
             } else {
                 list.forEach(comicId => {
                     const comic = COMICS_DATA[comicId];
@@ -2315,9 +2372,11 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.add('reader-active');
         } else {
             document.body.classList.remove('reader-active');
+            if (readerSessionAbort) { readerSessionAbort.abort(); readerSessionAbort = null; }
             if (typeof exitReaderLandscape === 'function') exitReaderLandscape();
             if (typeof hideQuickHud === 'function') hideQuickHud();
             if (typeof stopReaderAutoScroll === 'function') stopReaderAutoScroll();
+            if (typeof closeReaderHelpModal === 'function') closeReaderHelpModal();
         }
 
         if (viewName === 'search') {
@@ -2675,10 +2734,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof updateSettingsLabels === 'function') updateSettingsLabels();
     }
 
-    try {
-        localStorage.removeItem('comic_nav_position');
-    } catch (_) { }
-
     applyNavPosition(getEffectiveNavPosition());
 
     let lastIsMobileNav = isMobileNavWidth();
@@ -2812,29 +2867,6 @@ document.addEventListener('DOMContentLoaded', () => {
         colorWheelHandle.style.top = `${y}px`;
         const [cr, cg, cb] = hsvToRgb(currentHue, currentSat, currentBright);
         colorWheelHandle.style.background = rgbToHex(cr, cg, cb);
-    }
-
-    function syncColorPickerFromHex(hex) {
-        const rgb = hexToRgb(hex);
-        if (!rgb) return;
-        const [h, s, v] = rgbToHsv(rgb[0], rgb[1], rgb[2]);
-        currentHue = h;
-        currentSat = s;
-        currentBright = Math.max(0.15, v);
-        if (colorBrightnessSlider) {
-            colorBrightnessSlider.value = Math.round(currentBright * 100);
-        }
-        if (colorBrightnessVal) {
-            colorBrightnessVal.textContent = `${Math.round(currentBright * 100)}%`;
-        }
-        drawColorWheel(currentBright);
-        updateWheelHandlePosition();
-        if (colorCurrentPreview) {
-            colorCurrentPreview.style.background = hex;
-        }
-        if (colorHexInput && document.activeElement !== colorHexInput) {
-            colorHexInput.value = hex.replace('#', '').toUpperCase();
-        }
     }
 
     function handleWheelPointer(clientX, clientY) {
@@ -3136,6 +3168,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const key = el.dataset.i18nTitle;
             if (I18N[lang] && I18N[lang][key]) {
                 el.title = I18N[lang][key];
+                el.setAttribute('aria-label', I18N[lang][key]);
             }
         });
 
@@ -3149,29 +3182,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchInput) searchInput.placeholder = I18N[lang].searchPlaceholder;
         if (searchPanelInput) searchPanelInput.placeholder = I18N[lang].searchPanelPlaceholder;
 
-        const heroBadge = document.querySelector('.hero-content .badge');
-        if (heroBadge) heroBadge.textContent = I18N[lang].heroBadge;
-        const heroTitle = document.querySelector('.hero-content .hero-title');
-        if (heroTitle) heroTitle.textContent = I18N[lang].heroTitle;
-        const heroDesc = document.querySelector('.hero-content .hero-desc');
-        if (heroDesc) heroDesc.textContent = I18N[lang].heroDesc;
         const heroReadBtn = document.querySelector('.hero-content .hero-read-btn');
         if (heroReadBtn) {
             heroReadBtn.textContent = I18N[lang].toIssues;
-            heroReadBtn.dataset.comicId = 'ultron';
-        }
-
-        const heroPosterImg = document.getElementById('hero-poster-img');
-        if (heroPosterImg) {
-            heroPosterImg.onerror = () => handleMediaError(heroPosterImg, 'images/ultron/cover.jpg');
-            heroPosterImg.src = resolveMediaUrl('images/ultron/cover.jpg');
-        }
-
-        const posterLogo = document.querySelector('.hero-poster .poster-logo');
-        if (posterLogo) posterLogo.textContent = I18N[lang].heroLogo || 'AGE OF ULTRON';
-        const posterFooter = document.querySelector('.hero-poster .poster-footer');
-        if (posterFooter) {
-            posterFooter.innerHTML = `<span>${I18N[lang].heroAuthor || 'Bendis • Hitch'}</span><span>2013</span>`;
         }
 
         renderTags();
@@ -3385,29 +3398,34 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    function restoreSubdialogSnapshot() {
+        if (subdialogSnapshot.nav) {
+            applyNavPosition(subdialogSnapshot.nav);
+            if (subdialogSnapshot.hasCustomNav) {
+                try { localStorage.setItem('comic_nav_position', subdialogSnapshot.nav); } catch (_) { }
+            } else {
+                try { localStorage.removeItem('comic_nav_position'); } catch (_) { }
+            }
+        }
+        if (subdialogSnapshot.reader && subdialogSnapshot.reader !== currentReaderMode) {
+            setReaderMode(subdialogSnapshot.reader);
+        }
+        if (subdialogSnapshot.lang && subdialogSnapshot.lang !== currentAppLanguage) {
+            applyLanguage(subdialogSnapshot.lang);
+        }
+        if (subdialogSnapshot.color && subdialogSnapshot.color !== currentAccentColor) {
+            applyAccentTheme(subdialogSnapshot.color, subdialogSnapshot.rgb);
+            syncColorPickerFromHex(subdialogSnapshot.color, true);
+        }
+        updateSettingsLabels();
+        closeSubdialogs();
+    }
+
     document.querySelectorAll('[data-close-dialog]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            if (subdialogSnapshot.nav) {
-                applyNavPosition(subdialogSnapshot.nav);
-                if (subdialogSnapshot.hasCustomNav) {
-                    try { localStorage.setItem('comic_nav_position', subdialogSnapshot.nav); } catch (_) { }
-                } else {
-                    try { localStorage.removeItem('comic_nav_position'); } catch (_) { }
-                }
-            }
-            if (subdialogSnapshot.reader && subdialogSnapshot.reader !== currentReaderMode) {
-                setReaderMode(subdialogSnapshot.reader);
-            }
-            if (subdialogSnapshot.lang && subdialogSnapshot.lang !== currentAppLanguage) {
-                applyLanguage(subdialogSnapshot.lang);
-            }
-            if (subdialogSnapshot.color && subdialogSnapshot.color !== currentAccentColor) {
-                applyTheme(subdialogSnapshot.color, subdialogSnapshot.rgb);
-            }
-            updateSettingsLabels();
-            closeSubdialogs();
+            restoreSubdialogSnapshot();
         });
     });
 
@@ -3435,25 +3453,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.settings-subdialog-overlay').forEach(overlay => {
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) {
-                if (subdialogSnapshot.nav) {
-                    applyNavPosition(subdialogSnapshot.nav);
-                    if (subdialogSnapshot.hasCustomNav) {
-                        try { localStorage.setItem('comic_nav_position', subdialogSnapshot.nav); } catch (_) { }
-                    } else {
-                        try { localStorage.removeItem('comic_nav_position'); } catch (_) { }
-                    }
-                }
-                if (subdialogSnapshot.reader && subdialogSnapshot.reader !== currentReaderMode) {
-                    setReaderMode(subdialogSnapshot.reader);
-                }
-                if (subdialogSnapshot.lang && subdialogSnapshot.lang !== currentAppLanguage) {
-                    applyLanguage(subdialogSnapshot.lang);
-                }
-                if (subdialogSnapshot.color && subdialogSnapshot.color !== currentAccentColor) {
-                    applyTheme(subdialogSnapshot.color, subdialogSnapshot.rgb);
-                }
-                updateSettingsLabels();
-                closeSubdialogs();
+                restoreSubdialogSnapshot();
             }
         });
     });
@@ -3957,6 +3957,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const isComingSoon = Boolean(ch.comingSoon);
                 const row = document.createElement('div');
                 row.className = 'chapter-row-item' + (isComingSoon ? ' is-coming-soon' : '');
+                row.setAttribute('role', 'button');
+                row.tabIndex = 0;
                 const curChLoc = chLocList.find(c => c.num === ch.num) || {};
                 const chDate = (curChLoc.date && curChLoc.date[lang]) || ch.date;
                 const chTitle = (curChLoc.title && curChLoc.title[lang]) || ch.title;
@@ -4015,10 +4017,25 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (titleStartReadingBtn) {
-            titleStartReadingBtn.textContent = I18N[currentAppLanguage].startReading;
-            titleStartReadingBtn.onclick = () => {
-                openComicReader(comic.id, 1);
-            };
+            const firstReadable = (comic.chapters || []).find(ch => !ch.comingSoon && ch.pages && ch.pages.length > 0);
+            if (firstReadable) {
+                titleStartReadingBtn.classList.remove('is-coming-soon');
+                titleStartReadingBtn.textContent = I18N[currentAppLanguage].startReading;
+                titleStartReadingBtn.onclick = () => {
+                    openComicReader(comic.id, firstReadable.num);
+                };
+            } else {
+                titleStartReadingBtn.classList.add('is-coming-soon');
+                titleStartReadingBtn.textContent = I18N[currentAppLanguage].comingSoonStart;
+                titleStartReadingBtn.onclick = () => {
+                    if (localComicInput) {
+                        localComicInput.click();
+                    } else if (typeof showRotateToast === 'function') {
+                        const msg = currentAppLanguage === 'en' ? 'Coming soon — open your own .cbz file from Home!' : (currentAppLanguage === 'ru' ? 'Скоро появится — а свой .cbz можно открыть с главной!' : 'Скоро з\'явиться — а власний .cbz можна відкрити з головної!');
+                        showRotateToast(msg);
+                    }
+                };
+            }
         }
 
         if (titleBookmarkBtn) {
@@ -4063,6 +4080,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 readerScrollProgressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
             }
             window.scrollTo({ top: 0, behavior: 'instant' });
+            if (viewReaderEl) viewReaderEl.scrollTop = 0;
         } else {
             pages.forEach(p => p.classList.remove('page-active'));
             if (endCard) endCard.classList.remove('page-active');
@@ -4080,7 +4098,15 @@ document.addEventListener('DOMContentLoaded', () => {
         saveReadingProgress(currentComicId, currentChapterNum, currentReaderPageIndex, totalPages);
     }
 
+    let readerSessionAbort = null;
+
     function openComicReader(comicId, chapterNum, shouldUpdateHash = true) {
+        if (readerSessionAbort) {
+            readerSessionAbort.abort();
+        }
+        readerSessionAbort = new AbortController();
+        const readerSignal = readerSessionAbort.signal;
+
         if (readerLightbox && !readerLightbox.classList.contains('hidden-overlay')) {
             closeReaderLightbox();
         }
@@ -4090,6 +4116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentChapterNum = chapterNum || 1;
 
         const chapter = comic.chapters.find(c => c.num === currentChapterNum) || comic.chapters[0];
+        const isEmptyChapter = !chapter || chapter.comingSoon || !chapter.pages || chapter.pages.length === 0;
         const chLocList = (COMIC_I18N[comic.id] && COMIC_I18N[comic.id].chapters) || [];
         const curChLoc = chLocList.find(c => c.num === currentChapterNum) || {};
         const chTitle = (curChLoc.title && curChLoc.title[currentAppLanguage]) || chapter.title;
@@ -4119,6 +4146,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (readerStrip) {
             readerStrip.innerHTML = '';
+
+            if (isEmptyChapter) {
+                const emptyCard = document.createElement('div');
+                emptyCard.className = 'reader-end-chapter-card reader-empty-state';
+                emptyCard.innerHTML = `
+                    <div class="reader-end-chapter-title">${I18N[currentAppLanguage].readerEmptyTitle}</div>
+                    <div class="reader-end-chapter-subtitle">${I18N[currentAppLanguage].readerEmptyDesc}</div>
+                    <div class="reader-end-actions-row">
+                        <button type="button" class="reader-next-chapter-btn" id="reader-empty-local-btn">${I18N[currentAppLanguage].readerOpenLocalBtn}</button>
+                        <button type="button" class="reader-back-to-details-btn" id="reader-empty-back-btn">${I18N[currentAppLanguage].backToDetails}</button>
+                    </div>
+                `;
+                readerStrip.appendChild(emptyCard);
+                const emptyLocalBtn = emptyCard.querySelector('#reader-empty-local-btn');
+                if (emptyLocalBtn) emptyLocalBtn.addEventListener('click', () => { if (localComicInput) localComicInput.click(); });
+                const emptyBackBtn = emptyCard.querySelector('#reader-empty-back-btn');
+                if (emptyBackBtn) emptyBackBtn.addEventListener('click', () => openComicTitle(comic.id, true, 'pop'));
+                switchView('reader', false, null);
+                if (readerProgressIndicator) readerProgressIndicator.textContent = `0 / 0`;
+                if (readerScrollProgressBar) readerScrollProgressBar.style.width = '0%';
+                if (shouldUpdateHash) updateRouteHash('#reader=' + comic.id + '&ch=' + currentChapterNum);
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                return;
+            }
 
             chapter.pages.forEach((pageData, pIdx) => {
                 const pageEl = document.createElement('article');
@@ -4169,12 +4220,12 @@ document.addEventListener('DOMContentLoaded', () => {
                                 window.addEventListener('mousemove', (ev) => {
                                     if (!isMousePanning) return;
                                     track.scrollLeft = startScrollLeft - (ev.clientX - mouseStartX);
-                                });
+                                }, { signal: readerSignal });
                                 window.addEventListener('mouseup', () => {
                                     if (!isMousePanning) return;
                                     isMousePanning = false;
                                     track.classList.remove('is-dragging');
-                                });
+                                }, { signal: readerSignal });
                             }
                         }
                     } else {
@@ -4425,26 +4476,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             dismiss();
         }
-
-        setTimeout(() => {
-            const restImgs = chapter.pages.slice(5).map(p => resolveMediaUrl(p.img)).filter(Boolean);
-            let pumpIdx = 0;
-            const pump = () => {
-                if (pumpIdx >= restImgs.length) return;
-                const chunk = restImgs.slice(pumpIdx, pumpIdx + 4);
-                pumpIdx += 4;
-                chunk.forEach(s => {
-                    const pre = new Image();
-                    pre.onerror = () => {
-                        const fb = getMediaFallbackUrl(s);
-                        if (fb && fb !== pre.src) pre.src = fb;
-                    };
-                    pre.src = s;
-                });
-                setTimeout(pump, 200);
-            };
-            pump();
-        }, 350);
     }
 
     if (readerChapterSelect) {
@@ -4674,12 +4705,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         readerLightboxStage.addEventListener('click', (e) => {
             if (lightboxScale <= 1.05) {
-                closeReaderLightbox();
-            }
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && readerLightbox && !readerLightbox.classList.contains('hidden-overlay')) {
                 closeReaderLightbox();
             }
         });
@@ -5064,7 +5089,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pages.length === 0) return;
         const clamped = Math.max(0, Math.min(pages.length - 1, targetIdx));
         if (currentReaderMode === 'page') {
-            const delta = clamped - (currentPageIndex || 0);
+            const delta = clamped - (currentReaderPageIndex || 0);
             if (delta !== 0 && typeof flipReaderPage === 'function') flipReaderPage(delta);
             syncQuickHudProgress(clamped + 1, pages.length);
             return;
@@ -5576,6 +5601,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 spotlightIdx = i;
                 renderHeroSpotlight(spotlightIdx);
                 resetSpotlightTimer();
+            });
+            heroNavDots.appendChild(dot);
+        });
+    }
+
+    function resetSpotlightTimer() {
+        clearInterval(spotlightTimer);
+        if (SPOTLIGHT_IDS.length <= 1) return;
+        spotlightTimer = setInterval(() => {
+            if (currentActiveView === 'home') {
+                spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
+                renderHeroSpotlight(spotlightIdx);
+            }
+        }, 9000);
+    }
+
+    if (heroPrevBtn) {
+        heroPrevBtn.addEventListener('click', () => {
+            spotlightIdx = (spotlightIdx - 1 + SPOTLIGHT_IDS.length) % SPOTLIGHT_IDS.length;
+            renderHeroSpotlight(spotlightIdx);
+            resetSpotlightTimer();
+        });
+    }
+    if (heroNextBtn) {
+        heroNextBtn.addEventListener('click', () => {
+            spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
+            renderHeroSpotlight(spotlightIdx);
+            resetSpotlightTimer();
+        });
+    }
+    renderHeroSpotlight(0);
+    resetSpotlightTimer();
 
     // ===== READER GESTURES & SHORTCUTS HELP MODAL (? in Quick HUD) =====
     const hudHelpBtn = document.getElementById('hud-help-btn');
@@ -5644,7 +5701,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!homeResumeBanner || homeResumeDismissed) return;
         const prog = getReadingProgress();
         const entries = Object.entries(prog)
-            .filter(([cid, d]) => COMICS_DATA[cid] && COMICS_DATA[cid].playable && d && d.page > 0)
+            .filter(([cid, d]) => {
+                const c = COMICS_DATA[cid];
+                if (!c || cid === 'local-cbz' || !d || !(d.page > 0)) return false;
+                const ch = (c.chapters || []).find(chItem => chItem.num === (d.chapter || 1));
+                return Boolean(ch && !ch.comingSoon && ch.pages && ch.pages.length > 0);
+            })
             .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
         if (entries.length === 0) {
             homeResumeBanner.style.display = 'none';
@@ -5663,10 +5725,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const word = currentAppLanguage === 'en' ? 'Panel' : 'Кадр';
             homeResumeMeta.textContent = `${word} ${data.page}/${data.totalPages || '?'} (${data.percent || 0}%)`;
         }
-        if (homeResumeThumb && comic.cover && comic.cover.img) {
-            homeResumeThumb.onerror = () => handleMediaError(homeResumeThumb, comic.cover.img);
-            homeResumeThumb.src = resolveMediaUrl(comic.cover.img);
-            homeResumeThumb.alt = locTitle;
+        if (homeResumeThumb) {
+            if (comic.cover && comic.cover.img) {
+                homeResumeThumb.style.display = 'block';
+                homeResumeThumb.onerror = () => handleMediaError(homeResumeThumb, comic.cover.img);
+                homeResumeThumb.src = resolveMediaUrl(comic.cover.img);
+                homeResumeThumb.alt = locTitle;
+            } else {
+                homeResumeThumb.style.display = 'none';
+            }
         }
         homeResumeBanner.style.display = 'flex';
     }
@@ -5693,11 +5760,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnExportBackup = document.getElementById('btn-export-backup');
     const btnImportBackup = document.getElementById('btn-import-backup');
     const importBackupInput = document.getElementById('import-backup-input');
-    const BACKUP_KEYS = ['comicflow_progress', 'comicflow_bookmarks', 'comicflow_panel_bookmarks_v1', 'comicflow_eye_comfort', 'comicflow_reader_scale', 'comic_theme_color', 'comic_theme_rgb', 'comicflow_lang'];
+    const BACKUP_KEYS = [
+        'comic_reading_progress',
+        'comic_user_bookmarks',
+        'comic_app_language',
+        'comic_nav_position',
+        'comic_reader_mode',
+        'comic_theme_color',
+        'comic_theme_rgb',
+        'comic_theme_contrast',
+        'comic_search_history',
+        'comicflow_panel_bookmarks_v1',
+        'comicflow_eye_comfort',
+        'comicflow_reader_scale'
+    ];
 
     if (btnExportBackup) {
         btnExportBackup.addEventListener('click', () => {
-            const payload = { app: 'ComicFlow', exportedAt: new Date().toISOString(), data: {} };
+            const payload = { app: 'ComicFlow', version: 2, exportedAt: new Date().toISOString(), data: {} };
             BACKUP_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) payload.data[k] = v; } catch (_) { } });
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -5723,6 +5803,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 BACKUP_KEYS.forEach(k => {
                     if (typeof parsed.data[k] === 'string') localStorage.setItem(k, parsed.data[k]);
                 });
+                if (parsed.data.comic_theme_color) {
+                    applyAccentTheme(parsed.data.comic_theme_color, parsed.data.comic_theme_rgb);
+                    syncColorPickerFromHex(parsed.data.comic_theme_color, true);
+                }
+                if (parsed.data.comic_nav_position) applyNavPosition(parsed.data.comic_nav_position);
+                if (parsed.data.comic_reader_mode) setReaderMode(parsed.data.comic_reader_mode);
+                if (parsed.data.comicflow_eye_comfort) applyEyeComfortMode(parsed.data.comicflow_eye_comfort, false);
+                if (parsed.data.comicflow_reader_scale) applyReaderScale(parsed.data.comicflow_reader_scale === 'large', false);
+                if (parsed.data.comic_app_language) applyLanguage(parsed.data.comic_app_language);
+                homeResumeDismissed = false;
                 renderHomeResumeBanner();
                 if (typeof renderBookmarksView === 'function') renderBookmarksView();
                 showRotateToast(currentAppLanguage === 'en' ? 'Backup restored!' : (currentAppLanguage === 'ru' ? 'Прогресс восстановлен!' : 'Прогрес відновлено!'));
@@ -5740,37 +5830,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('online', () => {
         showRotateToast(currentAppLanguage === 'en' ? 'Back online' : (currentAppLanguage === 'ru' ? 'Подключение восстановлено' : 'З\'єднання відновлено'));
     });
-            });
-            heroNavDots.appendChild(dot);
-        });
-    }
-
-    function resetSpotlightTimer() {
-        clearInterval(spotlightTimer);
-        spotlightTimer = setInterval(() => {
-            if (currentActiveView === 'home') {
-                spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
-                renderHeroSpotlight(spotlightIdx);
-            }
-        }, 9000);
-    }
-
-    if (heroPrevBtn) {
-        heroPrevBtn.addEventListener('click', () => {
-            spotlightIdx = (spotlightIdx - 1 + SPOTLIGHT_IDS.length) % SPOTLIGHT_IDS.length;
-            renderHeroSpotlight(spotlightIdx);
-            resetSpotlightTimer();
-        });
-    }
-    if (heroNextBtn) {
-        heroNextBtn.addEventListener('click', () => {
-            spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
-            renderHeroSpotlight(spotlightIdx);
-            resetSpotlightTimer();
-        });
-    }
-    renderHeroSpotlight(0);
-    resetSpotlightTimer();
 
     let isScrollTicking = false;
     let lastReportedPageIndex = -1;
@@ -5865,7 +5924,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (openReaderBtn) {
             e.stopPropagation();
             const comicId = openReaderBtn.dataset.comicId || 'ultron';
-            openComicReader(comicId, 1);
+            const chapterNum = parseInt(openReaderBtn.dataset.chapter, 10) || 1;
+            const targetPage = parseInt(openReaderBtn.dataset.page, 10) || 1;
+            openComicReader(comicId, chapterNum);
+            if (targetPage > 1) {
+                setTimeout(() => { if (typeof scrollToPanelIndex === 'function') scrollToPanelIndex(targetPage - 1, 'smooth'); }, 360);
+            }
             return;
         }
 
@@ -5880,14 +5944,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     window.addEventListener('keydown', (e) => {
+        // Keyboard activation for accessible role="button" and .comic-card elements
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(e.target.tagName)) {
+            if (e.target.getAttribute('role') === 'button' || e.target.classList.contains('comic-card')) {
+                e.preventDefault();
+                e.target.click();
+                return;
+            }
+        }
+
+        const isTyping = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+
+        // Quick '/' search shortcut outside inputs and modals
+        if (e.key === '/' && !isTyping && !(settingsModal && settingsModal.classList.contains('open')) && currentActiveView !== 'reader') {
+            e.preventDefault();
+            if (currentActiveView !== 'search') switchView('search');
+            setTimeout(() => {
+                if (searchPanelInput && searchPanelInput.offsetParent !== null) searchPanelInput.focus();
+                else if (searchInput) searchInput.focus();
+            }, 60);
+            return;
+        }
+
+        // '?' toggles Reader Gestures Help Modal inside Reader
+        if (e.key === '?' && !isTyping && currentActiveView === 'reader') {
+            e.preventDefault();
+            if (readerHelpOverlay && readerHelpOverlay.classList.contains('open')) closeReaderHelpModal();
+            else openReaderHelpModal();
+            return;
+        }
+
         if (e.key === 'Escape') {
+            if (readerHelpOverlay && readerHelpOverlay.classList.contains('open')) {
+                closeReaderHelpModal();
+                return;
+            }
             if (readerLightbox && !readerLightbox.classList.contains('hidden-overlay')) {
                 closeReaderLightbox();
                 return;
             }
             const openSub = document.querySelector('.settings-subdialog-overlay.open');
             if (openSub) {
-                closeSubdialogs();
+                restoreSubdialogSnapshot();
                 return;
             }
             if (settingsModal && settingsModal.classList.contains('open')) {
@@ -5951,22 +6049,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('popstate', handleHashRoute);
 
-    initDatabase();
-    applyLanguage(currentAppLanguage);
-    performSearch('');
-    updateSettingsLabels();
-    applyChronoBoltGeometry();
-
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => { });
-        });
-    }
-
-    if (window.location.hash && window.location.hash !== '#home') {
-        handleHashRoute();
-    }
-
     let preloaderShownTimestamp = Date.now();
     const MIN_PRELOADER_DURATION = 950;
 
@@ -5997,6 +6079,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (preloaderOverlay) {
         preloaderOverlay.addEventListener('click', hidePreloader);
+    }
+
+    initDatabase();
+    applyLanguage(currentAppLanguage);
+    performSearch('');
+    updateSettingsLabels();
+    applyChronoBoltGeometry();
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => { });
+        });
+    }
+
+    if (window.location.hash && window.location.hash !== '#home') {
+        handleHashRoute();
     }
 
     window.addEventListener('load', () => {

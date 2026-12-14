@@ -59,7 +59,7 @@
 
     <div class="app-container">
         <aside class="sidebar" aria-label="Навігація">
-            <div class="logo-link anim-strike" id="logo-button" title="ComicFlow">
+            <div class="logo-link anim-strike" id="logo-button" role="button" tabindex="0" aria-label="ComicFlow" title="ComicFlow">
                 <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <polygon class="panel-left" pathLength="100" points="10,46 22,18 32,18 20,46" fill="#141720"
                         stroke="var(--text-muted)" stroke-width="2.5"></polygon>
@@ -76,7 +76,7 @@
             </div>
 
             <nav class="sidebar-nav">
-                <button class="nav-btn active" data-view="home" data-i18n-title="navHome" title="Головна"><svg
+                <button class="nav-btn active" data-view="home" data-i18n-title="navHome" aria-label="Головна" title="Головна"><svg
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path fill-rule="evenodd" clip-rule="evenodd"
@@ -84,19 +84,19 @@
                         </path>
                     </svg></button>
                 <button class="nav-btn" data-view="search" id="nav-search-btn" data-i18n-title="navSearch"
-                    title="Пошук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    aria-label="Пошук" title="Пошук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="11" cy="11" r="7"></circle>
                         <line x1="21" y1="21" x2="16" y2="16"></line>
                     </svg></button>
-                <button class="nav-btn" data-view="chronology" data-i18n-title="navChronology" title="Хронології"><svg
+                <button class="nav-btn" data-view="chronology" data-i18n-title="navChronology" aria-label="Хронології" title="Хронології"><svg
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <g class="chrono-nav-bolt" transform="translate(12, 12) skewX(-25) translate(-12, -12)">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                         </g>
                     </svg></button>
-                <button class="nav-btn" data-view="bookmarks" data-i18n-title="navBookmarks" title="Закладки"><svg
+                <button class="nav-btn" data-view="bookmarks" data-i18n-title="navBookmarks" aria-label="Закладки" title="Закладки"><svg
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <polygon
@@ -104,7 +104,7 @@
                         </polygon>
                     </svg></button>
                 <button class="nav-btn" data-view="settings" data-action="settings" data-i18n-title="navSettings"
-                    title="Налаштування"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    aria-label="Налаштування" title="Налаштування"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path fill-rule="evenodd" clip-rule="evenodd"
                             d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z">
@@ -116,13 +116,13 @@
         <div class="main-content">
             <header class="header">
                 <div class="header-top">
-                    <div class="brand-box" id="brand-button">
+                    <div class="brand-box" id="brand-button" role="button" tabindex="0" aria-label="ComicFlow Home">
                         <div class="brand-title">COMIC <span>FLOW</span></div>
                     </div>
 
-                    <form class="search-form" id="search-form">
+                    <form class="search-form" id="search-form" novalidate>
                         <label for="search-input">
-                            <input required="" autocomplete="off" placeholder="Пошук..." id="search-input" type="text">
+                            <input autocomplete="off" placeholder="Пошук..." id="search-input" type="text" aria-label="Пошук коміксів">
                             <div class="search-icon" role="button" aria-label="Пошук">
                                 <svg stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" fill="none"
                                     xmlns="http://www.w3.org/2000/svg" class="swap-on">
@@ -182,7 +182,7 @@
 
                     <main class="catalog">
                         <div class="home-resume-banner" id="home-resume-banner" style="display: none;">
-                            <div class="home-resume-left" id="home-resume-click">
+                            <div class="home-resume-left" id="home-resume-click" role="button" tabindex="0">
                                 <img class="home-resume-thumb" id="home-resume-thumb" src="" alt="">
                                 <div class="home-resume-info">
                                     <span class="home-resume-kicker" id="home-resume-kicker">📖 Продовжити читання</span>
@@ -233,10 +233,10 @@
                         <div class="search-top-bar-row">
                             <button class="back-to-catalog-btn mobile-search-back-btn"
                                 title="Назад до каталогу">←</button>
-                            <form class="search-form search-panel-form" id="search-panel-form">
+                            <form class="search-form search-panel-form" id="search-panel-form" novalidate>
                                 <label for="search-panel-input">
-                                    <input required="" autocomplete="off" placeholder="Пошук..." id="search-panel-input"
-                                        type="text">
+                                    <input autocomplete="off" placeholder="Пошук..." id="search-panel-input"
+                                        type="text" aria-label="Пошук коміксів">
                                     <div class="search-icon" role="button" aria-label="Пошук">
                                         <svg stroke-width="2" stroke="currentColor" viewBox="0 0 24 24" fill="none"
                                             xmlns="http://www.w3.org/2000/svg" class="swap-on">
@@ -272,42 +272,42 @@
                                     тренді</span>
                             </div>
                             <div class="trending-grid" id="trending-grid">
-                                <div class="trending-item" data-query="Age of Ultron">
+                                <div class="trending-item" data-query="Age of Ultron" role="button" tabindex="0">
                                     <div class="trending-left">
                                         <span class="trending-rank">1</span>
                                         <span class="trending-query">Age of Ultron</span>
                                     </div>
                                     <span class="trending-badge" data-i18n="trendingCrossover">Кросовер</span>
                                 </div>
-                                <div class="trending-item" data-query="Secret Wars">
+                                <div class="trending-item" data-query="Secret Wars" role="button" tabindex="0">
                                     <div class="trending-left">
                                         <span class="trending-rank">2</span>
                                         <span class="trending-query">Secret Wars</span>
                                     </div>
                                     <span class="trending-badge" data-i18n="trendingMultiverse">Мультивсесвіт</span>
                                 </div>
-                                <div class="trending-item" data-query="House of M">
+                                <div class="trending-item" data-query="House of M" role="button" tabindex="0">
                                     <div class="trending-left">
                                         <span class="trending-rank">3</span>
                                         <span class="trending-query">House of M</span>
                                     </div>
                                     <span class="trending-badge">Earth-616</span>
                                 </div>
-                                <div class="trending-item" data-query="Civil War">
+                                <div class="trending-item" data-query="Civil War" role="button" tabindex="0">
                                     <div class="trending-left">
                                         <span class="trending-rank">4</span>
                                         <span class="trending-query">Civil War</span>
                                     </div>
                                     <span class="trending-badge">Marvel Event</span>
                                 </div>
-                                <div class="trending-item" data-query="Infinity Gauntlet">
+                                <div class="trending-item" data-query="Infinity Gauntlet" role="button" tabindex="0">
                                     <div class="trending-left">
                                         <span class="trending-rank">5</span>
                                         <span class="trending-query">Infinity Gauntlet</span>
                                     </div>
                                     <span class="trending-badge" data-i18n="trendingCosmos">Космос</span>
                                 </div>
-                                <div class="trending-item" data-query="Secret Invasion">
+                                <div class="trending-item" data-query="Secret Invasion" role="button" tabindex="0">
                                     <div class="trending-left">
                                         <span class="trending-rank">6</span>
                                         <span class="trending-query">Secret Invasion</span>
@@ -437,7 +437,7 @@
                             <button class="reader-back-to-title-btn" id="title-quick-back" data-i18n="backToCatalog">←
                                 Назад до каталогу</button>
                             <div class="title-breadcrumbs">
-                                <a class="breadcrumb-home" id="title-back-catalog" data-i18n="navHome">Каталог</a>
+                                <a href="#home" class="breadcrumb-home" id="title-back-catalog" data-i18n="navHome">Каталог</a>
                                 <span>›</span>
                                 <span id="title-breadcrumb-name">Secret Wars</span>
                             </div>
@@ -596,7 +596,6 @@
                                 <span class="reader-page-btn-icon">→</span>
                             </button>
                         </nav>
-                        <div class="reader-rotate-toast" id="reader-rotate-toast" role="status" aria-live="polite"></div>
                         <div class="reader-loupe" id="reader-loupe" aria-hidden="true"></div>
                         <div class="reader-quick-hud" id="reader-quick-hud" role="region" aria-label="Панель швидкого керування">
                             <div class="hud-top-row">
@@ -682,10 +681,10 @@
                     </button>
 
                     <div class="settings-backup-row">
-                        <span class="settings-row-label" id="settings-backup-label">Резервна копія прогресу та закладок</span>
+                        <span class="settings-row-label" id="settings-backup-label" data-i18n="backupLabel">Резервна копія прогресу та закладок</span>
                         <div class="settings-backup-btns">
-                            <button type="button" class="settings-backup-btn" id="btn-export-backup">Експорт JSON</button>
-                            <button type="button" class="settings-backup-btn" id="btn-import-backup">Імпорт</button>
+                            <button type="button" class="settings-backup-btn" id="btn-export-backup" data-i18n="backupExport">Експорт JSON</button>
+                            <button type="button" class="settings-backup-btn" id="btn-import-backup" data-i18n="backupImport">Імпорт</button>
                             <input type="file" id="import-backup-input" accept=".json,application/json" hidden>
                         </div>
                     </div>
@@ -858,16 +857,17 @@
                 </div>
             </div>
         </div>
-
-        <div class="reader-lightbox hidden-overlay" id="reader-lightbox" role="dialog" aria-modal="true" aria-label="Перегляд кадру">
-            <button type="button" class="reader-lightbox-close" id="reader-lightbox-close" aria-label="Закрити">✕</button>
-            <div class="reader-lightbox-stage" id="reader-lightbox-stage">
-                <img class="reader-lightbox-img" id="reader-lightbox-img" src="" alt="Кадр">
-            </div>
-            <div class="reader-lightbox-hint" id="reader-lightbox-hint" data-i18n="lightboxHint">Подвійний клік або жест двома пальцями для зуму</div>
-        </div>
-
     </div>
+
+    <div class="reader-lightbox hidden-overlay" id="reader-lightbox" role="dialog" aria-modal="true" aria-label="Перегляд кадру">
+        <button type="button" class="reader-lightbox-close" id="reader-lightbox-close" aria-label="Закрити">✕</button>
+        <div class="reader-lightbox-stage" id="reader-lightbox-stage">
+            <img class="reader-lightbox-img" id="reader-lightbox-img" src="" alt="Кадр">
+        </div>
+        <div class="reader-lightbox-hint" id="reader-lightbox-hint" data-i18n="lightboxHint">Подвійний клік або жест двома пальцями для зуму</div>
+    </div>
+
+    <div class="reader-rotate-toast" id="reader-rotate-toast" role="status" aria-live="polite"></div>
 </body>
 
 </html>

@@ -2989,7 +2989,7 @@ body.reader-mode-page .reader-page-nav-bar {
     border-radius: 9px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.06);
-    color: var(--text-primary, #f3f4f6);
+    color: var(--text-main, #EAEAEA);
     cursor: pointer;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
     padding: 0;
@@ -3834,12 +3834,12 @@ body.cbz-drag-over #view-home::after {
 .reader-rotate-toast {
     position: fixed;
     left: 50%;
-    bottom: 24px;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%) translateY(16px);
-    z-index: 9999;
+    z-index: 100001;
     padding: 10px 18px;
     border-radius: 999px;
-    background: rgba(12, 14, 20, 0.92);
+    background: rgba(12, 14, 20, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -3847,11 +3847,15 @@ body.cbz-drag-over #view-home::after {
     font-size: 13px;
     font-weight: 500;
     text-align: center;
-    max-width: min(90vw, 420px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    max-width: min(92vw, 440px);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.nav-mode-bottom:not(.reader-active) .reader-rotate-toast {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
 }
 
 .reader-rotate-toast.visible {
@@ -4987,6 +4991,7 @@ body.nav-mode-bottom .nav-btn:hover::before {
     }
 
     .title-start-reading-btn,
+    .title-resume-bookmark-btn,
     .title-bookmark-btn {
         width: 100%;
         justify-content: center;
@@ -5174,5 +5179,123 @@ body.nav-mode-bottom .nav-btn:hover::before {
 
     .reader-current-chapter-title {
         display: none;
+    }
+
+    .reader-scan-lang-badge {
+        display: none;
+    }
+
+    .settings-backup-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .settings-backup-btns {
+        width: 100%;
+    }
+
+    .settings-backup-btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .catalog-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .home-resume-banner {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .home-resume-actions {
+        margin-left: auto;
+    }
+
+    .reader-navbar {
+        gap: 6px;
+        padding: 0 8px;
+    }
+
+    .reader-navbar-right {
+        gap: 5px;
+    }
+
+    .reader-progress-indicator {
+        font-size: 0.68rem;
+        padding: 3px 6px;
+    }
+}
+
+/* ===== ACCESSIBILITY FOCUS RINGS, EMPTY STATES & SMOOTH THEME POLISH ===== */
+:is(button, a, input, select, [role="button"], .comic-card, .chapter-row-item, .trending-item, .panel-bookmark-card, .continue-card):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.badge,
+.hero-read-btn,
+.tag-chip,
+.event-tab-btn,
+.title-start-reading-btn,
+.open-local-comic-btn,
+.home-resume-banner,
+.home-resume-go-btn,
+.home-resume-bar-fill,
+.settings-install-pill,
+.reader-scroll-progress-bar,
+.continue-progress-fill,
+.card-read-btn,
+.nav-btn {
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.16s ease;
+}
+
+.title-start-reading-btn.is-coming-soon {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    box-shadow: none;
+}
+
+.title-start-reading-btn.is-coming-soon:hover {
+    background: rgba(245, 158, 11, 0.24);
+    border-color: rgba(245, 158, 11, 0.72);
+    transform: translateY(-1px);
+}
+
+.reader-empty-state {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 560px;
+}
+
+.empty-inline-card {
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.12);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

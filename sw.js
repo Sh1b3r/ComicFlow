@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'comicflow-shell-v3';
+const SHELL_CACHE = 'comicflow-shell-v4';
 const MEDIA_CACHE = 'comicflow-media-v1';
 const MAX_MEDIA_ENTRIES = 260;
 
@@ -51,6 +51,7 @@ function isComicMediaRequest(url) {
 self.addEventListener('fetch', (e) => {
     if (e.request.method !== 'GET') return;
     const url = new URL(e.request.url);
+    if (!url.protocol.startsWith('http')) return;
 
     // Cache-first for comic panels & covers so read issues work 100% offline and load instantaneously
     if (isComicMediaRequest(url)) {
@@ -86,6 +87,7 @@ self.addEventListener('fetch', (e) => {
                 caches.match(e.request).then((res) => {
                     if (res) return res;
                     if (e.request.mode === 'navigate') return caches.match('./index.html');
+                    return new Response('', { status: 504 });
                 })
             )
     );
